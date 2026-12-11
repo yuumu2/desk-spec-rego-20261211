@@ -1,0 +1,1709 @@
+[
+  {
+    "id": "L038-arith.ex1",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in",
+      "L038-arith"
+    ],
+    "note": "aggregates/member operator precedence with other infix operator (+)",
+    "modules": [
+      "package test\n\np if {\n\t(1 + 1) in [2]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:198"
+  },
+  {
+    "id": "L038-arith.ex2",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/plus",
+    "modules": [
+      "package generated\n\np contains y if {\n\tdata.a[i] = x\n\t__local0__ = i + x\n\ty = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            3,
+            5,
+            7
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0810.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex3",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/minus",
+    "modules": [
+      "package generated\n\np contains y if {\n\tdata.a[i] = x\n\t__local0__ = i - x\n\ty = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            -1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0811.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex4",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/multiply",
+    "modules": [
+      "package generated\n\np contains y if {\n\tdata.a[i] = x\n\t__local0__ = i * x\n\ty = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            2,
+            6,
+            12
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0812.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex5",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/divide+error",
+    "modules": [
+      "package generated\n\np := y if {\n\tdata.a[i] = x\n\t__local0__ = x / i\n\ty = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "divide by zero"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0814.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex6",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/remainder",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = 7 % 4\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0816.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex7",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/remainder+error",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = 7 % 0\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "modulo by zero"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0817.yaml:4"
+  },
+  {
+    "id": "L038-arith.ex8",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/remainder+error+floating",
+    "modules": [
+      "package test\n\np := x if {\n\tx = 1.1 % 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "modulo on floating-point number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0818.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex9",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/arity 2 ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = 1 + 2\n\tdata.a[2] = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0821.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex10",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not",
+      "L038-arith"
+    ],
+    "note": "arithmetic/arity 2 ref dest (2)",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = 2 + 3\n\tnot data.a[2] = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0822.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex11",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/bug 2469 - precision",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = 49649733057 + 1\n\t__local0__ = 49649733058\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0823.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex12",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "arithmetic/divide+error+float zero divisor",
+    "modules": [
+      "package generated\n\np := 1 / 0.0\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "divide by zero"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:81"
+  },
+  {
+    "id": "L038-arith.ex13",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "arithmetic/minus/type error",
+    "modules": [
+      "package test\n\np if {\n\t{1} - 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 2 must be set but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-minus-type-error.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex14",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "arithmetic/minus/type error",
+    "modules": [
+      "package test\n\np if {\n\t1 - {1}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 2 must be number but got set"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-minus-type-error.yaml:15"
+  },
+  {
+    "id": "L038-arith.ex15",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual",
+    "modules": [
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n"
+    ],
+    "query": "data.topdown.p = x",
+    "data": "{\"topdown\":{\"a\":{\"b\":{\"c\":{\"true\":false,\"x\":[100,200],\"z\":{\"a\":\"b\"}}}}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "c",
+              "p",
+              0,
+              1
+            ],
+            [
+              "c",
+              "p",
+              1,
+              2
+            ],
+            [
+              "c",
+              "q",
+              0,
+              3
+            ],
+            [
+              "c",
+              "q",
+              1,
+              4
+            ],
+            [
+              "c",
+              "r",
+              "a",
+              1
+            ],
+            [
+              "c",
+              "r",
+              "b",
+              2
+            ],
+            [
+              "c",
+              "s",
+              "w",
+              {
+                "f": 10,
+                "g": 9.9
+              }
+            ],
+            [
+              "c",
+              "x",
+              0,
+              100
+            ],
+            [
+              "c",
+              "x",
+              1,
+              200
+            ],
+            [
+              "c",
+              "z",
+              "a",
+              "b"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0695.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex16",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: ground key",
+    "modules": [
+      "package partial.topdown\n\np contains [\"c\", \"x\", 0, x41] if {\n\tdata.topdown.a.b.c.x[0] = x41\n}\n\np contains [\"c\", \"x\", 1, x41] if {\n\tdata.topdown.a.b.c.x[1] = x41\n}\n\np contains [\"c\", \"z\", \"a\", x41] if {\n\tdata.topdown.a.b.c.z.a = x41\n}\n\np contains [\n\t\"c\", \"p\", 0,\n\t1,\n]\n\np contains [\n\t\"c\", \"p\", 1,\n\t2,\n]\n\np contains [\n\t\"c\", \"q\", 0,\n\t3,\n]\n\np contains [\n\t\"c\", \"q\", 1,\n\t4,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"a\", 1,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"b\", 2,\n]\n\np contains [\n\t\"c\", \"s\", \"w\",\n\t{\"f\": 10, \"g\": 9.9},\n]\n\np contains [\n\t\"c\", \"undefined2\", \"p\",\n\ttrue,\n] if {\n\tinput.foo\n}\n\np contains [\"c\", \"x\", 0, x41] if {\n\tdata.topdown.a.b.c.x[0] = x41\n}\n\np contains [\"c\", \"x\", 1, x41] if {\n\tdata.topdown.a.b.c.x[1] = x41\n}\n\np contains [\"c\", \"z\", \"a\", x41] if {\n\tdata.topdown.a.b.c.z.a = x41\n}\n\np contains [\n\t\"c\", \"p\", 0,\n\t1,\n]\n\np contains [\n\t\"c\", \"p\", 1,\n\t2,\n]\n\np contains [\n\t\"c\", \"q\", 0,\n\t3,\n]\n\np contains [\n\t\"c\", \"q\", 1,\n\t4,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"a\", 1,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"b\", 2,\n]\n\np contains [\n\t\"c\", \"s\", \"w\",\n\t{\"f\": 10, \"g\": 9.9},\n]\n\np contains [\n\t\"c\", \"undefined2\", \"p\",\n\ttrue,\n] if {\n\tinput.foo\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tdata.partial.topdown.p = _result\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n"
+    ],
+    "query": "data.topdown.q = x",
+    "data": "{\"topdown\":{\"a\":{\"b\":{\"c\":{\"true\":false,\"x\":[100,200],\"z\":{\"a\":\"b\"}}}}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "c",
+              "p",
+              1
+            ],
+            [
+              "c",
+              "q",
+              3
+            ],
+            [
+              "c",
+              "x",
+              100
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0696.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex17",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: prefix",
+    "modules": [
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package partial.topdown\n\np contains [\"c\", \"x\", 0, x41] if {\n\tdata.topdown.a.b.c.x[0] = x41\n}\n\np contains [\"c\", \"x\", 1, x41] if {\n\tdata.topdown.a.b.c.x[1] = x41\n}\n\np contains [\"c\", \"z\", \"a\", x41] if {\n\tdata.topdown.a.b.c.z.a = x41\n}\n\np contains [\n\t\"c\", \"p\", 0,\n\t1,\n]\n\np contains [\n\t\"c\", \"p\", 1,\n\t2,\n]\n\np contains [\n\t\"c\", \"q\", 0,\n\t3,\n]\n\np contains [\n\t\"c\", \"q\", 1,\n\t4,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"a\", 1,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"b\", 2,\n]\n\np contains [\n\t\"c\", \"s\", \"w\",\n\t{\"f\": 10, \"g\": 9.9},\n]\n\np contains [\n\t\"c\", \"undefined2\", \"p\",\n\ttrue,\n] if {\n\tinput.foo\n}\n\np contains [\"c\", \"x\", 0, x41] if {\n\tdata.topdown.a.b.c.x[0] = x41\n}\n\np contains [\"c\", \"x\", 1, x41] if {\n\tdata.topdown.a.b.c.x[1] = x41\n}\n\np contains [\"c\", \"z\", \"a\", x41] if {\n\tdata.topdown.a.b.c.z.a = x41\n}\n\np contains [\n\t\"c\", \"p\", 0,\n\t1,\n]\n\np contains [\n\t\"c\", \"p\", 1,\n\t2,\n]\n\np contains [\n\t\"c\", \"q\", 0,\n\t3,\n]\n\np contains [\n\t\"c\", \"q\", 1,\n\t4,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"a\", 1,\n]\n\np contains [\n\t\"c\", \"r\",\n\t\"b\", 2,\n]\n\np contains [\n\t\"c\", \"s\", \"w\",\n\t{\"f\": 10, \"g\": 9.9},\n]\n\np contains [\n\t\"c\", \"undefined2\", \"p\",\n\ttrue,\n] if {\n\tinput.foo\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\n\t\t[\n\t\t\t\"c\", \"p\",\n\t\t\t1,\n\t\t],\n\t\t[\n\t\t\t\"c\", \"q\",\n\t\t\t3,\n\t\t],\n\t\t[\"c\", \"x\", 100],\n\t}\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.empty\n"
+    ],
+    "query": "data.topdown.r = x",
+    "data": "{\"topdown\":{\"a\":{\"b\":{\"c\":{\"true\":false,\"x\":[100,200],\"z\":{\"a\":\"b\"}}}}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "c",
+              {
+                "empty": {},
+                "p": [
+                  1,
+                  2
+                ],
+                "q": [
+                  3,
+                  4
+                ],
+                "r": {
+                  "a": 1,
+                  "b": 2
+                },
+                "s": {
+                  "w": {
+                    "f": 10,
+                    "g": 9.9
+                  }
+                },
+                "true": false,
+                "undefined1": {},
+                "undefined2": {},
+                "x": [
+                  100,
+                  200
+                ],
+                "z": {
+                  "a": "b"
+                }
+              }
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0697.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex18",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: set",
+    "modules": [
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tdata.partial.topdown.r = _result\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n"
+    ],
+    "query": "data.topdown.w = x",
+    "data": "{\"topdown\":{\"set\":{\"u\":[\"1\",\"2\",\"3\",\"4\"]}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "u": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "v": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0698.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex19",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: no base",
+    "modules": [
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"u\": [1, 2, 3, 4], \"v\": {1, 2, 3, 4}}\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n"
+    ],
+    "query": "data.topdown.s = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "base": {
+              "doc": {
+                "p": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0699.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex20",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: undefined",
+    "modules": [
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"base\": {\"doc\": {\"p\": true}}}\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n"
+    ],
+    "query": "data.topdown.t = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0700.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex21",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: undefined-2",
+    "modules": [
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {}\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n"
+    ],
+    "query": "data.topdown.v = x",
+    "data": "{\"topdown\":{\"g\":{\"h\":{\"k\":[\"1\",\"2\",\"3\"]}}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "h": {
+              "k": [
+                "1",
+                "2",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0701.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex22",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: missing input value",
+    "modules": [
+      "package topdown.no.base.doc\n\np := true\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"h\": {\"k\": [1, 2, 3]}}\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n"
+    ],
+    "query": "data.topdown.u = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0702.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex23",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/iterate ground",
+    "modules": [
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tdata.topdown.missing.input.value = _result\n}\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n"
+    ],
+    "query": "data.topdown.iterate_ground = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "p",
+            "r"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0703.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex24",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/base/virtual: conflicts",
+    "modules": [
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"p\", \"r\"}\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n"
+    ],
+    "query": "data.topdown.conflicts = x",
+    "data": "{\"topdown\":{\"conflicts\":{\"k\":\"foo\"}}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "k": "foo"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0704.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex25",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "baseandvirtualdocs/enumerate virtual errors",
+    "modules": [
+      "package topdown.a.b.c.s\n\nw := {\"f\": 10, \"g\": 9.9}\n",
+      "package topdown.a.b.c.undefined1\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n\nq if {\n\tfalse\n}\n",
+      "package topdown.set\n\nv contains __local6__ if {\n\ttrue\n\t__local6__ = data.topdown.set.u[_]\n}\n",
+      "package enum_errors.a.b.c\n\np := x if {\n\t__local0__ = 1 / 0\n\tx = __local0__\n}\n",
+      "package topdown.a.b.c.empty\n",
+      "package topdown.virtual.constants\n\np := 1\n\nq := 2\n\nr := 1\n",
+      "package topdown.g.h\n\np if {\n\tfalse\n}\n",
+      "package enum_errors.caller\n\np[x] := y if {\n\tdata.enum_errors.a[x] = y\n}\n",
+      "package partial.topdown\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n\nr contains [\"c\", x21] if {\n\tdata.topdown.a.b.c = x21\n}\n",
+      "package topdown.missing.input.value\n\np := __local7__ if {\n\ttrue\n\t__local7__ = input.deadbeef\n}\n",
+      "package topdown.conflicts\n\nk := \"bar\"\n",
+      "package topdown.no.base.doc\n\np := true\n",
+      "package topdown.a.b.c.undefined2\n\np if {\n\tinput.foo\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"k\": \"foo\"}\n}\n",
+      "package topdown\n\np contains [x1, x2, x3, x4] if {\n\tdata.topdown.a.b[x1][x2][x3] = x4\n}\n\nq contains [x1, x2, x3] if {\n\tdata.topdown.a.b[x1][x2][0] = x3\n}\n\nr contains [x1, x2] if {\n\tdata.topdown.a.b[x1] = x2\n}\n\ns := __local1__ if {\n\ttrue\n\t__local1__ = data.topdown.no\n}\n\nt := __local2__ if {\n\ttrue\n\t__local2__ = data.topdown.a.b.c.undefined1\n}\n\nu := __local3__ if {\n\ttrue\n\t__local3__ = data.topdown.missing.input.value\n}\n\nv := __local4__ if {\n\ttrue\n\t__local4__ = data.topdown.g\n}\n\nw := __local5__ if {\n\ttrue\n\t__local5__ = data.topdown.set\n}\n\niterate_ground contains x if {\n\tdata.topdown.virtual.constants[x] = 1\n}\n",
+      "package topdown.a.b.c\n\np := [1, 2]\n\nq := [3, 4]\n\nr[\"a\"] := 1\n\nr[\"b\"] := 2\n"
+    ],
+    "query": "data.enum_errors.caller.p = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "divide by zero"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-0705.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex26",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every",
+      "L038-arith"
+    ],
+    "note": "every/simple key/val",
+    "modules": [
+      "package test\n\np if {\n\tevery k, v in [1, 2] { k + 1 == v }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:82"
+  },
+  {
+    "id": "L038-arith.ex27",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every",
+      "L038-arith"
+    ],
+    "note": "every/outer bindings",
+    "modules": [
+      "package test\n\np if {\n\ti := 10\n\tevery k, v in [1, 2] { k + v != i }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:119"
+  },
+  {
+    "id": "L038-arith.ex28",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every",
+      "L038-arith"
+    ],
+    "note": "every/array with calls",
+    "modules": [
+      "package test\n\np if {\n\tevery v in [1 / 2, 3, 4 + 5] { v < 10 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:187"
+  },
+  {
+    "id": "L038-arith.ex29",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L021-not",
+      "L025-every",
+      "L038-arith"
+    ],
+    "note": "every/array with calls (fail)",
+    "modules": [
+      "package test\n\np if {\n\tevery v in [1 / 2, 3, 4 + 5] { v < 9 }\n}\n\nq if {\n\tnot p\n}\n"
+    ],
+    "query": "data.test.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:198"
+  },
+  {
+    "id": "L038-arith.ex30",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare",
+      "L025-every",
+      "L038-arith"
+    ],
+    "note": "every/non-iter domain: function call",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in foo(1, 2) { v > 1 }\n}\n\nfoo(a, b) := a + b\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:68"
+  },
+  {
+    "id": "L038-arith.ex31",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L038-arith"
+    ],
+    "note": "functionerrors/function input no match",
+    "modules": [
+      "package test2\n\np(1, a) := y if {\n\ty = a\n}\n\np(2, b) := y if {\n\ty = b + 1\n}\n\nr := y if {\n\tdata.test2.p(3, 0, y)\n}\n"
+    ],
+    "query": "data.test2.r = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-functionerrors-1013.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex32",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L038-arith"
+    ],
+    "note": "helloworld/another_test_for_builtin_error",
+    "modules": [],
+    "query": "1 / 0",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "div: divide by zero"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/helloworld/test-helloworld-1.yaml:20"
+  },
+  {
+    "id": "L038-arith.ex33",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L038-arith"
+    ],
+    "note": "negation/not-body: negated call with vars, call succeeds",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\ndefault p := false\n\np if {\n    not input.x + input.y == input.z\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":1,\"y\":2,\"z\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex34",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L038-arith"
+    ],
+    "note": "negation/not-body: negated call with vars, call fails",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\ndefault p := false\n\np if {\n    not input.x + input.y == input.z\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":1,\"y\":2,\"z\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:22"
+  },
+  {
+    "id": "L038-arith.ex35",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L038-arith"
+    ],
+    "note": "negation/not-body: negated call with vars, undefined operands",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\ndefault p := false\n\np if {\n    not input.x + input.y == input.z\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:41"
+  },
+  {
+    "id": "L038-arith.ex36",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "regression/function refs and package extent",
+    "modules": [
+      "package test\n\nfoo[\"bar\"](x) := x + 1\n\nx := foo.bar(2)\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": {},
+            "x": 3
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:21"
+  },
+  {
+    "id": "L038-arith.ex37",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L038-arith"
+    ],
+    "note": "regression/type checking with ref rules",
+    "modules": [
+      "package test\n\nall[0] := [2]\n\nlevel := 1\n\np := y if y := all[level - 1][_]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:66"
+  },
+  {
+    "id": "L038-arith.ex38",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "sets/set_diff",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {1, 2, 3, 4}\n\ts2 = {1, 3}\n\t__local0__ = s1 - s2\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0871.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex39",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "sets/set_diff: refs",
+    "modules": [
+      "package generated\n\np = x if {\n  __local0__ := data.a[0]\n  __local1__ := data.a[1]\n  __local2__ := data.a[2]\n  s1 := {__local0__, __local1__, __local2__}\n  __local3__ := data.a[0]\n  s2 := {2, __local3__}\n  x := s1 - s2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0872.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex40",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "sets/set_diff: ground output",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = {1, 2, 3} - {2, 3}\n\t{1} = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0873.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex41",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith"
+    ],
+    "note": "sets/set_diff: virt docs",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local1__ = data.generated.s1\n\t__local2__ = data.generated.s2\n\t__local0__ = __local1__ - __local2__\n\tx = __local0__\n}\n\ns1 contains 1\n\ns1 contains 2\n\ns1 contains \"c\"\n\ns2 := {\"c\", 1}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0874.yaml:3"
+  },
+  {
+    "id": "L038-arith.ex42",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation",
+      "L038-arith"
+    ],
+    "note": "string-interpolation/template expressions with infix operand call",
+    "modules": [
+      "package test\n\na := 42\n\np := $\"sum: {1 + a}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "sum: 43"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:161"
+  },
+  {
+    "id": "L038-arith.ex43",
+    "leaf": "L038-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation",
+      "L038-arith"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with infix operand call",
+    "modules": [
+      "package test\n\na := 42\n\np := $`<sum>\n  {1 + a}\n</sum>`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<sum>\n  43\n</sum>"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:176"
+  }
+]

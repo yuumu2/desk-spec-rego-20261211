@@ -1,0 +1,225 @@
+[
+  {
+    "id": "L044-sum-product.ex1",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/sum",
+    "modules": [
+      "package generated\n\np contains x if {\n\tsum([1, 2, 3, 4], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            10
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0006.yaml:3"
+  },
+  {
+    "id": "L044-sum-product.ex2",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/sum set",
+    "modules": [
+      "package generated\n\np := x if {\n\tsum({1, 2, 3, 4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 10
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0007.yaml:3"
+  },
+  {
+    "id": "L044-sum-product.ex3",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/sum virtual",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = [y | data.generated.q[y]]\n\tsum(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            10
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0008.yaml:3"
+  },
+  {
+    "id": "L044-sum-product.ex4",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/sum virtual set",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.generated.q\n\tsum(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 10
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0009.yaml:4"
+  },
+  {
+    "id": "L044-sum-product.ex5",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/bug 2469 - precision",
+    "modules": [
+      "package generated\n\np if {\n\tsum([49649733057, 1], __local0__)\n\t__local0__ = 49649733058\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0010.yaml:3"
+  },
+  {
+    "id": "L044-sum-product.ex6",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/product",
+    "modules": [
+      "package generated\n\np if {\n\tproduct([1, 2, 3, 4], 24)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0011.yaml:5"
+  },
+  {
+    "id": "L044-sum-product.ex7",
+    "leaf": "L044-sum-product",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product"
+    ],
+    "note": "aggregates/product set",
+    "modules": [
+      "package generated\n\np := x if {\n\tproduct({1, 2, 3, 4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 24
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0012.yaml:3"
+  }
+]

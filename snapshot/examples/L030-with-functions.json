@@ -1,0 +1,420 @@
+[
+  {
+    "id": "L030-with-functions.ex1",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, value replacement, arity 1",
+    "modules": [
+      "package test\n\nf(_) := 2\n\np := y if {\n\ty = f(true) with f as 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:3"
+  },
+  {
+    "id": "L030-with-functions.ex2",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, function replacement, arity 1",
+    "modules": [
+      "package test\n\nf(_) := 2\n\ng(_) := 1\n\np := y if {\n\ty = f(true) with f as g\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:16"
+  },
+  {
+    "id": "L030-with-functions.ex3",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, function replacement, arity 1, result captured",
+    "modules": [
+      "package test\n\nf(_) := 2\n\ng(_) := 1\n\np if {\n\tf(true, 1) with f as g\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:31"
+  },
+  {
+    "id": "L030-with-functions.ex4",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, built-in replacement, arity 1",
+    "modules": [
+      "package test\n\nf(_) := 2\n\np := y if {\n\ty = f([1]) with f as count\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:46"
+  },
+  {
+    "id": "L030-with-functions.ex5",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, built-in replacement, arity 1, result captured",
+    "modules": [
+      "package test\n\nf(_) := 2\n\np if {\n\tf([1], 1) with f as count\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:59"
+  },
+  {
+    "id": "L030-with-functions.ex6",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: simple scope handling (no recursion here)",
+    "modules": [
+      "package test\n\nf(x) := 2\n\ng(x) := f(x)\n\np := y if y := f(1) with f as g\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:109"
+  },
+  {
+    "id": "L030-with-functions.ex7",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: rule indexing irrelevant",
+    "modules": [
+      "package test\n\nf(_) := 1 if {\n\tinput.x = \"x\"\n}\n\np := y if y := f(1) with f as 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:122"
+  },
+  {
+    "id": "L030-with-functions.ex8",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, arity 1, replacement is value that needs eval (array comprehension)",
+    "modules": [
+      "package test\n\nf(_) := 1\n\np if {\n\tf([1, 2, 3]) == 1 with f as [1 | true][0]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:135"
+  },
+  {
+    "id": "L030-with-functions.ex9",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: indirect call, arity 1, replacement is value that needs eval (array comprehension)",
+    "modules": [
+      "package test\n\nf(_) := 1\n\np if {\n\tq with f as [1 | true][0]\n}\n\nq if {\n\tf([1, 2, 3]) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:148"
+  },
+  {
+    "id": "L030-with-functions.ex10",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: indirect call, arity 1, replacement is local variable",
+    "modules": [
+      "package test\nf(1) = 2\np if {\n  my_var := 1\n  q with f as my_var\n}\nq if r\nr if f(1) == 1\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:165"
+  },
+  {
+    "id": "L030-with-functions.ex11",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: indirect call, arity 1, multiple, nested replacements",
+    "modules": [
+      "package test\nf(_) := 1\ng(_) := 0\np if {\n\tv := 3\n\tm with f as v\n}\nm if {\n\tv := 300\n\tg(10) == 0 # unreplaced\n\tn with g as v\n}\nn if {\n\tf(input) == 3\n\tg(input) == 300\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:193"
+  },
+  {
+    "id": "L030-with-functions.ex12",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: direct call, rule replacement",
+    "modules": [
+      "package test\n\nf(_) := 2\n\nf0 := 1 # a rule\n\np := y if {\n\ty = f(true) with f as f0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mocks-issue-5299.yaml:3"
+  },
+  {
+    "id": "L030-with-functions.ex13",
+    "leaf": "L030-with-functions",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L029-with-docs",
+      "L030-with-functions"
+    ],
+    "note": "withkeyword/function: captured result, rule replacement",
+    "modules": [
+      "package test\n\nf(_) := 2\n\nf0 := 1 # a rule\n\np if {\n\tf(true, 1) with f as f0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mocks-issue-5299.yaml:18"
+  }
+]

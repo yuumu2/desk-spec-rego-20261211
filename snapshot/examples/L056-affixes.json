@@ -1,0 +1,2246 @@
+[
+  {
+    "id": "L056-affixes.ex1",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L025-every",
+      "L056-affixes"
+    ],
+    "note": "every/example, fail",
+    "modules": [
+      "package test\n\np if {\n\tevery x in input.containers {\n\t\tstartswith(x.image, \"acmecorp.com/\")\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"bitcoin-miner\"},{\"image\":\"acmecorp.com/webapp\"}]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex2",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L025-every",
+      "L056-affixes"
+    ],
+    "note": "every/example, success",
+    "modules": [
+      "package test\n\np if {\n\tevery x in input.containers {\n\t\tstartswith(x.image, \"acmecorp.com/\")\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"acmecorp.com/bitcoin-miner\"},{\"image\":\"acmecorp.com/webapp\"}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:19"
+  },
+  {
+    "id": "L056-affixes.ex3",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L025-every",
+      "L027-set-compr",
+      "L049-sets",
+      "L056-affixes"
+    ],
+    "note": "every/example with two sets",
+    "modules": [
+      "package test\n\np if {\n\tcontainers := {c | c := input.containers[_]}\n\tinit_containers := {c | c := input.init_containers[_]}\n\tevery x in containers | init_containers {\n\t\tstartswith(x.image, \"acmecorp.com/\")\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"acmecorp.com/bitcoin-miner\"},{\"image\":\"acmecorp.com/webapp\"}],\"init_containers\":[{\"image\":\"acmecorp.com/bitcoin-miner\"}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:36"
+  },
+  {
+    "id": "L056-affixes.ex4",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L025-every",
+      "L027-set-compr",
+      "L049-sets",
+      "L056-affixes"
+    ],
+    "note": "every/example with two sets (fail)",
+    "modules": [
+      "package test\n\np if {\n\tcontainers := {c | c := input.containers[_]}\n\tinit_containers := {c | c := input.init_containers[_]}\n\tevery x in containers | init_containers {\n\t\tstartswith(x.image, \"acmecorp.com/\")\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"acmecorp.com/bitcoin-miner\"},{\"image\":\"acmecorp.com/webapp\"}],\"init_containers\":[{\"image\":\"bitcoin-miner\"}]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:57"
+  },
+  {
+    "id": "L056-affixes.ex5",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L025-every",
+      "L056-affixes"
+    ],
+    "note": "every/example every/some, fail",
+    "modules": [
+      "package test\n\nallowed_repos := {\"hooli.com/\", \"acmecorp.net/\"}\n\np if {\n\tevery c in input.containers {\n\t\tsome repo in allowed_repos\n\t\tstartswith(c.image, repo)\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"hooli.com/bitcoin-miner\"},{\"image\":\"acmecorp.net/webapp\"},{\"image\":\"nginx\"}]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:77"
+  },
+  {
+    "id": "L056-affixes.ex6",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L025-every",
+      "L056-affixes"
+    ],
+    "note": "every/example every/some, success",
+    "modules": [
+      "package test\n\nallowed_repos := {\"hooli.com/\", \"acmecorp.net/\"}\n\np if {\n\tevery c in input.containers {\n\t\tsome repo in allowed_repos\n\t\tstartswith(c.image, repo)\n\t}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"containers\":[{\"image\":\"hooli.com/bitcoin-miner\"},{\"image\":\"acmecorp.net/webapp\"},{\"image\":\"hooli.com/nginx\"}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:97"
+  },
+  {
+    "id": "L056-affixes.ex7",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L043-count",
+      "L056-affixes"
+    ],
+    "note": "logic_op/builtin_calls: and with builtins on both sides",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  count(input.xs) > 0 and startswith(input.s, \"/\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,3],\"s\":\"/etc/hosts\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/builtin_calls.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex8",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L043-count",
+      "L056-affixes"
+    ],
+    "note": "logic_op/builtin_calls: and with builtins, rhs fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  count(input.xs) > 0 and startswith(input.s, \"/\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,3],\"s\":\"no-leading-slash\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/builtin_calls.yaml:18"
+  },
+  {
+    "id": "L056-affixes.ex9",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L043-count",
+      "L056-affixes"
+    ],
+    "note": "logic_op/builtin_calls: or with builtins on both sides",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  count(input.xs) > 0 or endswith(input.s, \".txt\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[],\"s\":\"report.txt\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/builtin_calls.yaml:32"
+  },
+  {
+    "id": "L056-affixes.ex10",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/\",\"d/\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex11",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:22"
+  },
+  {
+    "id": "L056-affixes.ex12",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/b/\",\"a/\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:40"
+  },
+  {
+    "id": "L056-affixes.ex13",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"d/\",\"e/f/g\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:59"
+  },
+  {
+    "id": "L056-affixes.ex14",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"aa/b\",\"e/f\"],\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:78"
+  },
+  {
+    "id": "L056-affixes.ex15",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/b\",\"e/f\"],\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:97"
+  },
+  {
+    "id": "L056-affixes.ex16",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"b/cc\"],\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:115"
+  },
+  {
+    "id": "L056-affixes.ex17",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/b\",\"e/f\"],\"strings\":[]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:132"
+  },
+  {
+    "id": "L056-affixes.ex18",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:147"
+  },
+  {
+    "id": "L056-affixes.ex19",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[],\"strings\":[]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:163"
+  },
+  {
+    "id": "L056-affixes.ex20",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefix)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefix\":\"a/\",\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:176"
+  },
+  {
+    "id": "L056-affixes.ex21",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefix)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefix\":\"d/\",\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:193"
+  },
+  {
+    "id": "L056-affixes.ex22",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.string, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/\",\"d/\"],\"string\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:209"
+  },
+  {
+    "id": "L056-affixes.ex23",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.string, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"g/\",\"d/\"],\"string\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:225"
+  },
+  {
+    "id": "L056-affixes.ex24",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/match",
+    "modules": [
+      "package test\n\nstrings_set contains str if {\n\tstr := input.strings[_]\n}\n\nprefixes_set contains prefix if {\n\tprefix := input.prefixes[_]\n}\n\np if {\n\tstrings.any_prefix_match(strings_set, prefixes_set)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/\",\"d/\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:240"
+  },
+  {
+    "id": "L056-affixes.ex25",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/nomatch",
+    "modules": [
+      "package test\n\nstrings_set contains str if {\n\tstr := input.strings[_]\n}\n\nprefixes_set contains prefix if {\n\tprefix := input.prefixes[_]\n}\n\np if {\n\tstrings.any_prefix_match(strings_set, prefixes_set)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:267"
+  },
+  {
+    "id": "L056-affixes.ex26",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[\"1\",\"2\",\"3\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:293"
+  },
+  {
+    "id": "L056-affixes.ex27",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":1}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:311"
+  },
+  {
+    "id": "L056-affixes.ex28",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"1\",\"2\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:326"
+  },
+  {
+    "id": "L056-affixes.ex29",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":1,\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:344"
+  },
+  {
+    "id": "L056-affixes.ex30",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[1,2,3]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_prefix_match: operand 1 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:360"
+  },
+  {
+    "id": "L056-affixes.ex31",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":1}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_prefix_match: operand 1 must be one of {string, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:379"
+  },
+  {
+    "id": "L056-affixes.ex32",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[1,2],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_prefix_match: operand 2 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:395"
+  },
+  {
+    "id": "L056-affixes.ex33",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":1,\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_prefix_match: operand 2 must be one of {string, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:414"
+  },
+  {
+    "id": "L056-affixes.ex34",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/empty_string_in_strings_nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"z/\"],\"strings\":[\"a/b/c\",\"\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:431"
+  },
+  {
+    "id": "L056-affixes.ex35",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/empty_string_in_strings_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"z/\",\"e/f\"],\"strings\":[\"a/b/c\",\"\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:448"
+  },
+  {
+    "id": "L056-affixes.ex36",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/empty_prefix_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"z/\",\"\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:467"
+  },
+  {
+    "id": "L056-affixes.ex37",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/empty_string_and_empty_prefix_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"z/\",\"\"],\"strings\":[\"\",\"a/b/c\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:486"
+  },
+  {
+    "id": "L056-affixes.ex38",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/single string match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"d/\",\"a/\"],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:504"
+  },
+  {
+    "id": "L056-affixes.ex39",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/single string nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"d/\"],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:520"
+  },
+  {
+    "id": "L056-affixes.ex40",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/single string match in set",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(\"a/b/c\", {\"d/\", \"a/\"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:534"
+  },
+  {
+    "id": "L056-affixes.ex41",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/single string type_error_nostrict after match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/\",1],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:545"
+  },
+  {
+    "id": "L056-affixes.ex42",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_prefix_match/single string type_error_strict after match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_prefix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"a/\",1],\"strings\":\"a/b/c\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_prefix_match: operand 2 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anyprefixmatch.yaml:560"
+  },
+  {
+    "id": "L056-affixes.ex43",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/c\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex44",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/f\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:22"
+  },
+  {
+    "id": "L056-affixes.ex45",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/b/c\",\"/d\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:40"
+  },
+  {
+    "id": "L056-affixes.ex46",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/a\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:59"
+  },
+  {
+    "id": "L056-affixes.ex47",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"],\"suffixes\":[\"b/cc\",\"f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:78"
+  },
+  {
+    "id": "L056-affixes.ex48",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"],\"suffixes\":[\"b/c\",\"f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:97"
+  },
+  {
+    "id": "L056-affixes.ex49",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"aa/bb/cc\",\"aa/bb/dd\",\"ee/ff/gg\"],\"suffixes\":[\"aa/b\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:115"
+  },
+  {
+    "id": "L056-affixes.ex50",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[],\"suffixes\":[\"a/b\",\"e/f\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:132"
+  },
+  {
+    "id": "L056-affixes.ex51",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:147"
+  },
+  {
+    "id": "L056-affixes.ex52",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[],\"suffixes\":[]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:163"
+  },
+  {
+    "id": "L056-affixes.ex53",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffix)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffix\":\"/c\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:176"
+  },
+  {
+    "id": "L056-affixes.ex54",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffix)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffix\":\"/h\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:193"
+  },
+  {
+    "id": "L056-affixes.ex55",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.string, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"string\":\"a/b/c\",\"suffixes\":[\"/c\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:209"
+  },
+  {
+    "id": "L056-affixes.ex56",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.string, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"string\":\"a/b/g\",\"suffixes\":[\"/c\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:225"
+  },
+  {
+    "id": "L056-affixes.ex57",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/match",
+    "modules": [
+      "package test\n\nstrings_set contains str if {\n\tstr := input.strings[_]\n}\n\nsuffixes_set contains suffix if {\n\tsuffix := input.suffixes[_]\n}\n\np if {\n\tstrings.any_suffix_match(strings_set, suffixes_set)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/c\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:240"
+  },
+  {
+    "id": "L056-affixes.ex58",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/nomatch",
+    "modules": [
+      "package test\n\nstrings_set contains str if {\n\tstr := input.strings[_]\n}\n\nsuffixes_set contains suffix if {\n\tsuffix := input.suffixes[_]\n}\n\np if {\n\tstrings.any_suffix_match(strings_set, suffixes_set)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"],\"suffixes\":[\"/f\",\"/a\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:267"
+  },
+  {
+    "id": "L056-affixes.ex59",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[1,2,3]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:293"
+  },
+  {
+    "id": "L056-affixes.ex60",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":1}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:311"
+  },
+  {
+    "id": "L056-affixes.ex61",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[1,2],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:326"
+  },
+  {
+    "id": "L056-affixes.ex62",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_nostrict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":1,\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:344"
+  },
+  {
+    "id": "L056-affixes.ex63",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":[1,2,3]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_suffix_match: operand 1 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:360"
+  },
+  {
+    "id": "L056-affixes.ex64",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[\"f/\",\"d/\"],\"strings\":1}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_suffix_match: operand 1 must be one of {string, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:379"
+  },
+  {
+    "id": "L056-affixes.ex65",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":[1,2],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_suffix_match: operand 2 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:395"
+  },
+  {
+    "id": "L056-affixes.ex66",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/type_error_strict",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.prefixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"prefixes\":1,\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_suffix_match: operand 2 must be one of {string, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:414"
+  },
+  {
+    "id": "L056-affixes.ex67",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/empty_string_in_strings_nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/z\"],\"strings\":[\"a/b/c\",\"\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:431"
+  },
+  {
+    "id": "L056-affixes.ex68",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/empty_string_in_strings_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/z\",\"f/g\"],\"strings\":[\"a/b/c\",\"\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:448"
+  },
+  {
+    "id": "L056-affixes.ex69",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/empty_suffix_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/z\",\"\"],\"strings\":[\"a/b/c\",\"a/b/d\",\"e/f/g\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:467"
+  },
+  {
+    "id": "L056-affixes.ex70",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/empty_string_and_empty_suffix_match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/z\",\"\"],\"strings\":[\"\",\"a/b/c\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:486"
+  },
+  {
+    "id": "L056-affixes.ex71",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/single string match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/d\",\"/c\"],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:504"
+  },
+  {
+    "id": "L056-affixes.ex72",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/single string nomatch",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/d\"],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:520"
+  },
+  {
+    "id": "L056-affixes.ex73",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/single string match in set",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(\"a/b/c\", {\"/d\", \"/c\"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:534"
+  },
+  {
+    "id": "L056-affixes.ex74",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/single string type_error_nostrict after match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/c\",1],\"strings\":\"a/b/c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:545"
+  },
+  {
+    "id": "L056-affixes.ex75",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/any_suffix_match/single string type_error_strict after match",
+    "modules": [
+      "package test\n\np if {\n\tstrings.any_suffix_match(input.strings, input.suffixes)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"suffixes\":[\"/c\",1],\"strings\":\"a/b/c\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.any_suffix_match: operand 2 must be array of strings but got array containing number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-anysuffixmatch.yaml:560"
+  },
+  {
+    "id": "L056-affixes.ex76",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/startswith",
+    "modules": [
+      "package generated\n\np if {\n\tstartswith(\"abcdefgh\", \"abcd\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0897.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex77",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/startswith: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tstartswith(\"abcdefgh\", \"bcd\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0898.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex78",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/endswith",
+    "modules": [
+      "package generated\n\np if {\n\tendswith(\"abcdefgh\", \"fgh\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0899.yaml:3"
+  },
+  {
+    "id": "L056-affixes.ex79",
+    "leaf": "L056-affixes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L056-affixes"
+    ],
+    "note": "strings/endswith: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tendswith(\"abcdefgh\", \"fg\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0900.yaml:3"
+  }
+]

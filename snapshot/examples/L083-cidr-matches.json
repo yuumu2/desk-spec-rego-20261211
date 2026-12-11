@@ -1,0 +1,403 @@
+[
+  {
+    "id": "L083-cidr-matches.ex1",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/strings",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches(\"1.1.1.0/24\", \"1.1.1.1\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "1.1.1.0/24",
+              "1.1.1.1"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0104.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex2",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/arrays",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches([\"1.1.2.0/24\", \"1.1.1.0/24\"], [\"1.1.1.1\", \"1.1.2.1\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0105.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex3",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/arrays of tuples",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches([[\"1.1.2.0/24\", 1], \"1.1.1.0/24\"], [\"1.1.1.1\", \"1.1.2.1\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0106.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex4",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/bad array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = data.a[0]\n\tnet.cidr_contains_matches([\"1.1.2.0/24\", \"1.1.1.0/24\"], [\"1.1.1.1\", __local2__], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_contains_matches: operand 2: element must be string or non-empty array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0107.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex5",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/sets of strings",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches({\"1.1.1.0/24\", \"1.1.2.0/24\"}, {\"1.1.1.1\", \"1.1.2.1\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "1.1.1.0/24",
+              "1.1.1.1"
+            ],
+            [
+              "1.1.2.0/24",
+              "1.1.2.1"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0108.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex6",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/sets of tuples",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches({[\"1.1.1.0/24\", \"bar\"], [\"1.1.2.0/24\", \"foo\"]}, {[\"1.1.1.1\", \"baz\"], [\"1.1.2.1\", \"qux\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "1.1.1.0/24",
+                "bar"
+              ],
+              [
+                "1.1.1.1",
+                "baz"
+              ]
+            ],
+            [
+              [
+                "1.1.2.0/24",
+                "foo"
+              ],
+              [
+                "1.1.2.1",
+                "qux"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0109.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex7",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/bad set",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = data.a[0]\n\tnet.cidr_contains_matches({[\"1.1.1.0/24\", \"bar\"], [\"1.1.2.0/24\", \"foo\"]}, {__local2__, [\"1.1.2.1\", \"qux\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_contains_matches: operand 2: element must be string or non-empty array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0110.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex8",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/bad set tuple element",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches({[\"1.1.1.0/24\", \"bar\"], [\"1.1.2.0/24\", \"foo\"]}, {[], [\"1.1.2.1\", \"qux\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_contains_matches: operand 2: element must be string or non-empty array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0111.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex9",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/objects",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnet.cidr_contains_matches({\"k1\": \"1.1.1.1/24\", \"k2\": [\"1.1.1.2/24\", 1]}, \"1.1.1.128\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "k1",
+              "1.1.1.128"
+            ],
+            [
+              "k2",
+              "1.1.1.128"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-0112.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex10",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/bare ip address is not a cidr",
+    "modules": [
+      "package test\n\np := net.cidr_contains_matches(\"10.1.2.3\", [\"10.1.2.3\"])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "invalid CIDR address: 10.1.2.3"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-bare-ip.yaml:3"
+  },
+  {
+    "id": "L083-cidr-matches.ex11",
+    "leaf": "L083-cidr-matches",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L083-cidr-matches"
+    ],
+    "note": "netcidrcontainsmatches/bare ip address as a match",
+    "modules": [
+      "package test\n\np := net.cidr_contains_matches([\"10.1.2.0/24\"], [\"10.1.2.3\"])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrcontainsmatches/test-netcidrcontainsmatches-bare-ip.yaml:13"
+  }
+]

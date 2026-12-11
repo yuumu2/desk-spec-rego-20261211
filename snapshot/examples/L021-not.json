@@ -1,0 +1,424 @@
+[
+  {
+    "id": "L021-not.ex1",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not"
+    ],
+    "note": "compositebasedereference/array",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.a[[0]]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/compositebasedereference/test-compositebasedereference-1073.yaml:3"
+  },
+  {
+    "id": "L021-not.ex2",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not"
+    ],
+    "note": "compositebasedereference/object",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.a[{\"b\": \"c\"}]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/compositebasedereference/test-compositebasedereference-1074.yaml:3"
+  },
+  {
+    "id": "L021-not.ex3",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not"
+    ],
+    "note": "compositebasedereference/set",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.a[[\"b\"]]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/compositebasedereference/test-compositebasedereference-1075.yaml:3"
+  },
+  {
+    "id": "L021-not.ex4",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/neg: constants",
+    "modules": [
+      "package generated\n\np if {\n\tnot true = false\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-0777.yaml:3"
+  },
+  {
+    "id": "L021-not.ex5",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/neg: constants",
+    "modules": [
+      "package generated\n\np if {\n\tnot true = true\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-0778.yaml:3"
+  },
+  {
+    "id": "L021-not.ex6",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/neg: set contains",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.generated.q.v0\n}\n\nq contains x if {\n\tdata.b[x] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-0779.yaml:3"
+  },
+  {
+    "id": "L021-not.ex7",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/neg: set contains undefined",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.generated.q.v2\n}\n\nq contains x if {\n\tdata.b[x] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-0780.yaml:3"
+  },
+  {
+    "id": "L021-not.ex8",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/pos: ref with variable",
+    "modules": [
+      "package test\n\np := y if {\n\ty := \"v0\"\n\tnot data.test.q[y]\n}\n\nq contains x if {\n\tdata.b[x] = v\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "v0"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-data-ref-with-var.yaml:3"
+  },
+  {
+    "id": "L021-not.ex9",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "negation/neg: ref with variable",
+    "modules": [
+      "package test\n\np := y if {\n\ty := \"v1\"\n\tnot data.test.q[y]\n}\n\nq contains x if {\n\tdata.b[x] = v\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-data-ref-with-var.yaml:23"
+  },
+  {
+    "id": "L021-not.ex10",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L021-not"
+    ],
+    "note": "negation/neg: ref with variable (hit) and virtual doc (miss))",
+    "modules": [
+      "package foo\n\np if {\n\tk := \"p\"\n\tnot data.bar[k]\n}\n",
+      "package bar\n\np := 7\n"
+    ],
+    "query": "data.foo.p = x",
+    "data": "{\"bar\":{\"q\":\"8\"}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-data-ref-with-var.yaml:42"
+  },
+  {
+    "id": "L021-not.ex11",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L021-not"
+    ],
+    "note": "negation/neg: ref with variable (miss) and virtual doc (hit)",
+    "modules": [
+      "package foo\n\np if {\n\tk := \"q\"\n\tnot data.bar[k]\n}\n",
+      "package bar\n\np := 7\n"
+    ],
+    "query": "data.foo.p = x",
+    "data": "{\"bar\":{\"q\":\"8\"}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-negation-data-ref-with-var.yaml:60"
+  },
+  {
+    "id": "L021-not.ex12",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L016-imports",
+      "L021-not"
+    ],
+    "note": "negation/not-body: negated and non-negated unification on same var, calls, rearranged",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np := a if {\n  not a = f(1)\n  a = f(2)\n}\n\nf(x) := x\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:127"
+  },
+  {
+    "id": "L021-not.ex13",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L019-virtual-docs",
+      "L021-not"
+    ],
+    "note": "negation/not-body: explicit body, future.keywords wildcard import",
+    "modules": [
+      "package negation\n\nimport future.keywords\n\np if {\n  not {\n    input.a\n    input.b\n  }\n}\n\nq if {\n  not {\n    input.a and input.b\n  }\n}\n\nr if {\n  not (input.a or input.b)\n}\n"
+    ],
+    "query": "data.negation = x",
+    "input": "{\"a\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": true,
+            "q": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:320"
+  },
+  {
+    "id": "L021-not.ex14",
+    "leaf": "L021-not",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not"
+    ],
+    "note": "virtualdocs/no suffix: complete incr",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.generated.q\n}\n\nq if {\n\tfalse\n}\n\nq := false\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0680.yaml:3"
+  }
+]

@@ -1,0 +1,436 @@
+[
+  {
+    "id": "L062-json-filter.ex1",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/base",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0218.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex2",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/multiple roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a/b/c\", \"e\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7
+              }
+            },
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0219.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex3",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/multiple roots array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, [\"a/b/c\", \"e\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7
+              }
+            },
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0220.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex4",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/shared roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}, \"e\": 9}}, {\"a/b/c\", \"a/e\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7
+              },
+              "e": 9
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0221.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex5",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/conflict",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": 7}}, {\"a\", \"a/b\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": 7
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0222.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex6",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/empty list",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": 7}, set(), __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0223.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex7",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/empty object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({}, {\"a/b\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0224.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex8",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/arrays",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": [{\"b\": 7, \"c\": 8}, {\"d\": 9}]}, {\"a/0/b\", \"a/1\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              {
+                "b": 7
+              },
+              {
+                "d": 9
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0225.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex9",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/object with number keys",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": [{\"1\": [\"b\", \"c\", \"d\"]}, {\"x\": \"y\"}]}, {\"a/0/1/2\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              {
+                "1": [
+                  "d"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0226.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex10",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/arrays of roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {[\"a\", \"b\", \"c\"], [\"e\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7
+              }
+            },
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0227.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex11",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilter/mixed root types",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8, \"x\": 0}}, \"e\": 9}, {\"a/b/d\", [\"a\", \"b\", \"c\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7,
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilter/test-jsonfilter-0228.yaml:3"
+  },
+  {
+    "id": "L062-json-filter.ex12",
+    "leaf": "L062-json-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L062-json-filter"
+    ],
+    "note": "jsonfilteridempotent/TestBuiltinJSONFilterIdempotent",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = {\"a\": {\"b\": 2, \"c\": 3}}\n\tjson.filter(__local0__, {\"a/b\"}, __local1__)\n\t__local1__ = {\"a\": {\"b\": 2}}\n\tjson.filter(__local0__, {\"a/c\"}, __local2__)\n\t__local2__ = {\"a\": {\"c\": 3}}\n\t__local0__ = {\"a\": {\"b\": 2, \"c\": 3}}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonfilteridempotent/test-jsonfilteridempotent-0229.yaml:3"
+  }
+]

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "L076-regex-replace.ex1",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: test pattern match and replace",
+    "modules": [
+      "package test\np := regex.replace(\"-wy-wxxy-\", \"w(x*)y\", \"0\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "-0-0-"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:3"
+  },
+  {
+    "id": "L076-regex-replace.ex2",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: work with groups",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"(foo)\", \"$1$1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foofoo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:11"
+  },
+  {
+    "id": "L076-regex-replace.ex3",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: bad regex pattern: Syntax error",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"[\", \"$1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:19"
+  },
+  {
+    "id": "L076-regex-replace.ex4",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: anchored RE, start",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"^[a-z]\", \"F\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Foo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:26"
+  },
+  {
+    "id": "L076-regex-replace.ex5",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: anchored RE, start+end, no match",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"^[a-z]$\", \"F\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:34"
+  },
+  {
+    "id": "L076-regex-replace.ex6",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: anchored RE, start+end, match",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"^[a-z]+$\", \"M\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "M"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:42"
+  },
+  {
+    "id": "L076-regex-replace.ex7",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: anchored RE, end",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"[a-z]$\", \"F\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foF"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:50"
+  },
+  {
+    "id": "L076-regex-replace.ex8",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: anchored RE, end, no match",
+    "modules": [
+      "package test\np := regex.replace(\"foo\", \"x[a-z]$\", \"F\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:58"
+  },
+  {
+    "id": "L076-regex-replace.ex9",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: per-character match",
+    "modules": [
+      "package test\np := regex.replace(\"foo bar\", \"[a-z]\", \"_\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "___ ___"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:66"
+  },
+  {
+    "id": "L076-regex-replace.ex10",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: match with count",
+    "modules": [
+      "package test\np := regex.replace(\"foo barx\", \"[a-z]{3}\", \"_\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "_ _x"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:74"
+  },
+  {
+    "id": "L076-regex-replace.ex11",
+    "leaf": "L076-regex-replace",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L076-regex-replace"
+    ],
+    "note": "regex.replace: match with count, 2",
+    "modules": [
+      "package test\np := regex.replace(\"foo barx\", \"[a-z]{2}\", \"_\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "_o __"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexreplace/test-regexreplace-0001.yaml:82"
+  }
+]

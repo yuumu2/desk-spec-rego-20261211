@@ -1,0 +1,1685 @@
+[
+  {
+    "id": "L036-interpolation.ex1",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/empty string",
+    "modules": [
+      "package test\n\np := $\"\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:3"
+  },
+  {
+    "id": "L036-interpolation.ex2",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/no template expression",
+    "modules": [
+      "package test\n\np := $\"foo bar baz\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo bar baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:12"
+  },
+  {
+    "id": "L036-interpolation.ex3",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/escapes",
+    "modules": [
+      "package test\n\np := $\"\\t\\n\\\"\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "\t\n\""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:21"
+  },
+  {
+    "id": "L036-interpolation.ex4",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/escaped template expressions",
+    "modules": [
+      "package test\n\na := $\"\\{42}\"\nb := $\"foo \\{42} bar\"\nc := $\"foo \\{42} bar \\{43} baz\"\nd := $\"\\{{42}\"\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "{42}",
+            "b": "foo {42} bar",
+            "c": "foo {42} bar {43} baz",
+            "d": "{42"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:30"
+  },
+  {
+    "id": "L036-interpolation.ex5",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expressions with primitive values",
+    "modules": [
+      "package test\n\np := $\"{42}, {13.37}, {true}, {\"foo\"}, {null}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "42, 13.37, true, foo, null"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:46"
+  },
+  {
+    "id": "L036-interpolation.ex6",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expressions with collection values",
+    "modules": [
+      "package test\n\n# no multi-value sets and maps, as order can't be guaranteed\np := $\"{[]}, {[42, 13.37, true, \"foo\", null]}, {set()}, {{42}}, {{}}, {{\"a\": \"b\"}}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[], [42, 13.37, true, \"foo\", null], set(), {42}, {}, {\"a\": \"b\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:55"
+  },
+  {
+    "id": "L036-interpolation.ex7",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L026-array-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expression with array comprehension",
+    "modules": [
+      "package test\n\na := [\"a\", \"b\", \"c\"]\n\np := $\"{[x | some x in a]}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\"a\", \"b\", \"c\"]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:65"
+  },
+  {
+    "id": "L036-interpolation.ex8",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L027-set-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expression with set comprehension",
+    "modules": [
+      "package test\n\na := [\"a\"]\n\n# no multi-value sets, as order can't be guaranteed\np := $\"{{x | some x in a}}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "{\"a\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:76"
+  },
+  {
+    "id": "L036-interpolation.ex9",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expression with object comprehension",
+    "modules": [
+      "package test\n\n# no multi-value maps, as order can't be guaranteed\na := [\"a\"]\n\np := $\"{{x: x | some x in a}}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "{\"a\": \"a\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:88"
+  },
+  {
+    "id": "L036-interpolation.ex10",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expressions with variables",
+    "modules": [
+      "package test\n\na := \"foo\"\nb := \"bar\"\n\np := $\"{a} {b}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:100"
+  },
+  {
+    "id": "L036-interpolation.ex11",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expressions with refs",
+    "modules": [
+      "package test\n\na := \"foo\"\n\np := $\"{data.test.a} {data.b} {input.c}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":\"bar\"}",
+    "input": "{\"c\":\"baz\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo bar baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:112"
+  },
+  {
+    "id": "L036-interpolation.ex12",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/nested template expressions",
+    "modules": [
+      "package test\n\na := \"foo\"\nb := \"bar\"\n\np := $\"{$\"{a}\"} {$\"{$\"{b}\"} baz\"}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo bar baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:127"
+  },
+  {
+    "id": "L036-interpolation.ex13",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/nested template expressions, undefined outer expression",
+    "modules": [
+      "package test\n\np := $\"{$\"{data.a}\"} {$\"{$\"{data.b}\"} baz\"}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<undefined> bar baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:139"
+  },
+  {
+    "id": "L036-interpolation.ex14",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/nested template expressions, undefined inner expression",
+    "modules": [
+      "package test\n\np := $\"{$\"{data.a}\"} {$\"{$\"{data.b}\"} baz\"}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo <undefined> baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:150"
+  },
+  {
+    "id": "L036-interpolation.ex15",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template expressions with undefined values",
+    "modules": [
+      "package test\n\np := $\"{input.x}, {data.y}\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<undefined>, <undefined>"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:172"
+  },
+  {
+    "id": "L036-interpolation.ex16",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L026-array-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/inside array comprehension",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := [x | some y in a; x := $\"<{y}>\"]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "<foo>",
+            "<bar>"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:181"
+  },
+  {
+    "id": "L036-interpolation.ex17",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L027-set-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/inside set comprehension",
+    "modules": [
+      "package test\n\na := \"foo\"\n\n# Only generate one entry to avoid non-deterministic ordering.\np := {x | x = $\"<{a}>\"}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "<foo>"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:194"
+  },
+  {
+    "id": "L036-interpolation.ex18",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/inside map comprehension",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := {x: y | some k, v in a; x = $\"<{k}>\"; y = $\"<{v}>\"}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "<0>": "<foo>",
+            "<1>": "<bar>"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:207"
+  },
+  {
+    "id": "L036-interpolation.ex19",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/inside map comprehension head",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := {$\"<{k}>\": $\"<{v}>\" | some k, v in a}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "<0>": "<foo>",
+            "<1>": "<bar>"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:220"
+  },
+  {
+    "id": "L036-interpolation.ex20",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L025-every",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/inside every expression, body",
+    "modules": [
+      "package test\n\np if {\n  every i, x in input.l1 {\n    input.l2[i] == $\"<{x}>\"\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"l1\":[\"a\",\"b\",\"c\"],\"l2\":[\"<a>\",\"<b>\",\"<c>\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:233"
+  },
+  {
+    "id": "L036-interpolation.ex21",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/with in template expression",
+    "modules": [
+      "package test\n\na := input.a\n\np := x if {\n  x := $\"foo {a with input as {\"a\" : 42}}\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo 42"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:255"
+  },
+  {
+    "id": "L036-interpolation.ex22",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/with outside template string",
+    "modules": [
+      "package test\n\na := input.a\nb := input.b\n\np := x if {\n  x := $\"foo {a} {b}\"\n    with input.a as 42\n    with input.b as \"bar\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo 42 bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:268"
+  },
+  {
+    "id": "L036-interpolation.ex23",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/with outside template string, overrides",
+    "modules": [
+      "package test\n\na := input.a\nb := input.b\n\np := x if {\n  x := $\"foo {a} {b}\"\n    with input as {\"a\" : 42}\n    with input as {\"b\" : \"bar\"} # overrides above 'with', dropping the 'a' field\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo <undefined> bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:284"
+  },
+  {
+    "id": "L036-interpolation.ex24",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/template-string function arg",
+    "modules": [
+      "package test\n\np := f(\"foo bar\")\n\nf($\"{x} {input.y}\") := 42 if {\n    x = \"foo\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 42
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:300"
+  },
+  {
+    "id": "L036-interpolation.ex25",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/some",
+    "modules": [
+      "package test\n\nusers := {\"user_1\", \"user_2\"}\nid := 1\n\np if {\n  $\"user_{id}\" in users\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation.yaml:315"
+  },
+  {
+    "id": "L036-interpolation.ex26",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/empty string",
+    "modules": [
+      "package test\n\np := $``\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:3"
+  },
+  {
+    "id": "L036-interpolation.ex27",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/no template expression",
+    "modules": [
+      "package test\n\np := $`foo\nbar\nbaz\n`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo\nbar\nbaz\n"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:12"
+  },
+  {
+    "id": "L036-interpolation.ex28",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/escaped template expressions",
+    "modules": [
+      "package test\n\na := $`\\{42}`\nb := $`foo \\{42} bar`\nc := $`foo \\{42} bar \\{43} baz`\nd := $`\\{{42}`\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "{42}",
+            "b": "foo {42} bar",
+            "c": "foo {42} bar {43} baz",
+            "d": "{42"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:27"
+  },
+  {
+    "id": "L036-interpolation.ex29",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with primitive values",
+    "modules": [
+      "package test\n\np := $`{42},\n{13.37},\n{true},\n{\"foo\"},\n{null}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "42,\n13.37,\ntrue,\nfoo,\nnull"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:43"
+  },
+  {
+    "id": "L036-interpolation.ex30",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with collection values",
+    "modules": [
+      "package test\n\n# no multi-value sets and maps, as order can't be guaranteed\np := $`{[]},\n{[42, 13.37, true, \"foo\", null]},\n{set()},\n{{42}},\n{{}},\n{{\"a\": \"b\"}}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[],\n[42, 13.37, true, \"foo\", null],\nset(),\n{42},\n{},\n{\"a\": \"b\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:56"
+  },
+  {
+    "id": "L036-interpolation.ex31",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L026-array-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expression with array comprehension",
+    "modules": [
+      "package test\n\na := [\"a\", \"b\", \"c\"]\n\np := $`{[x | some x in a]}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\"a\", \"b\", \"c\"]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:71"
+  },
+  {
+    "id": "L036-interpolation.ex32",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L027-set-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expression with set comprehension",
+    "modules": [
+      "package test\n\na := [\"a\"]\n\n# no multi-value sets, as order can't be guaranteed\np := $`{{x | some x in a}}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "{\"a\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:82"
+  },
+  {
+    "id": "L036-interpolation.ex33",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expression with object comprehension",
+    "modules": [
+      "package test\n\n# no multi-value maps, as order can't be guaranteed\na := [\"a\"]\n\np := $`{{x: x | some x in a}}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "{\"a\": \"a\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:94"
+  },
+  {
+    "id": "L036-interpolation.ex34",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with variables",
+    "modules": [
+      "package test\n\na := \"foo\"\nb := \"bar\"\n\np := $`{a}\n{b}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo\nbar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:106"
+  },
+  {
+    "id": "L036-interpolation.ex35",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with refs",
+    "modules": [
+      "package test\n\na := \"foo\"\n\np := $`{data.test.a}\n{data.b}\n{input.c}`\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":\"bar\"}",
+    "input": "{\"c\":\"baz\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo\nbar\nbaz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:119"
+  },
+  {
+    "id": "L036-interpolation.ex36",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/nested template expressions",
+    "modules": [
+      "package test\n\na := \"foo\"\nb := \"bar\"\n\np := $`{$\"{a}\"}\n{$`{$`{b}`}\nbaz`}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo\nbar\nbaz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:136"
+  },
+  {
+    "id": "L036-interpolation.ex37",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/nested template expressions, undefined outer expression",
+    "modules": [
+      "package test\n\np := $`{$\"{data.a}\"}\n{$`{$\"{data.b}\"}\nbaz`}`\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"b\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<undefined>\nbar\nbaz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:150"
+  },
+  {
+    "id": "L036-interpolation.ex38",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/nested template expressions, undefined inner expression",
+    "modules": [
+      "package test\n\np := $`{$\"{data.a}\"}\n{$`{$\"{data.b}\"}\nbaz`}`\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo\n<undefined>\nbaz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:163"
+  },
+  {
+    "id": "L036-interpolation.ex39",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template expressions with undefined values",
+    "modules": [
+      "package test\n\np := $`{input.x},\n{data.y}`\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<undefined>,\n<undefined>"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:189"
+  },
+  {
+    "id": "L036-interpolation.ex40",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L026-array-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/inside array comprehension",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := [x | some y in a; x := $`<v>\n{y}\n</v>`]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "<v>\nfoo\n</v>",
+            "<v>\nbar\n</v>"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:199"
+  },
+  {
+    "id": "L036-interpolation.ex41",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L027-set-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/inside set comprehension",
+    "modules": [
+      "package test\n\na := \"foo\"\n\n# Only generate one entry to avoid non-deterministic ordering.\np := {x | x = $`<v>\n{a}\n</v>`}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "<v>\nfoo\n</v>"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:214"
+  },
+  {
+    "id": "L036-interpolation.ex42",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/inside map comprehension",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := {x: y | some k, v in a; x = $`<{k}>`; y = $`<{v}>`}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "<0>": "<foo>",
+            "<1>": "<bar>"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:229"
+  },
+  {
+    "id": "L036-interpolation.ex43",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/inside map comprehension head",
+    "modules": [
+      "package test\n\na := [\"foo\", \"bar\"]\n\np := {$`<{k}>`: $`<{v}>` | some k, v in a}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "<0>": "<foo>",
+            "<1>": "<bar>"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:242"
+  },
+  {
+    "id": "L036-interpolation.ex44",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L025-every",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/inside every expression, body",
+    "modules": [
+      "package test\np if {\n  every i, x in input.l1 {\n    input.l2[i] == $`<{x}>`\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"l1\":[\"a\",\"b\",\"c\"],\"l2\":[\"<a>\",\"<b>\",\"<c>\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:255"
+  },
+  {
+    "id": "L036-interpolation.ex45",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/with in template expression",
+    "modules": [
+      "package test\n\na := input.a\n\np := x if {\n  x := $`foo {a with input as {\"a\" : 42}}`\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo 42"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:276"
+  },
+  {
+    "id": "L036-interpolation.ex46",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/with outside template string",
+    "modules": [
+      "package test\n\na := input.a\nb := input.b\n\np := x if {\n  x := $`foo {a} {b}`\n    with input.a as 42\n    with input.b as \"bar\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo 42 bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:289"
+  },
+  {
+    "id": "L036-interpolation.ex47",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/with outside template string, overrides",
+    "modules": [
+      "package test\n\na := input.a\nb := input.b\n\np := x if {\n  x := $`foo {a} {b}`\n    with input as {\"a\" : 42}\n    with input as {\"b\" : \"bar\"} # overrides above 'with', dropping the 'a' field\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo <undefined> bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:305"
+  },
+  {
+    "id": "L036-interpolation.ex48",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/multi-line/template-string function arg",
+    "modules": [
+      "package test\n\np := f(\"foo bar\")\n\nf($`{x} {input.y}`) := 42 if {\n    x = \"foo\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 42
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_multi-line.yaml:321"
+  },
+  {
+    "id": "L036-interpolation.ex49",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/empty template string",
+    "modules": [
+      "package test\n"
+    ],
+    "query": "x = $\"\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:3"
+  },
+  {
+    "id": "L036-interpolation.ex50",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/non-empty template string with no expressions",
+    "modules": [
+      "package test\n"
+    ],
+    "query": "x = $\"foo\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:11"
+  },
+  {
+    "id": "L036-interpolation.ex51",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L014-collections",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/template string with value expressions",
+    "modules": [
+      "package test\n"
+    ],
+    "query": "x = $\"{true} {null} {42} {1.2} {\"foo\"} {[1, 2]} {{1}} {{\"a\": 1}}\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "true null 42 1.2 foo [1, 2] {1} {\"a\": 1}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:19"
+  },
+  {
+    "id": "L036-interpolation.ex52",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/template string with ref expressions (undefined)",
+    "modules": [
+      "package test\n\np if {\n  false\n}\n"
+    ],
+    "query": "x = $\"{data.test.p} {input.y}\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "<undefined> <undefined>"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:27"
+  },
+  {
+    "id": "L036-interpolation.ex53",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/template string with var and ref expressions",
+    "modules": [
+      "package test\n\np if {\n  true\n}\n"
+    ],
+    "query": "x = 42; y = $\"{x} {data.test.p} {data.a} {input.b}\"",
+    "data": "{\"a\":\"foo\"}",
+    "input": "{\"b\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 42,
+          "y": "42 true foo bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:39"
+  },
+  {
+    "id": "L036-interpolation.ex54",
+    "leaf": "L036-interpolation",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L026-array-compr",
+      "L027-set-compr",
+      "L028-object-compr",
+      "L036-interpolation"
+    ],
+    "note": "string-interpolation/query/template string with comprehension expressions",
+    "modules": [
+      "package test\n"
+    ],
+    "query": "x = $\"{[x | x := input.xs[_]]} {{y | y := input.ys[_]}} {{$\"{x}-{y}\": y | x := input.xs[_]; y := input.ys[_]}}\"",
+    "input": "{\"xs\":[\"a\"],\"ys\":[\"c\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\"a\"] {\"c\"} {\"a-c\": \"c\"}"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:64"
+  }
+]

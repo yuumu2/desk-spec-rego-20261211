@@ -1,0 +1,1834 @@
+[
+  {
+    "id": "L029-with-docs.ex1",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L029-with-docs"
+    ],
+    "note": "aggregates/member+some+with",
+    "modules": [
+      "package test\n\np contains [k, v] if {\n\tsome k, v in input with input.foo as \"bar\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "foo",
+              "bar"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:529"
+  },
+  {
+    "id": "L029-with-docs.ex2",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every",
+      "L029-with-docs"
+    ],
+    "note": "every/with: domain",
+    "modules": [
+      "package test\n\np if {\n\tevery v in input { v == 1 } with input as [1, 1, 1]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:151"
+  },
+  {
+    "id": "L029-with-docs.ex3",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in",
+      "L025-every",
+      "L029-with-docs"
+    ],
+    "note": "every/with: body",
+    "modules": [
+      "package test\n\np if {\n\tevery v in [1, 2] { v in input } with input as [1, 2, 1, 0]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:162"
+  },
+  {
+    "id": "L029-with-docs.ex4",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "a with statement replacing the collection is seen",
+    "modules": [
+      "package indexing\n\nu if data.groups.devs.members[input.subject]\n",
+      "package indexing.caller\n\nv if data.indexing.u with data.groups.devs.members as {\"carol\": true}\n"
+    ],
+    "query": "data.indexing.caller.v = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}}}}",
+    "input": "{\"subject\": \"carol\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:91"
+  },
+  {
+    "id": "L029-with-docs.ex5",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L019-virtual-docs",
+      "L029-with-docs"
+    ],
+    "note": "regression/rule refs and package extent",
+    "modules": [
+      "package test\n\nbuz[\"quz\"] := 3 if input == 3\n\nx := y if {\n\ty := buz.quz with input as 3\n}\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "buz": {},
+            "x": 3
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:34"
+  },
+  {
+    "id": "L029-with-docs.ex6",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L019-virtual-docs",
+      "L029-with-docs"
+    ],
+    "note": "regression/rule refs and package extents, multiple modules",
+    "modules": [
+      "package test\n\nx := y if {\n\ty := data.test.buz.quz with input as 3\n}\n",
+      "package test.buz\n\nquz := 3 if input == 3\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "buz": {},
+            "x": 3
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:49"
+  },
+  {
+    "id": "L029-with-docs.ex7",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs"
+    ],
+    "note": "regression/dynamic object to static object comparison (https://github.com/open-policy-agent/opa/issues/6138)",
+    "modules": [
+      "package test\n\nl := [\"a\", \"b\", \"c\"]\n\nobj[k] := v if {\n\tv := [\"a\", \"b\", \"c\"][k]\n\tk < 3\n}\n\nobj[k] := v if {\n\tv := input.m[k]\n}\n\nobj[\"foo\"] := \"bar\" if input.foo\n\nobj[\"baz\"] := true if input.baz\n\ncompare if {\n\t# Comparison with static object that doesn't contain \"optional\" key.\n\tobj == {\n\t\t0: \"a\",\n\t\t1: \"b\",\n\t\t2: \"c\",\n\t}\n\n\tobj == {\n\t\t0: \"a\",\n\t\t1: \"b\",\n\t\t2: \"c\",\n\t\t\"foo\": \"bar\",\n\t} with input.foo as true\n\n\tobj == {\n\t\t0: \"a\",\n\t\t1: \"b\",\n\t\t2: \"c\",\n\t\t\"baz\": true,\n\t} with input.baz as true\n\n\tobj == {\n\t\t0: \"a\",\n\t\t1: \"b\",\n\t\t2: \"c\",\n\t\t3: \"d\",\n\t\t4: \"e\",\n\t\t100: \"f\",\n\t} with input.m as {3: \"d\", 4: \"e\", 100: \"f\"}\n}\n"
+    ],
+    "query": "data.test.compare = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/type/test-regressions.yaml:35"
+  },
+  {
+    "id": "L029-with-docs.ex8",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/input: path replaces non-object input, number",
+    "modules": [
+      "package test\n\np := y if {\n\ty := input.foo with input.foo as input\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "123",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 123
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-input-non-object.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex9",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/input: path replaces non-object input, string",
+    "modules": [
+      "package test\n\np := y if {\n\ty := input.foo with input.foo as input\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "\"foo\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-input-non-object.yaml:15"
+  },
+  {
+    "id": "L029-with-docs.ex10",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/input: path replaces non-object input, array",
+    "modules": [
+      "package test\n\np := y if {\n\ty := input with input.x as 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "[1, 2]",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "x": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-input-non-object.yaml:27"
+  },
+  {
+    "id": "L029-with-docs.ex11",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/input: path on object input, value is input",
+    "modules": [
+      "package test\n\np := y if {\n\ty := input.foo with input.foo as input\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\": \"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "y": "foo"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-input-non-object.yaml:40"
+  },
+  {
+    "id": "L029-with-docs.ex12",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.loopback with input as true\n\tdata.ex.loopback = false with input as false\n}\n",
+      "package ex\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1015.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex13",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with not",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.ex.loopback with input as false\n\tdata.ex.loopback with input as true\n}\n",
+      "package ex\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1016.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex14",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with composite",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.ex.composite[x] with input.foo as [1, 2, 3, 4]\n}\n",
+      "package ex\n\ncomposite contains x if {\n\tinput.foo[_] = x\n\tx > 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1017.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex15",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with vars",
+    "modules": [
+      "package generated\n\np := x if {\n\tfoo = \"hello\"\n\tbar = \"world\"\n\tx = data.ex.vars with input.foo as foo with input.bar as bar\n}\n",
+      "package ex\n\nvars := x if {\n\ty = input.bar\n\tz = input.foo\n\tx = {\"bar\": y, \"foo\": z}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": "world",
+            "foo": "hello"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1018.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex16",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with conflict",
+    "modules": [
+      "package generated\n\np := x if {\n\tx := data.ex.loopback with input.foo as \"x\" with input.foo.bar as \"y\"\n}\n",
+      "package ex\n\nloopback := y if {\n\ttrue\n\ty = input\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": {
+              "bar": "y"
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1019.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex17",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with stack",
+    "modules": [
+      "package generated\n\nr := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nq := x if {\n\tdata.generated.r = x with input.a.c as 2\n}\n\np := x if {\n\tdata.generated.q = x with input.a.b as 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"a\": {\"d\": 3}, \"e\": 4}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": 1,
+              "c": 2,
+              "d": 3
+            },
+            "e": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1020.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex18",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with not stack",
+    "modules": [
+      "package generated\n\nr := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nq := x if {\n\tnot false with input as {}\n\tdata.generated.r = x with input.a.c as 2\n}\n\np := x if {\n\tdata.generated.q = x with input.a.b as 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"a\": {\"d\": 3}, \"e\": 4}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": 1,
+              "c": 2,
+              "d": 3
+            },
+            "e": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1021.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex19",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with stack (data)",
+    "modules": [
+      "package generated\n\nr := __local0__ if {\n\ttrue\n\t__local0__ = data.test\n}\n\nq := x if {\n\tdata.generated.r = x with data.test.a.c as 2\n}\n\np := x if {\n\tdata.generated.q = x with data.test.a.b as 1\n}\n",
+      "package test.a\n\nd := 3\n",
+      "package test\n\ne := 4\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": 1,
+              "c": 2,
+              "d": 3
+            },
+            "e": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1022.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex20",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with not stack (data)",
+    "modules": [
+      "package test.a\n\nd := 3\n",
+      "package test\n\ne := 4\n",
+      "package generated\n\nr := __local0__ if {\n\ttrue\n\t__local0__ = data.test\n}\n\nn1 if {\n\tdata.test.a.z = 7\n}\n\nn if {\n\tnot data.generated.n1\n}\n\nq := x if {\n\tnot data.generated.n with data.test.a.z as 7\n\tdata.generated.r = x with data.test.a.c as 2\n}\n\np := x if {\n\tdata.generated.q = x with data.test.a.b as 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": 1,
+              "c": 2,
+              "d": 3
+            },
+            "e": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1023.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex21",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with stack overwrites",
+    "modules": [
+      "package generated\n\nq := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\np := x if {\n\tdata.generated.q = x with input.a as {\"d\": 3}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"a\": {\"b\": 1, \"c\": 2}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "d": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1024.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex22",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with stack overwrites (data)",
+    "modules": [
+      "package generated\n\nq := __local0__ if {\n\ttrue\n\t__local0__ = data.test\n}\n\np := x if {\n\tdata.generated.q = x with data.test.a as {\"d\": 3}\n}\n",
+      "package test\n\na := {\"b\": 1, \"c\": 2}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "d": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1025.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex23",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a[_] = x\n\tnot data.ex.input_eq with input.x as x\n}\n",
+      "package ex\n\ninput_eq if {\n\tinput.x = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1026.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex24",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate input stack",
+    "modules": [
+      "package generated\n\np := [x, y] if {\n\tx = input with input as \"a\"\n\ty = input\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "\"b\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1027.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex25",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate input stack iteration",
+    "modules": [
+      "package generated\n\nq contains x if {\n\tinput[_] = x\n}\n\np contains [x, y] if {\n\tdata.generated.q[x] with input as [\"a\", \"b\"]\n\ty = input\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "\"c\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1028.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex26",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate virtual cache",
+    "modules": [
+      "package generated\n\nq := \"a\" if {\n\tinput = x\n\tx = 1\n}\n\nq := \"b\" if {\n\tinput = x\n\tx = 2\n}\n\np := [x, y] if {\n\tdata.generated.q = x with input as 1\n\tdata.generated.q = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "2",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1029.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex27",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate data stack",
+    "modules": [
+      "package generated\n\nq := \"b\"\n\np := [x, y] if {\n\tdata.generated.q = x with data.generated.q as \"a\"\n\tdata.generated.q = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1030.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex28",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with invalidate data stack iteration",
+    "modules": [
+      "package generated\n\nq contains \"c\"\n\np contains [x, y] if {\n\tdata.generated.q[x] with data.generated.q as {\"a\", \"b\"}\n\ty = data.generated.q\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "a",
+              [
+                "c"
+              ]
+            ],
+            [
+              "b",
+              [
+                "c"
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1031.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex29",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with basic data",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.allow_basic = true with data.a as \"testdata\"\n}\n",
+      "package ex\n\nallow_basic if {\n\tdata.a = \"testdata\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1032.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex30",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with map data overwrite",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.allow_merge_1 = true with data.b.v2 as \"world\"\n}\n",
+      "package ex\n\nallow_merge_1 if {\n\tdata.b = {\"v1\": \"hello\", \"v2\": \"world\"}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1033.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex31",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with map data new key",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.allow_merge_2 = true with data.b.v2 as \"world\" with data.b.v3 as \"again\"\n}\n",
+      "package ex\n\nallow_merge_2 if {\n\tdata.b = {\"v1\": \"hello\", \"v2\": \"world\", \"v3\": \"again\"}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1034.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex32",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with data conflict",
+    "modules": [
+      "package generated\n\ndefault p := false\n\np if {\n\tdata.ex.allow_basic = true with data.a.b as 5\n}\n",
+      "package ex\n\nallow_basic if {\n\tdata.a = \"testdata\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1035.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex33",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with base doc exact value",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a.b[x] = 1 with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "c",
+            "e"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1036.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex34",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with base doc any index",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a.b[x] with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "c",
+            "d",
+            "e"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1037.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex35",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/undefined_1",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a.b.c with data.a.b as 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1038.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex36",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/undefined_2",
+    "modules": [
+      "package generated\n\np if {\n\tdata.l.a with data.l as 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"l\":[{\"a\":\"bob\",\"b\":-1,\"c\":[1,2,3,4]},{\"a\":\"alice\",\"b\":1,\"c\":[2,3,4,5],\"d\":null}]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1039.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex37",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with virtual doc exact value",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.ex.virtual = x with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n",
+      "package ex\n\nvirtual contains x if {\n\tdata.a.b[x] = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "c",
+              "e"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1040.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex38",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with virtual doc any index",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.ex.virtual[x] with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n",
+      "package ex\n\nvirtual contains x if {\n\tdata.a.b[x] = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "c",
+            "e"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1041.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex39",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with virtual doc specific index",
+    "modules": [
+      "package generated\n\np := y if {\n\ty = data.ex.virtual.c with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n",
+      "package ex\n\nvirtual contains x if {\n\tdata.a.b[x] = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1042.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex40",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with virtual doc not specific index",
+    "modules": [
+      "package generated\n\np if {\n\tnot data.ex.virtual.d with data.a.b as {\"c\": 1, \"d\": 2, \"e\": 1}\n}\n",
+      "package ex\n\nvirtual contains x if {\n\tdata.a.b[x] = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1043.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex41",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with mock var",
+    "modules": [
+      "package generated\n\np := y if {\n\ty = data.ex.mock_var with data.ex.mock_var as {\"c\": 1, \"d\": 2}\n}\n",
+      "package ex\n\nmock_var := {\"a\": 0, \"b\": 0}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "c": 1,
+            "d": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1044.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex42",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with mock rule",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.mock_rule with data.ex.mock_rule as true\n}\n",
+      "package ex\n\nmock_rule := false if {\n\t1 = 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1045.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex43",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with rule chain",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.allow with data.label.b.c as [1, 2, 3]\n}\n",
+      "package ex\n\nallow1 if {\n\tdata.label.b.c = [1, 2, 3]\n}\n\nallow2 if {\n\tdata.label.b.c[x] = 2\n}\n\nallow3 if {\n\tdata.label.b[x] = 1\n}\n\nallow4 if {\n\tdata.label.b.c.d[x] = 1\n}\n\nallow if {\n\tdata.ex.allow1\n\tdata.ex.allow2\n\tnot data.ex.allow3\n\tnot data.ex.allow4\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1046.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex44",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with mock iteration on sets",
+    "modules": [
+      "package generated\n\nq contains 1\n\nq contains 2\n\np contains x if {\n\tdata.generated.q[x] with data.generated.q as {3, 4}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1047.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex45",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with mock iteration on objects",
+    "modules": [
+      "package generated\n\nq[\"a\"] := 1\n\nq[\"b\"] := 2\n\np[x] := y if {\n\tdata.generated.q[x] = y with data.generated.q as {\"a\": 3, \"c\": 4}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 3,
+            "c": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1048.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex46",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/with mock iteration on arrays",
+    "modules": [
+      "package generated\n\nq contains 1\n\nq contains 2\n\np contains x if {\n\tdata.generated.q[_] = x with data.generated.q as [3, 4]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1049.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex47",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/bug 1083",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.input_eq with data.foo as 1\n}\n",
+      "package ex\n\ninput_eq if {\n\tinput.x = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1050.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex48",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/bug 1100",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.data_eq with input as {}\n}\n",
+      "package ex\n\ndata_eq if {\n\tdata.a = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1051.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex49",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/set lookup",
+    "modules": [
+      "package generated\n\np if {\n\tdata.ex.setl[1] with data.foo as {1}\n}\n",
+      "package ex\n\nsetl contains x if {\n\tdata.foo[x]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1052.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex50",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L027-set-compr",
+      "L028-object-compr",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/invalidate comprehension cache",
+    "modules": [
+      "package generated\n\np := [x, y] if {\n\tx = data.ex.s with input as {\"a\": \"b\", \"c\": \"b\"}\n\ty = data.ex.s with input as {\"a\": \"b\"}\n}\n",
+      "package ex\n\ns contains x if {\n\tx = {v: ks |\n\t\tv = input[i]\n\t\tks = {k | v = input[k]}\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              {
+                "b": [
+                  "a"
+                ]
+              }
+            ],
+            [
+              {
+                "b": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1053.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex51",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/rewrite declared variables in with value",
+    "modules": [
+      "package test\n\nallow if {\n\ta := {\"x\": 0}\n\n\tinput.x == 0 with input as a\n}\n"
+    ],
+    "query": "data.test.allow = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1054.yaml:3"
+  },
+  {
+    "id": "L029-with-docs.ex52",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/rewrite declared variables nested in array in with value",
+    "modules": [
+      "package test\n\nallow if {\n\ta := 1\n\tinput[0] == 1 with input as [a]\n\tinput[0][0] == 1 with input as [[a]]\n}\n"
+    ],
+    "query": "data.test.allow = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1054.yaml:33"
+  },
+  {
+    "id": "L029-with-docs.ex53",
+    "leaf": "L029-with-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs"
+    ],
+    "note": "withkeyword/rewrite declared variables nested in object in with value",
+    "modules": [
+      "package test\n\nallow if {\n\ta := 1\n\tinput.a == 1 with input as {\"a\": a}\n\tinput.nested.a == 1 with input as {\"nested\": {\"a\": a}}\n}\n"
+    ],
+    "query": "data.test.allow = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1054.yaml:46"
+  }
+]

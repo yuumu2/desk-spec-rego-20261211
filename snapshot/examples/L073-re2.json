@@ -1,0 +1,262 @@
+[
+  {
+    "id": "L073-re2.ex1",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexisvalid/bad operand type",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.num\n\tregex.is_valid(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"num\":10}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexisvalid/test-regexisvalid-0329.yaml:3"
+  },
+  {
+    "id": "L073-re2.ex2",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexisvalid/bad pattern",
+    "modules": [
+      "package generated\n\np := x if {\n\tregex.is_valid(`++`, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexisvalid/test-regexisvalid-0330.yaml:3"
+  },
+  {
+    "id": "L073-re2.ex3",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexisvalid/good pattern",
+    "modules": [
+      "package generated\n\np := x if {\n\tregex.is_valid(`.+`, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexisvalid/test-regexisvalid-0331.yaml:3"
+  },
+  {
+    "id": "L073-re2.ex4",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match positive",
+    "modules": [
+      "package generated\np := regex.match(\"^[a-z]+\\\\[[0-9]+\\\\]$\", \"foo[1]\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:3"
+  },
+  {
+    "id": "L073-re2.ex5",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match empty anchored",
+    "modules": [
+      "package generated\np := regex.match(\"^$\", \"\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:11"
+  },
+  {
+    "id": "L073-re2.ex6",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match empty string against empty string",
+    "modules": [
+      "package generated\np := regex.match(\"\", \"\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:19"
+  },
+  {
+    "id": "L073-re2.ex7",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match empty string against non-empty string",
+    "modules": [
+      "package generated\np := regex.match(\"\", \"x\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:27"
+  },
+  {
+    "id": "L073-re2.ex8",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match negative",
+    "modules": [
+      "package generated\np := regex.match(\"^$\", \"something\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:35"
+  },
+  {
+    "id": "L073-re2.ex9",
+    "leaf": "L073-re2",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L073-re2"
+    ],
+    "note": "regexmatch/regex.match bad RE",
+    "modules": [
+      "package generated\np := regex.match(\"$^[[[\", \"something\")\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatch/test-regexmatch-0861.yaml:43"
+  }
+]

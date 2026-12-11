@@ -1,0 +1,68 @@
+[
+  {
+    "id": "L077-regex-template.ex1",
+    "leaf": "L077-regex-template",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L077-regex-template"
+    ],
+    "note": "regexmatchtemplate/matches wildcard with {}",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.template_match(\"urn:foo:{.*}\", \"urn:foo:bar:baz\", \"{\", \"}\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatchtemplate/test-regexmatchtemplate-0332.yaml:3"
+  },
+  {
+    "id": "L077-regex-template.ex2",
+    "leaf": "L077-regex-template",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L077-regex-template"
+    ],
+    "note": "regexmatchtemplate/matches wildcard with <>",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.template_match(\"urn:foo:<.*>\", \"urn:foo:bar:baz\", \"<\", \">\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexmatchtemplate/test-regexmatchtemplate-0333.yaml:3"
+  }
+]

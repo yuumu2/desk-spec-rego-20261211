@@ -1,0 +1,565 @@
+[
+  {
+    "id": "L070-base64-hex.ex1",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L043-count",
+      "L070-base64-hex"
+    ],
+    "note": "aggregates/count with invalid utf-8 chars (0xFFFD)",
+    "modules": [
+      "package test\n\np contains x if {\n\tx := count(base64.decode(\"2E84ZuPUd7zfvCZSNEchVpDEIj6PL7JfLpIqyxVG16k=\"))\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            30
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-bad-utf8-runes.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex2",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/encode-1",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.encode(\"hello\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "aGVsbG8="
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0929.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex3",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/encode-2",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.encode(\"there\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "dGhlcmU="
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0930.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex4",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/decode-1",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.decode(\"aGVsbG8=\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hello"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0931.yaml:4"
+  },
+  {
+    "id": "L070-base64-hex.ex5",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/decode-2",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.decode(\"dGhlcmU=\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "there"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0932.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex6",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/encode-slash",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.encode(\"subjects?_d\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "c3ViamVjdHM/X2Q="
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0933.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex7",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/decode-slash",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.decode(\"c3ViamVjdHM/X2Q=\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "subjects?_d"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0934.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex8",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/is_valid-true",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.is_valid(\"aGVsbG8=\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0935.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex9",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/is_valid-false",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64.is_valid(\"{'not':'base64'}\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-base64builtins-0935.yaml:15"
+  },
+  {
+    "id": "L070-base64-hex.ex10",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64builtins/base64 is_valid unpadded input of invalid length",
+    "modules": [
+      "package test\n\np := base64.is_valid(\"abc\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64builtins/test-is-valid-length.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex11",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/encode-1",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.encode(\"hello\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "aGVsbG8="
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0935.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex12",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/encode-2",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.encode(\"there\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "dGhlcmU="
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0935.yaml:14"
+  },
+  {
+    "id": "L070-base64-hex.ex13",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/decode-1 padded string",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.decode(\"aGVsbG8=\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hello"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0937.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex14",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/decode-2 non-padded string",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.decode(\"aGVsbG8\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hello"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0937.yaml:14"
+  },
+  {
+    "id": "L070-base64-hex.ex15",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/encode-1 without padding",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.encode_no_pad(\"hello\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "aGVsbG8"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0939.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex16",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "base64urlbuiltins/encode-2 without padding",
+    "modules": [
+      "package generated\n\np := x if {\n\tbase64url.encode_no_pad(\"there\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "dGhlcmU"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/base64urlbuiltins/test-base64urlbuiltins-0939.yaml:14"
+  },
+  {
+    "id": "L070-base64-hex.ex17",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "hexbuiltins/hex_encode with string",
+    "modules": [
+      "package generated\n\np := x if {\n\thex.encode(\"lorem ipsum\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "6c6f72656d20697073756d"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/hexbuiltins/test-hexbuiltins-0939.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex18",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "hexbuiltins/hex_decode with string",
+    "modules": [
+      "package generated\n\np := x if {\n\thex.decode(\"6c6f72656d20697073756d\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "lorem ipsum"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/hexbuiltins/test-hexbuiltins-0940.yaml:3"
+  },
+  {
+    "id": "L070-base64-hex.ex19",
+    "leaf": "L070-base64-hex",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L070-base64-hex"
+    ],
+    "note": "hexbuiltins/hex_decode with invalid hex encoded string",
+    "modules": [
+      "package generated\n\np := x if {\n\thex.decode(\"fghijkl\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "invalid byte: U+0067 'g'"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/hexbuiltins/test-hexbuiltins-0941.yaml:3"
+  }
+]

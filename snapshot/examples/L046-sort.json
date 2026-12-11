@@ -1,0 +1,354 @@
+[
+  {
+    "id": "L046-sort.ex1",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort"
+    ],
+    "note": "aggregates/sort",
+    "modules": [
+      "package generated\n\np := x if {\n\tsort([4, 3, 2, 1], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0025.yaml:3"
+  },
+  {
+    "id": "L046-sort.ex2",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort"
+    ],
+    "note": "aggregates/sort set",
+    "modules": [
+      "package generated\n\np := x if {\n\tsort({1, 2, 3, 4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0026.yaml:3"
+  },
+  {
+    "id": "L046-sort.ex3",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort"
+    ],
+    "note": "aggregates/sort: values of all types except sets",
+    "modules": [
+      "package test\n\np := sort([{}, [], \"a\", 1, true, null, false])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            null,
+            false,
+            true,
+            1,
+            "a",
+            [],
+            {}
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-sort-types.yaml:3"
+  },
+  {
+    "id": "L046-sort.ex4",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort"
+    ],
+    "note": "aggregates/sort: an object sorts before a set",
+    "modules": [
+      "package test\n\np := sort([{1}, {\"a\": 1}])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "a": 1
+            },
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-sort-types.yaml:12"
+  },
+  {
+    "id": "L046-sort.ex5",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L026-array-compr",
+      "L046-sort"
+    ],
+    "note": "baseandvirtualdocs/enumerate/key in base and virtual doc yielded once",
+    "modules": [
+      "package test\n\np := sort([key | data.a[key].metadata])\n",
+      "package a.b\n\nq := 1\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":{\"b\":{\"metadata\":\"interesting\"},\"c\":{\"metadata\":\"other\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-enumerate-collision.yaml:6"
+  },
+  {
+    "id": "L046-sort.ex6",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L026-array-compr",
+      "L046-sort"
+    ],
+    "note": "baseandvirtualdocs/enumerate/key in base and virtual doc yielded once at data root",
+    "modules": [
+      "package test\n\np := sort([key | data.a[key].metadata])\n",
+      "package a.b\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":{\"b\":{\"metadata\":\"interesting\"},\"c\":{\"metadata\":\"other\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-enumerate-collision.yaml:25"
+  },
+  {
+    "id": "L046-sort.ex7",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L026-array-compr",
+      "L046-sort"
+    ],
+    "note": "baseandvirtualdocs/enumerate/keys only in virtual doc still yielded",
+    "modules": [
+      "package test\n\np := sort([key | data.a[key].metadata])\n",
+      "package a.b\n\nother := 1\n",
+      "package a.d\n\nmetadata := \"virtual\"\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":{\"b\":{\"metadata\":\"base-b\"},\"c\":{\"metadata\":\"base-c\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-enumerate-collision.yaml:42"
+  },
+  {
+    "id": "L046-sort.ex8",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L020-base-virtual",
+      "L026-array-compr",
+      "L046-sort"
+    ],
+    "note": "baseandvirtualdocs/enumerate/key in base and virtual doc yielded once with values",
+    "modules": [
+      "package test\n\np := sort([{key: value} | value := data.a[key].metadata])\n",
+      "package a.b\n\nq := 1\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":{\"b\":{\"metadata\":\"interesting\"},\"c\":{\"metadata\":\"other\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "b": "interesting"
+            },
+            {
+              "c": "other"
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/baseandvirtualdocs/test-baseandvirtualdocs-enumerate-collision.yaml:65"
+  },
+  {
+    "id": "L046-sort.ex9",
+    "leaf": "L046-sort",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in",
+      "L043-count",
+      "L045-min-max",
+      "L046-sort"
+    ],
+    "note": "comparisonexpr/decimals are the same number as a set member, object key and sort position",
+    "modules": [
+      "package generated\n\np := {\n\t\"set\": count({3.5, 3.50, 35e-1, 0.35e1}),\n\t\"set member\": 3.50 in {3.5},\n\t\"object key\": {3.5: \"found\"}[3.50],\n\t\"sorted\": sort([3.5, 3, 3.25, -2.5, 3.50, 1e0, 0.5]),\n\t\"max\": max([3, 3.5, 3.25, 3.4999]),\n\t\"min\": min([3, 3.5, 2.75, 2.7499]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "set": 1,
+            "set member": true,
+            "object key": "found",
+            "sorted": [
+              -2.5,
+              0.5,
+              1,
+              3,
+              3.25,
+              3.5,
+              3.5
+            ],
+            "max": 3.5,
+            "min": 2.7499
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-decimals.yaml:72"
+  }
+]

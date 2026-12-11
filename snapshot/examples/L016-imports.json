@@ -1,0 +1,932 @@
+[
+  {
+    "id": "L016-imports.ex1",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/as keyword in package",
+    "modules": [
+      "package foo.as.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.as.bar\n\np if {\n  bar.baz == 42\n  data.foo.as.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex2",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/as keyword in package, import alias",
+    "modules": [
+      "package foo.as\n\nbar := 42\n",
+      "package foo\nimport data.foo.as as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.as.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex3",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/contains keyword in package",
+    "modules": [
+      "package foo.contains.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.contains.bar\n\np if {\n  bar.baz == 42\n  data.foo.contains.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex4",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/contains keyword in package, import alias",
+    "modules": [
+      "package foo.contains\n\nbar := 42\n",
+      "package foo\nimport data.foo.contains as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.contains.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex5",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/default keyword in package",
+    "modules": [
+      "package foo.default.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.default.bar\n\np if {\n  bar.baz == 42\n  data.foo.default.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex6",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/default keyword in package, import alias",
+    "modules": [
+      "package foo.default\n\nbar := 42\n",
+      "package foo\nimport data.foo.default as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.default.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex7",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/else keyword in package",
+    "modules": [
+      "package foo.else.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.else.bar\n\np if {\n  bar.baz == 42\n  data.foo.else.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex8",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/else keyword in package, import alias",
+    "modules": [
+      "package foo.else\n\nbar := 42\n",
+      "package foo\nimport data.foo.else as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.else.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex9",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/every keyword in package",
+    "modules": [
+      "package foo.every.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.every.bar\n\np if {\n  bar.baz == 42\n  data.foo.every.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex10",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/every keyword in package, import alias",
+    "modules": [
+      "package foo.every\n\nbar := 42\n",
+      "package foo\nimport data.foo.every as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.every.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex11",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/false keyword in package",
+    "modules": [
+      "package foo.false.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.false.bar\n\np if {\n  bar.baz == 42\n  data.foo.false.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex12",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/false keyword in package, import alias",
+    "modules": [
+      "package foo.false\n\nbar := 42\n",
+      "package foo\nimport data.foo.false as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.false.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex13",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/if keyword in package",
+    "modules": [
+      "package foo.if.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.if.bar\n\np if {\n  bar.baz == 42\n  data.foo.if.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex14",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/if keyword in package, import alias",
+    "modules": [
+      "package foo.if\n\nbar := 42\n",
+      "package foo\nimport data.foo.if as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.if.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex15",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/import keyword in package",
+    "modules": [
+      "package foo.import.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.import.bar\n\np if {\n  bar.baz == 42\n  data.foo.import.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex16",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/import keyword in package, import alias",
+    "modules": [
+      "package foo.import\n\nbar := 42\n",
+      "package foo\nimport data.foo.import as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.import.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex17",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/in keyword in package",
+    "modules": [
+      "package foo.in.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.in.bar\n\np if {\n  bar.baz == 42\n  data.foo.in.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex18",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/in keyword in package, import alias",
+    "modules": [
+      "package foo.in\n\nbar := 42\n",
+      "package foo\nimport data.foo.in as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.in.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex19",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/not keyword in package",
+    "modules": [
+      "package foo.not.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.not.bar\n\np if {\n  bar.baz == 42\n  data.foo.not.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex20",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/not keyword in package, import alias",
+    "modules": [
+      "package foo.not\n\nbar := 42\n",
+      "package foo\nimport data.foo.not as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.not.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex21",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/null keyword in package",
+    "modules": [
+      "package foo.null.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.null.bar\n\np if {\n  bar.baz == 42\n  data.foo.null.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex22",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/null keyword in package, import alias",
+    "modules": [
+      "package foo.null\n\nbar := 42\n",
+      "package foo\nimport data.foo.null as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.null.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex23",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/package keyword in package",
+    "modules": [
+      "package foo.package.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.package.bar\n\np if {\n  bar.baz == 42\n  data.foo.package.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex24",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/package keyword in package, import alias",
+    "modules": [
+      "package foo.package\n\nbar := 42\n",
+      "package foo\nimport data.foo.package as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.package.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex25",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/some keyword in package",
+    "modules": [
+      "package foo.some.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.some.bar\n\np if {\n  bar.baz == 42\n  data.foo.some.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex26",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/some keyword in package, import alias",
+    "modules": [
+      "package foo.some\n\nbar := 42\n",
+      "package foo\nimport data.foo.some as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.some.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex27",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/true keyword in package",
+    "modules": [
+      "package foo.true.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.true.bar\n\np if {\n  bar.baz == 42\n  data.foo.true.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex28",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/true keyword in package, import alias",
+    "modules": [
+      "package foo.true\n\nbar := 42\n",
+      "package foo\nimport data.foo.true as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.true.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:20"
+  },
+  {
+    "id": "L016-imports.ex29",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/with keyword in package",
+    "modules": [
+      "package foo.with.bar\n\nbaz := 42\n",
+      "package foo\nimport data.foo.with.bar\n\np if {\n  bar.baz == 42\n  data.foo.with.bar.baz == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:3"
+  },
+  {
+    "id": "L016-imports.ex30",
+    "leaf": "L016-imports",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports"
+    ],
+    "note": "keywordrefs/with keyword in package, import alias",
+    "modules": [
+      "package foo.with\n\nbar := 42\n",
+      "package foo\nimport data.foo.with as my_if\n\np if {\n  my_if.bar == 42\n  data.foo.with.bar == 42\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:20"
+  }
+]

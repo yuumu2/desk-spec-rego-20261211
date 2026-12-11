@@ -1,0 +1,387 @@
+[
+  {
+    "id": "L047-array-concat-slice.ex1",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/concat",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.concat([1, 2], [3, 4], __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0041.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex2",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/concat: err",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local1__ = data.b\n\tarray.concat(__local1__, [3, 4], __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "array.concat: operand 1 must be array but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0042.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex3",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/concat: err rhs",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local1__ = data.b\n\tarray.concat([1, 2], __local1__, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "array.concat: operand 2 must be array but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0043.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex4",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3, 4, 5], 1, 3, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0044.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex5",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: empty slice",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3], 0, 0, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0045.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex6",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: negative indices",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3, 4, 5], -4, -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0046.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex7",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: stopIndex < startIndex",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3, 4, 5], 4, 1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0047.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex8",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: clamp startIndex",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3, 4, 5], -1, 2, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0048.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex9",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: clamp stopIndex",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3, 4, 5], 3, 6, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0049.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex10",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: clamp both out of range",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([], 1000, 2000, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0050.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex11",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L047-array-concat-slice"
+    ],
+    "note": "array/slice: clamp both out of range non-empty",
+    "modules": [
+      "package generated\n\np := x if {\n\tarray.slice([1, 2, 3], 1000, 2000, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0051.yaml:3"
+  },
+  {
+    "id": "L047-array-concat-slice.ex12",
+    "leaf": "L047-array-concat-slice",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L036-interpolation",
+      "L038-arith",
+      "L047-array-concat-slice"
+    ],
+    "note": "string-interpolation/query/template string with call expressions",
+    "modules": [
+      "package test\n"
+    ],
+    "query": "x = $\"{array.concat([1], [2])} {1 + 2} {true != false}\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[1, 2] 3 true"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/stringinterpolation/test-string_interpolation_queries.yaml:56"
+  }
+]

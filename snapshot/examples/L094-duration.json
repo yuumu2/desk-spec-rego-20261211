@@ -1,0 +1,123 @@
+[
+  {
+    "id": "L094-duration.ex1",
+    "leaf": "L094-duration",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L094-duration"
+    ],
+    "note": "time/parse duration nanos",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.parse_duration_ns(\"100ms\", ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 100000000
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0950.yaml:3"
+  },
+  {
+    "id": "L094-duration.ex2",
+    "leaf": "L094-duration",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L094-duration"
+    ],
+    "note": "time/parse_duration_ns: compound, fractional, signed and extended (d, w, y) units",
+    "modules": [
+      "package test\n\np := {\n\t\"compound\": time.parse_duration_ns(\"1h30m\"),\n\t\"fraction\": time.parse_duration_ns(\"1.5h\"),\n\t\"day\": time.parse_duration_ns(\"1d\"),\n\t\"week\": time.parse_duration_ns(\"1w\"),\n\t\"day_hours\": time.parse_duration_ns(\"1d2h\"),\n\t\"year\": sprintf(\"%v\", [time.parse_duration_ns(\"1y\")]),\n\t\"negative\": time.parse_duration_ns(\"-1h\"),\n\t\"plain_zero\": time.parse_duration_ns(\"0\"),\n\t\"max_int64\": sprintf(\"%v\", [time.parse_duration_ns(\"9223372036854775807ns\")]),\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "compound": 5400000000000,
+            "fraction": 5400000000000,
+            "day": 86400000000000,
+            "week": 604800000000000,
+            "day_hours": 93600000000000,
+            "year": "31536000000000000",
+            "negative": -3600000000000,
+            "plain_zero": 0,
+            "max_int64": "9223372036854775807"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-parse-duration.yaml:3"
+  },
+  {
+    "id": "L094-duration.ex3",
+    "leaf": "L094-duration",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L094-duration"
+    ],
+    "note": "time/parse_duration_ns: overflow is undefined",
+    "modules": [
+      "package test\n\np := time.parse_duration_ns(\"9223372036854775808ns\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-parse-duration.yaml:31"
+  },
+  {
+    "id": "L094-duration.ex4",
+    "leaf": "L094-duration",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L094-duration"
+    ],
+    "note": "time/parse_duration_ns: missing unit is undefined",
+    "modules": [
+      "package test\n\np := time.parse_duration_ns(\"1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-parse-duration.yaml:39"
+  }
+]

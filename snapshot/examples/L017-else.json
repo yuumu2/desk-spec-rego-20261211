@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "L017-else.ex1",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "disjunction/complete: nested conflict, else",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq if {\n\tfalse\n}\n\nelse := true\n\nq if {\n\tfalse\n}\n\nelse := false\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:18"
+  },
+  {
+    "id": "L017-else.ex2",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "disjunction/nested function with conflict, else",
+    "modules": [
+      "package test\n\np if {\n\tx := data.test.q(1)\n}\n\nq(_) if {\n\tfalse\n}\n\nelse := true\n\nq(_) if {\n\tfalse\n}\n\nelse := false\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test.q produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:57"
+  },
+  {
+    "id": "L017-else.ex3",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "disjunction/complete: conflict involving early-exit complete rule, else",
+    "modules": [
+      "package test\n\np if {\n\tq\n}\n\nxs := {1, 2}\n\nq := false if {\n\tfalse\n} else := xs[_]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.test.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:143"
+  },
+  {
+    "id": "L017-else.ex4",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/no-op",
+    "modules": [
+      "package ex\n\nno_op if {\n\ttrue\n} else := false\n"
+    ],
+    "query": "data.ex.no_op = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1054.yaml:3"
+  },
+  {
+    "id": "L017-else.ex5",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/trivial",
+    "modules": [
+      "package ex\n\nbool if {\n\tfalse\n} else := true\n"
+    ],
+    "query": "data.ex.bool = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1055.yaml:3"
+  },
+  {
+    "id": "L017-else.ex6",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "elsekeyword/trivial-non-bool",
+    "modules": [
+      "package ex\n\nnon_bool := null if {\n\tfalse\n} else := [100]\n"
+    ],
+    "query": "data.ex.non_bool = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            100
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1056.yaml:3"
+  },
+  {
+    "id": "L017-else.ex7",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/trivial-3",
+    "modules": [
+      "package ex\n\ntriple if {\n\tfalse\n} else if {\n\tfalse\n} else := \"hello\"\n"
+    ],
+    "query": "data.ex.triple = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hello"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1057.yaml:3"
+  },
+  {
+    "id": "L017-else.ex8",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "elsekeyword/var-head",
+    "modules": [
+      "package ex\n\nvars if {\n\tfalse\n} else := [\"hello\", x] if {\n\tdata.b.v2 = x\n}\n"
+    ],
+    "query": "data.ex.vars = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "hello",
+            "goodbye"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1058.yaml:3"
+  },
+  {
+    "id": "L017-else.ex9",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "elsekeyword/ref-head",
+    "modules": [
+      "package ex\n\nrefs if {\n\tfalse\n} else := __local6__ if {\n\ttrue\n\t__local7__ = data.b.v2\n\t__local6__ = [\"hello\", __local7__]\n}\n"
+    ],
+    "query": "data.ex.refs = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "hello",
+            "goodbye"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1059.yaml:3"
+  },
+  {
+    "id": "L017-else.ex10",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/first-match",
+    "modules": [
+      "package ex\n\nmultiple_defined := false if {\n\tfalse\n} else if {\n\ttrue\n} else := false\n"
+    ],
+    "query": "data.ex.multiple_defined = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1060.yaml:3"
+  },
+  {
+    "id": "L017-else.ex11",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/multiple-roots",
+    "modules": [
+      "package ex\n\nmultiple_roots if {\n\tfalse\n} else := 1 if {\n\tfalse\n} else := 2 if {\n\ttrue\n} else := 3\n\nmultiple_roots := 2\n\nmultiple_roots := 3 if {\n\tfalse\n} else := 2\n"
+    ],
+    "query": "data.ex.multiple_roots = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1063.yaml:3"
+  },
+  {
+    "id": "L017-else.ex12",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/indexed",
+    "modules": [
+      "package ex\n\nindexed if {\n\tdata.a[0] = 0\n} else := 2 if {\n\tdata.a[0] = 1\n} else := 3 if {\n\tdata.a[0] = 1\n}\n\nindexed if {\n\tdata.a[0] = 1\n\tdata.a[2] = 2\n} else if {\n\tfalse\n} else := 2 if {\n\tdata.a[0] = x\n\tx = 1\n\tdata.a[2] = 3\n}\n"
+    ],
+    "query": "data.ex.indexed = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1064.yaml:3"
+  },
+  {
+    "id": "L017-else.ex13",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/conflict-1",
+    "modules": [
+      "package ex\n\nconflict_1 if {\n\tfalse\n} else := true\n\nconflict_1 := false\n"
+    ],
+    "query": "data.ex.conflict_1 = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.ex.conflict_1 produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1065.yaml:3"
+  },
+  {
+    "id": "L017-else.ex14",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "elsekeyword/conflict-2",
+    "modules": [
+      "package ex\n\nconflict_2 if {\n\tfalse\n}\n\nelse := false\n\nconflict_2 if {\n\tfalse\n}\n\nelse := true\n"
+    ],
+    "query": "data.ex.conflict_2 = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.ex.conflict_2 produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1066.yaml:3"
+  },
+  {
+    "id": "L017-else.ex15",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "elsekeyword/functions",
+    "modules": [
+      "package ex\n\nfn_result := [x, y, z] if {\n\tdata.ex.fn(101, true, x)\n\tdata.ex.fn(100, true, y)\n\tdata.ex.fn(100, false, z)\n}\n\nfn(x, y) := \"large\" if {\n\tx > 100\n} else := \"small\" if {\n\ty = true\n} else := \"medium\"\n"
+    ],
+    "query": "data.ex.fn_result = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "large",
+            "small",
+            "medium"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1067.yaml:3"
+  },
+  {
+    "id": "L017-else.ex16",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "functions/nested complete doc with conflict, else",
+    "modules": [
+      "package generated\n\np(_) if {\n\tdata.generated.q\n}\n\nq if {\n\tfalse\n}\n\nelse := true\n\nq if {\n\tfalse\n}\n\nelse := false\n"
+    ],
+    "query": "data.generated.p(1) = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-nested-with-early-exit.yaml:18"
+  },
+  {
+    "id": "L017-else.ex17",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L017-else"
+    ],
+    "note": "functions/nested function with conflict, else",
+    "modules": [
+      "package generated\n\np(x) if {\n\ty := data.generated.q(x)\n}\n\nq(_) if {\n\tfalse\n}\n\nelse := true\n\nq(_) if {\n\tfalse\n}\n\nelse := false\n"
+    ],
+    "query": "data.generated.p(1) = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.generated.q produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-nested-with-early-exit.yaml:56"
+  },
+  {
+    "id": "L017-else.ex18",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/as keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  as.foo == 3\n  foo.as == 6\n}\n\nas.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.as := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:53"
+  },
+  {
+    "id": "L017-else.ex19",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/contains keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  contains.foo == 3\n  foo.contains == 6\n}\n\ncontains.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.contains := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:53"
+  },
+  {
+    "id": "L017-else.ex20",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/default keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  default.foo == 3\n  foo.default == 6\n}\n\ndefault.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.default := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:53"
+  },
+  {
+    "id": "L017-else.ex21",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/else keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  else.foo == 3\n  foo.else == 6\n}\n\nelse.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.else := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:53"
+  },
+  {
+    "id": "L017-else.ex22",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/every keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  every.foo == 3\n  foo.every == 6\n}\n\nevery.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.every := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:53"
+  },
+  {
+    "id": "L017-else.ex23",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/false keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  false.foo == 3\n  foo.false == 6\n}\n\nfalse.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.false := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:53"
+  },
+  {
+    "id": "L017-else.ex24",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/if keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  if.foo == 3\n  foo.if == 6\n}\n\nif.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.if := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:53"
+  },
+  {
+    "id": "L017-else.ex25",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/import keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  import.foo == 3\n  foo.import == 6\n}\n\nimport.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.import := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:53"
+  },
+  {
+    "id": "L017-else.ex26",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/in keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  in.foo == 3\n  foo.in == 6\n}\n\nin.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.in := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:53"
+  },
+  {
+    "id": "L017-else.ex27",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/not keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  not.foo == 3\n  foo.not == 6\n}\n\nnot.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.not := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:53"
+  },
+  {
+    "id": "L017-else.ex28",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/null keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  null.foo == 3\n  foo.null == 6\n}\n\nnull.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.null := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:53"
+  },
+  {
+    "id": "L017-else.ex29",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/package keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  package.foo == 3\n  foo.package == 6\n}\n\npackage.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.package := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:53"
+  },
+  {
+    "id": "L017-else.ex30",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/some keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  some.foo == 3\n  foo.some == 6\n}\n\nsome.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.some := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:53"
+  },
+  {
+    "id": "L017-else.ex31",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/true keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  true.foo == 3\n  foo.true == 6\n}\n\ntrue.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.true := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:53"
+  },
+  {
+    "id": "L017-else.ex32",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L017-else"
+    ],
+    "note": "keywordrefs/with keyword rule refhead, else bodies",
+    "modules": [
+      "package test\n\np if {\n  with.foo == 3\n  foo.with == 6\n}\n\nwith.foo := 1 if {\n  input.x == 1\n} else := 2 if {\n  input.x == 2\n} else := 3\n\nfoo.with := 4 if {\n  input.x == 1\n} else := 5 if {\n  input.x == 2\n} else := 6\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:53"
+  },
+  {
+    "id": "L017-else.ex33",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "virtualdocs/undefined: in array literal",
+    "modules": [
+      "package test\n\np if {\n\t[1, 2, input]\n} else := false\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-undefined.yaml:3"
+  },
+  {
+    "id": "L017-else.ex34",
+    "leaf": "L017-else",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L017-else"
+    ],
+    "note": "virtualdocs/undefined: in set literal",
+    "modules": [
+      "package test\n\np if {\n\t{1, 2, input}\n} else := false\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-undefined.yaml:14"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "L065-json-marshal.ex1",
+    "leaf": "L065-json-marshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L065-json-marshal"
+    ],
+    "note": "jsonbuiltins/marshal",
+    "modules": [
+      "package generated\n\np := x if {\n\tjson.marshal([{\"foo\": {1, 2, 3}}], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[{\"foo\":[1,2,3]}]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-0924.yaml:3"
+  },
+  {
+    "id": "L065-json-marshal.ex2",
+    "leaf": "L065-json-marshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L065-json-marshal"
+    ],
+    "note": "jsonbuiltins/marshal large integers",
+    "modules": [
+      "package test\n\np := x if {\n\tjson.marshal([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[1234567890,2000000,1000000000]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-marshal-large-ints.yaml:3"
+  }
+]

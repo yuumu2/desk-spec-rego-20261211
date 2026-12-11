@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "L018-ref-heads.ex1",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/as keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  as.foo == {\"a\", \"c\"}\n  foo.as == {\"a\", \"c\"}\n}\n\nas.foo contains \"a\"\n\nas.foo contains \"b\" if {\n  false\n}\n\nas.foo contains \"c\" if {\n  true\n}\n\nfoo.as contains \"a\"\n\nfoo.as contains \"b\" if {\n  false\n}\n\nfoo.as contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex2",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/contains keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  contains.foo == {\"a\", \"c\"}\n  foo.contains == {\"a\", \"c\"}\n}\n\ncontains.foo contains \"a\"\n\ncontains.foo contains \"b\" if {\n  false\n}\n\ncontains.foo contains \"c\" if {\n  true\n}\n\nfoo.contains contains \"a\"\n\nfoo.contains contains \"b\" if {\n  false\n}\n\nfoo.contains contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex3",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/default keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  default.foo == {\"a\", \"c\"}\n  foo.default == {\"a\", \"c\"}\n}\n\ndefault.foo contains \"a\"\n\ndefault.foo contains \"b\" if {\n  false\n}\n\ndefault.foo contains \"c\" if {\n  true\n}\n\nfoo.default contains \"a\"\n\nfoo.default contains \"b\" if {\n  false\n}\n\nfoo.default contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex4",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/else keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  else.foo == {\"a\", \"c\"}\n  foo.else == {\"a\", \"c\"}\n}\n\nelse.foo contains \"a\"\n\nelse.foo contains \"b\" if {\n  false\n}\n\nelse.foo contains \"c\" if {\n  true\n}\n\nfoo.else contains \"a\"\n\nfoo.else contains \"b\" if {\n  false\n}\n\nfoo.else contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex5",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/every keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  every.foo == {\"a\", \"c\"}\n  foo.every == {\"a\", \"c\"}\n}\n\nevery.foo contains \"a\"\n\nevery.foo contains \"b\" if {\n  false\n}\n\nevery.foo contains \"c\" if {\n  true\n}\n\nfoo.every contains \"a\"\n\nfoo.every contains \"b\" if {\n  false\n}\n\nfoo.every contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex6",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/false keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  false.foo == {\"a\", \"c\"}\n  foo.false == {\"a\", \"c\"}\n}\n\nfalse.foo contains \"a\"\n\nfalse.foo contains \"b\" if {\n  false\n}\n\nfalse.foo contains \"c\" if {\n  true\n}\n\nfoo.false contains \"a\"\n\nfoo.false contains \"b\" if {\n  false\n}\n\nfoo.false contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex7",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/if keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  if.foo == {\"a\", \"c\"}\n  foo.if == {\"a\", \"c\"}\n}\n\nif.foo contains \"a\"\n\nif.foo contains \"b\" if {\n  false\n}\n\nif.foo contains \"c\" if {\n  true\n}\n\nfoo.if contains \"a\"\n\nfoo.if contains \"b\" if {\n  false\n}\n\nfoo.if contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex8",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/import keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  import.foo == {\"a\", \"c\"}\n  foo.import == {\"a\", \"c\"}\n}\n\nimport.foo contains \"a\"\n\nimport.foo contains \"b\" if {\n  false\n}\n\nimport.foo contains \"c\" if {\n  true\n}\n\nfoo.import contains \"a\"\n\nfoo.import contains \"b\" if {\n  false\n}\n\nfoo.import contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex9",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/in keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  in.foo == {\"a\", \"c\"}\n  foo.in == {\"a\", \"c\"}\n}\n\nin.foo contains \"a\"\n\nin.foo contains \"b\" if {\n  false\n}\n\nin.foo contains \"c\" if {\n  true\n}\n\nfoo.in contains \"a\"\n\nfoo.in contains \"b\" if {\n  false\n}\n\nfoo.in contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex10",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/not keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  not.foo == {\"a\", \"c\"}\n  foo.not == {\"a\", \"c\"}\n}\n\nnot.foo contains \"a\"\n\nnot.foo contains \"b\" if {\n  false\n}\n\nnot.foo contains \"c\" if {\n  true\n}\n\nfoo.not contains \"a\"\n\nfoo.not contains \"b\" if {\n  false\n}\n\nfoo.not contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex11",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/null keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  null.foo == {\"a\", \"c\"}\n  foo.null == {\"a\", \"c\"}\n}\n\nnull.foo contains \"a\"\n\nnull.foo contains \"b\" if {\n  false\n}\n\nnull.foo contains \"c\" if {\n  true\n}\n\nfoo.null contains \"a\"\n\nfoo.null contains \"b\" if {\n  false\n}\n\nfoo.null contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex12",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/package keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  package.foo == {\"a\", \"c\"}\n  foo.package == {\"a\", \"c\"}\n}\n\npackage.foo contains \"a\"\n\npackage.foo contains \"b\" if {\n  false\n}\n\npackage.foo contains \"c\" if {\n  true\n}\n\nfoo.package contains \"a\"\n\nfoo.package contains \"b\" if {\n  false\n}\n\nfoo.package contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex13",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/some keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  some.foo == {\"a\", \"c\"}\n  foo.some == {\"a\", \"c\"}\n}\n\nsome.foo contains \"a\"\n\nsome.foo contains \"b\" if {\n  false\n}\n\nsome.foo contains \"c\" if {\n  true\n}\n\nfoo.some contains \"a\"\n\nfoo.some contains \"b\" if {\n  false\n}\n\nfoo.some contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex14",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/true keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  true.foo == {\"a\", \"c\"}\n  foo.true == {\"a\", \"c\"}\n}\n\ntrue.foo contains \"a\"\n\ntrue.foo contains \"b\" if {\n  false\n}\n\ntrue.foo contains \"c\" if {\n  true\n}\n\nfoo.true contains \"a\"\n\nfoo.true contains \"b\" if {\n  false\n}\n\nfoo.true contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex15",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "keywordrefs/with keyword rule refhead, partial set",
+    "modules": [
+      "package test\n\np if {\n  with.foo == {\"a\", \"c\"}\n  foo.with == {\"a\", \"c\"}\n}\n\nwith.foo contains \"a\"\n\nwith.foo contains \"b\" if {\n  false\n}\n\nwith.foo contains \"c\" if {\n  true\n}\n\nfoo.with contains \"a\"\n\nfoo.with contains \"b\" if {\n  false\n}\n\nfoo.with contains \"c\" if {\n  true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:79"
+  },
+  {
+    "id": "L018-ref-heads.ex16",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads"
+    ],
+    "note": "ir/no call-dynamic with mixed partial rules, ref heads",
+    "modules": [
+      "package test\n\np := a.b[c] if c := \"c\"\n\na.b[c] := \"C\" if c := \"c\"\n\na.b.d := \"D\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "C"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:55"
+  },
+  {
+    "id": "L018-ref-heads.ex17",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, single var",
+    "modules": [
+      "package test\n\np[q].r := i if q := [\"a\", \"b\", \"c\"][i]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "r": 0
+            },
+            "b": {
+              "r": 1
+            },
+            "c": {
+              "r": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:3"
+  },
+  {
+    "id": "L018-ref-heads.ex18",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, multiple vars",
+    "modules": [
+      "package test\n\np[q][r] if q := [\"a\", \"b\", \"c\"][r]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "0": true
+            },
+            "b": {
+              "1": true
+            },
+            "c": {
+              "2": true
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:18"
+  },
+  {
+    "id": "L018-ref-heads.ex19",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, deep query",
+    "modules": [
+      "package test\n\np[q][r] if q := [\"a\", \"b\", \"c\"][r]\n"
+    ],
+    "query": "data.test.p.b = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "1": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:33"
+  },
+  {
+    "id": "L018-ref-heads.ex20",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, overlapping rule, no conflict",
+    "modules": [
+      "package test\n\np[q].r := i if q := [\"a\", \"b\", \"c\"][i]\n\np.a.r := 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "r": 0
+            },
+            "b": {
+              "r": 1
+            },
+            "c": {
+              "r": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:43"
+  },
+  {
+    "id": "L018-ref-heads.ex21",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, overlapping rule, different dynamic depths, no conflict",
+    "modules": [
+      "package test\n\np[q].r.s := i if q := [\"a\", \"b\", \"c\"][i]\n\np.d.r := 3\n\np.e := 4\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "r": {
+                "s": 0
+              }
+            },
+            "b": {
+              "r": {
+                "s": 1
+              }
+            },
+            "c": {
+              "r": {
+                "s": 2
+              }
+            },
+            "d": {
+              "r": 3
+            },
+            "e": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:60"
+  },
+  {
+    "id": "L018-ref-heads.ex22",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, self-conflict",
+    "modules": [
+      "package test\n\np[q].r.s := i if q := [\"a\", \"b\", \"c\", \"b\"][i]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:85"
+  },
+  {
+    "id": "L018-ref-heads.ex23",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, overlapping rule, conflict",
+    "modules": [
+      "package test\n\np[q].r.s := i if q := [\"a\", \"b\", \"c\"][i]\n\np.a.r := 42\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:93"
+  },
+  {
+    "id": "L018-ref-heads.ex24",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, overlapping rule, deep override inside other rule object value, conflict",
+    "modules": [
+      "package test\n\np[q].r := v if {\n\tq := \"q\"\n\tv := {\"s\": {\"t\": 1}}\n}\n\np.q.r.s.t := 42\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:103"
+  },
+  {
+    "id": "L018-ref-heads.ex25",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, overlapping rule, deep injection into other rule object value, conflict",
+    "modules": [
+      "package test\n\np[q].r := v if {\n\tq := \"q\"\n\tv := {\"s\": {\"t\": 1}}\n}\n\np.q.r.s.u := 42\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:116"
+  },
+  {
+    "id": "L018-ref-heads.ex26",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, set leaf (shallow ref)",
+    "modules": [
+      "package test\n\np[q] contains r if {\n\tx := [\"a\", \"b\", \"c\"]\n\tq := x[_]\n\tr := x[_]\n\tq != r\n}\n\np.b contains \"foo\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              "b",
+              "c"
+            ],
+            "b": [
+              "a",
+              "c",
+              "foo"
+            ],
+            "c": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:129"
+  },
+  {
+    "id": "L018-ref-heads.ex27",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, set leaf (other rule defines dynamic ref portion)",
+    "modules": [
+      "package test\n\np.q contains r if {\n    r := [\"a\", \"b\", \"c\"][_]\n}\n\np[q] := r if {\n    q := \"foo\"\n    r := \"bar\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": "bar",
+            "q": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:155"
+  },
+  {
+    "id": "L018-ref-heads.ex28",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, set leaf",
+    "modules": [
+      "package test\n\np[q].r contains s if {\n\tx := [\"a\", \"b\", \"c\"]\n\tq := x[_]\n\ts := x[_]\n\tq != s\n}\n\np.b.r contains \"foo\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "r": [
+                "b",
+                "c"
+              ]
+            },
+            "b": {
+              "r": [
+                "a",
+                "c",
+                "foo"
+              ]
+            },
+            "c": {
+              "r": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:176"
+  },
+  {
+    "id": "L018-ref-heads.ex29",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, set leaf, deep query",
+    "modules": [
+      "package test\n\np[q].r contains s if {\n\tx := [\"a\", \"b\", \"c\"]\n\tq := x[_]\n\ts := x[_]\n\tq != s\n}\n\np.b.r contains \"foo\"\n"
+    ],
+    "query": "data.test.p.b.r.c = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:205"
+  },
+  {
+    "id": "L018-ref-heads.ex30",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, input var",
+    "modules": [
+      "package test\n\np[input.x].r := \"foo\"\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": {
+              "r": "foo"
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:221"
+  },
+  {
+    "id": "L018-ref-heads.ex31",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/general, multiple result-set entries",
+    "modules": [
+      "package test\n\np.q[r].s := 1 if r := \"foo\"\n\np.q[r].s := 2 if r := \"bar\"\n"
+    ],
+    "query": "data.test.p.q[i].s = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "i": "foo",
+          "x": 1
+        },
+        {
+          "i": "bar",
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:260"
+  },
+  {
+    "id": "L018-ref-heads.ex32",
+    "leaf": "L018-ref-heads",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads"
+    ],
+    "note": "refheads/single-value, with var, conflict",
+    "modules": [
+      "package test\n\np.q.r := 1\n\np.q[s] := 2 if s := \"r\"\n"
+    ],
+    "query": "data.test.p.q = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "object keys must be unique"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:31"
+  }
+]

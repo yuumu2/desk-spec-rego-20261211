@@ -1,0 +1,294 @@
+[
+  {
+    "id": "L066-json-marshal-options.ex1",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-explicit-indent",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], {\"indent\": \"  \"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\n  1234567890,\n  2000000,\n  1000000000\n]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:3"
+  },
+  {
+    "id": "L066-json-marshal-options.ex2",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-empty-object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], {})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[1234567890,2000000,1000000000]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:20"
+  },
+  {
+    "id": "L066-json-marshal-options.ex3",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-defaults",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], {\"pretty\": true})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\n\t1234567890,\n\t2000000,\n\t1000000000\n]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:32"
+  },
+  {
+    "id": "L066-json-marshal-options.ex4",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-explicit-disable",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], {\"pretty\": false, \"prefix\": \"NO!\", \"indent\": \"BAD!\"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[1234567890,2000000,1000000000]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:49"
+  },
+  {
+    "id": "L066-json-marshal-options.ex5",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-prefix",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([1234500000 + 67890, 1e6 * 2, 1e109 / 1e100], {\"prefix\": \"JSON => \"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "JSON => [\nJSON => \t1234567890,\nJSON => \t2000000,\nJSON => \t1000000000\nJSON => ]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:61"
+  },
+  {
+    "id": "L066-json-marshal-options.ex6",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options({\"foo\": \"bar\", \"bar\": \"baz\"}, {\"prefix\": \"JSON => \"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "JSON => {\nJSON => \t\"bar\": \"baz\",\nJSON => \t\"foo\": \"bar\"\nJSON => }"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:78"
+  },
+  {
+    "id": "L066-json-marshal-options.ex7",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-empty-array",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([], {\"indent\": \"    \", \"prefix\": \"---\"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "---[]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:94"
+  },
+  {
+    "id": "L066-json-marshal-options.ex8",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-deep-array",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([[[[[[[]]]]]]], {\"indent\": \"    \"})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "[\n    [\n        [\n            [\n                [\n                    [\n                        []\n                    ]\n                ]\n            ]\n        ]\n    ]\n]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:106"
+  },
+  {
+    "id": "L066-json-marshal-options.ex9",
+    "leaf": "L066-json-marshal-options",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L066-json-marshal-options"
+    ],
+    "note": "jsonbuiltins/marshal_with_options-invalid-key",
+    "modules": [
+      "package test\n\np := x if {\n\tx := json.marshal_with_options([], {\"indent\": \"    \", \"include_winning_lottery_numbers\": true})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object contained unknown key \"include_winning_lottery_numbers\""
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-marshal-with-options.yaml:131"
+  }
+]

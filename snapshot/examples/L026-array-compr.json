@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "L026-array-compr.ex1",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/unify array",
+    "modules": [
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n",
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local0__ = [x | data.fixture.r[[1, x]]]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0746.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex2",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/unify object",
+    "modules": [
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n",
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local0__ = [x | data.fixture.r[{\"foo\": x}]]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "bar"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0747.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex3",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/unify partial ground array",
+    "modules": [
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local0__ = [x | data.fixture.p1[[x, 2]]]\n}\n",
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0748.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex4",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/complete doc unify",
+    "modules": [
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local0__ = [[x, y] | data.fixture.s[[x, y]]]\n}\n",
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              4
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0749.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex5",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/partial doc unify",
+    "modules": [
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n",
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local0__ = [[x, y] | data.fixture.r[[x, y]]]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              4
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0750.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex6",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "compositereferences/comprehension",
+    "modules": [
+      "package fixture\n\nempty := {set()}\n\ns := {[1, 2], [1, 3], {\"foo\": \"bar\"}, {1, 2}, [2, 7], [[1, 1], 4]}\n\nr contains x if {\n\tdata.fixture.s[x]\n}\n\na := [1, 2]\n\no := {\"foo\": \"bar\"}\n\nfoo := {\"bar\": 1}\n\np1 contains [1, 2]\n\np1 contains [1, 3]\n\np1 contains [2, 2]\n",
+      "package test\n\np := __local0__ if {\n\ttrue\n\t__local1__ = [x | y = [1, 1]; x = y[_]]\n\t__local0__ = data.fixture.s[[__local1__, 4]]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              1
+            ],
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/compositereferences/test-compositereferences-0754.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex7",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array simple",
+    "modules": [
+      "package generated\n\np contains i if {\n\txs = [x | x = data.a[_]]\n\t__local0__ = xs[i]\n\t__local0__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0781.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex8",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array nested",
+    "modules": [
+      "package generated\n\np contains i if {\n\tys = [y | x = [z | z = data.a[_]]; y = x[_]]\n\t__local0__ = ys[i]\n\t__local0__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0782.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex9",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array embedded array",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = [x | x = data.a[_]]\n\txs = [__local0__]\n\t__local1__ = xs[0][i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0783.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex10",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array embedded object",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = [x | x = data.a[_]]\n\txs = {\"a\": __local0__}\n\t__local1__ = xs.a[i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0784.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex11",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array embedded set",
+    "modules": [
+      "package generated\n\np := xs if {\n\t__local0__ = [x | x = data.a[_]]\n\txs = {__local0__}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0785.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex12",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array closure",
+    "modules": [
+      "package generated\n\np contains x if {\n\ty = 1\n\tx = [y | y = 1]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0786.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex13",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "comprehensions/array dereference embedded",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q.a[2][i] = x\n}\n\nq[k] := v if {\n\tk = \"a\"\n\tv = [y | i = [z | z = data.a[_]]; i[_] = _; i = y]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0787.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex14",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "defaultkeyword/array comprehension",
+    "modules": [
+      "package generated\n\np := 1 if {\n\tfalse\n}\n\ndefault p := [x | data.a[_] = x]\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0807.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex15",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "evaltermexpr/array comprehension",
+    "modules": [
+      "package generated\n\np if {\n\t[x | x = 1]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0542.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex16",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "evaltermexpr/array comprehension empty",
+    "modules": [
+      "package generated\n\np if {\n\t[x | x = 1; x = 2]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0543.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex17",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr"
+    ],
+    "note": "functions/comprehensions",
+    "modules": [
+      "package test\n\ndefault f(x) := 1000\n\nf(x) := x if {\n\tx > 0\n}\n\np := xs if {\n\txs := [y | x = [1, -2, 3][_]; y := f(x)]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            1000,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-default.yaml:67"
+  },
+  {
+    "id": "L026-array-compr.ex18",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "indirectreferences/user call in comprehension",
+    "modules": [
+      "package generated\n\nfn(__local0__) := [__local0__]\n\np contains x if {\n\t__local2__ = [y | data.generated.fn(1, __local1__); y = __local1__]\n\tx = __local2__[_][_]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/indirectreferences/test-indirectreferences-0762.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex19",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L026-array-compr"
+    ],
+    "note": "negation/not-body: negated call with vars, inside comprehension, call succeeds",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np := [x | x := \"foo\"; not f(input.x)]\n\nf(_) := true\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:56"
+  },
+  {
+    "id": "L026-array-compr.ex20",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L026-array-compr"
+    ],
+    "note": "negation/not-body: negated call with vars, inside comprehension, undefined operands",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np := [x | x := \"foo\"; not f(input.x)]\n\nf(_) := true\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "foo"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:71"
+  },
+  {
+    "id": "L026-array-compr.ex21",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "ir/unification array and array comprehension",
+    "modules": [
+      "package test\n\np := foo if {\n\t[foo] = [x | x := 1]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-array-ir-unify.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex22",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "ir/unification array comprehension and array",
+    "modules": [
+      "package test\n\np := foo if {\n\t[x | x := 1] = [foo]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-array-ir-unify.yaml:14"
+  },
+  {
+    "id": "L026-array-compr.ex23",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L026-array-compr"
+    ],
+    "note": "refheads/general, external non-ground var",
+    "modules": [
+      "package test\n\na := [x | x := input.x[_]]\n\nb := input.y\n\np[a[b]].r[s] := i if {\n\ts := a[i]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":[\"foo\",\"bar\",\"baz\"],\"y\":1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": {
+              "r": {
+                "bar": 1,
+                "baz": 2,
+                "foo": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-generic-refs.yaml:234"
+  },
+  {
+    "id": "L026-array-compr.ex24",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads",
+      "L024-some-in",
+      "L026-array-compr"
+    ],
+    "note": "regression/virtual-cache key scope",
+    "modules": [
+      "package test\n\nobj.sub[x][x] contains x if some x in [\"one\", \"two\"]\n\nobj[x][x] contains x if x := \"whatever\"\n\nmain contains x if {\n  [1 | obj.sub[_].one[_]]\n  x := obj.sub[_][_][_]\n}\n"
+    ],
+    "query": "data.test.main = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "one",
+            "two"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:163"
+  },
+  {
+    "id": "L026-array-compr.ex25",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "virtualdocs/output: object dereference array of refs",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[_0][0].c[_1] = x\n}\n\nq[k] := v if {\n\tdata.d.e[_0] = k\n\tv = [r | r = data.l[_1]]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]},\"l\":[{\"a\":\"bob\",\"b\":-1,\"c\":[1,2,3,4]},{\"a\":\"alice\",\"b\":1,\"c\":[2,3,4,5],\"d\":null}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0655.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex26",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "virtualdocs/output: object dereference array of refs within object",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[_0].x[0].c[_1] = x\n}\n\nq[k] := v if {\n\tdata.d.e[_0] = k\n\t__local0__ = [r | r = data.l[_1]]\n\tv = {\"x\": __local0__}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]},\"l\":[{\"a\":\"bob\",\"b\":-1,\"c\":[1,2,3,4]},{\"a\":\"alice\",\"b\":1,\"c\":[2,3,4,5],\"d\":null}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0656.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex27",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr"
+    ],
+    "note": "virtualdocs/output: object dereference object with key refs",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q.bar[1].alice[0] = 1\n}\n\nq[k] := v if {\n\tdata.d.e[_] = k\n\tv = [x | __local0__ = data.l[_].a; x = {__local0__: [1]}]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]},\"l\":[{\"a\":\"bob\",\"b\":-1,\"c\":[1,2,3,4]},{\"a\":\"alice\",\"b\":1,\"c\":[2,3,4,5],\"d\":null}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0657.yaml:3"
+  },
+  {
+    "id": "L026-array-compr.ex28",
+    "leaf": "L026-array-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L026-array-compr"
+    ],
+    "note": "virtualdocs/undefined: in array coprehension body",
+    "modules": [
+      "package test\n\np := [1 | input]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-undefined.yaml:34"
+  }
+]

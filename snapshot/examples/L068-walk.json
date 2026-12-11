@@ -1,0 +1,674 @@
+[
+  {
+    "id": "L068-walk.ex1",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops",
+      "L043-count",
+      "L054-types",
+      "L068-walk"
+    ],
+    "note": "logic_op/comprehension: walk-bound iteration with and as filter",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := [v |\n  walk(input, [_, v])\n  is_string(v) and count(v) > 0\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":\"hello\",\"b\":\"\",\"c\":{\"d\":\"nested\",\"e\":42}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "hello",
+            "nested"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:91"
+  },
+  {
+    "id": "L068-walk.ex2",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops",
+      "L043-count",
+      "L054-types",
+      "L068-walk"
+    ],
+    "note": "logic_op/comprehension: walk-bound iteration with or as filter",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [v |\n  walk(input, [_, v])\n  is_number(v) or { is_array(v); count(v) > 1 }\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":1,\"b\":\"x\",\"c\":[10,20,30],\"d\":[99]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            10,
+            20,
+            30,
+            99,
+            [
+              10,
+              20,
+              30
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:111"
+  },
+  {
+    "id": "L068-walk.ex3",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/scalar",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a[0]\n\twalk(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [],
+              1
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0970.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex4",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/scalar no path",
+    "modules": [
+      "package test\n\np contains x if {\n\twalk(data.a[0], [_, x])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0970.yaml:24"
+  },
+  {
+    "id": "L068-walk.ex5",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/arrays",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a\n\twalk(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [],
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            [
+              [
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1
+              ],
+              2
+            ],
+            [
+              [
+                2
+              ],
+              3
+            ],
+            [
+              [
+                3
+              ],
+              4
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0971.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex6",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/arrays no path",
+    "modules": [
+      "package test\n\np := [x | walk(data.a, [_, x])]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0971.yaml:35"
+  },
+  {
+    "id": "L068-walk.ex7",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/objects",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.b\n\twalk(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [],
+              {
+                "v1": "hello",
+                "v2": "goodbye"
+              }
+            ],
+            [
+              [
+                "v1"
+              ],
+              "hello"
+            ],
+            [
+              [
+                "v2"
+              ],
+              "goodbye"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0972.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex8",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/objects no path",
+    "modules": [
+      "package generated\n\np := [x | walk(data.b, [_, x])]\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "goodbye",
+            "hello",
+            {
+              "v1": "hello",
+              "v2": "goodbye"
+            }
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0972.yaml:27"
+  },
+  {
+    "id": "L068-walk.ex9",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/sets",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.generated.q\n\twalk(__local0__, x)\n}\n\nq := {{1, 2, 3}}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [],
+              [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                2
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                3
+              ],
+              3
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0973.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex10",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/sets no path",
+    "modules": [
+      "package test\n\np := [x | walk({{1, 2, 3}}, [_, x])]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0973.yaml:44"
+  },
+  {
+    "id": "L068-walk.ex11",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L059-search",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/match and filter",
+    "modules": [
+      "package test\n\np contains [k, x] if {\n\twalk(q, [k, x])\n\tcontains(k[1], \"oo\")\n}\n\nq := [{\n\t\"foo\": 1,\n\t\"bar\": 2,\n\t\"bazoo\": 3,\n}]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                0,
+                "bazoo"
+              ],
+              3
+            ],
+            [
+              [
+                0,
+                "foo"
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0974.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex12",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/partially ground path",
+    "modules": [
+      "package generated\n\np contains [k1, k2, x] if {\n\t__local0__ = data.generated.q\n\twalk(__local0__, [[\"a\", k1, \"b\", k2], x])\n}\n\nq := {\"a\": [\n\t{\"b\": {\"foo\": 1, \"bar\": 2}},\n\t{\"b\": {\"baz\": 3, \"qux\": 4}},\n]}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              0,
+              "bar",
+              2
+            ],
+            [
+              0,
+              "foo",
+              1
+            ],
+            [
+              1,
+              "baz",
+              3
+            ],
+            [
+              1,
+              "qux",
+              4
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-0975.yaml:3"
+  },
+  {
+    "id": "L068-walk.ex13",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L028-object-compr",
+      "L043-count",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/array path not overwritten",
+    "modules": [
+      "package generated\n\nx := {\"a\": [{\"b\": [{\"c\": [\n    {\"aa\": \"AA\"},\n    {\"bb\": \"BB\"},\n    {\"cc\": \"CC\"},\n    {\"dd\": \"DDD\"},\n]}]}]}\n\np := {path: value |\n    [path, value] := walk(x)\n    count(value) == 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "[\"a\",0,\"b\",0,\"c\",0,\"aa\"]": "AA",
+            "[\"a\",0,\"b\",0,\"c\",1,\"bb\"]": "BB",
+            "[\"a\",0,\"b\",0,\"c\",2,\"cc\"]": "CC"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-issue-7656.yaml:4"
+  },
+  {
+    "id": "L068-walk.ex14",
+    "leaf": "L068-walk",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L068-walk"
+    ],
+    "note": "walkbuiltin/wildcard-path same values as when path provided",
+    "modules": [
+      "package testing\n\nobj := {\n\t\"bar\": \"baz\",\n\t\"qux\": [\n\t\t1,\n\t\t{\"p\": \"rego\", \"q\": \"rules\"},\n\t\t{1, 2, 3, {\"a\": \"b\", \"c\": {\"d\", \"e\", 1}}},\n\t],\n}\n\nwith_path contains value if {\n\twalk(obj, [path, value])\n}\n\nwithout_path contains value if {\n\twalk(obj, [_, value])\n}\n\nsame_values := with_path == without_path\n"
+    ],
+    "query": "x = data.testing.same_values",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/walkbuiltin/test-walkbuiltin-wildcard-path.yaml:3"
+  }
+]

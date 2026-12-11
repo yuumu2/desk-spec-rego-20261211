@@ -1,0 +1,349 @@
+[
+  {
+    "id": "L071-urlquery.ex1",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode(\"a=b+1\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a%3Db%2B1"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0939.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex2",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode empty",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode(\"\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0940.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex3",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/decode",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.decode(\"a%3Db%2B1\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a=b+1"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0941.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex4",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode_object empty",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode_object({}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0942.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex5",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode_object strings",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode_object({\"a\": \"b\", \"c\": \"d\"}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a=b&c=d"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0943.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex6",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode_object escape",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode_object({\"a\": \"c=b+1\"}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a=c%3Db%2B1"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0944.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex7",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode_object array",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode_object({\"a\": [\"b+1\", \"c+2\"]}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a=b%2B1&a=c%2B2"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0945.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex8",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/encode_object set",
+    "modules": [
+      "package generated\n\np := x if {\n\turlquery.encode_object({\"a\": {\"b+1\"}}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a=b%2B1"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-0946.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex9",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/decode_object multiple",
+    "modules": [
+      "package decode_object\n\np := x if {\n\tx = urlquery.decode_object(\"a=value_a1&b=value_b&a=value_a2\")\n}\n"
+    ],
+    "query": "data.decode_object.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              "value_a1",
+              "value_a2"
+            ],
+            "b": [
+              "value_b"
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-1076.yaml:3"
+  },
+  {
+    "id": "L071-urlquery.ex10",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/decode_object empty parameter",
+    "modules": [
+      "package decode_object\n\np := x if {\n\tx = urlquery.decode_object(\"a=value_a1&b\")\n}\n"
+    ],
+    "query": "data.decode_object.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              "value_a1"
+            ],
+            "b": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-1076.yaml:19"
+  },
+  {
+    "id": "L071-urlquery.ex11",
+    "leaf": "L071-urlquery",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L071-urlquery"
+    ],
+    "note": "urlbuiltins/decode_object empty string",
+    "modules": [
+      "package decode_object\n\np := x if {\n\tx = urlquery.decode_object(\"\")\n}\n"
+    ],
+    "query": "data.decode_object.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/urlbuiltins/test-urlbuiltins-1076.yaml:34"
+  }
+]

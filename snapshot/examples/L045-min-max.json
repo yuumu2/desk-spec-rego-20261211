@@ -1,0 +1,576 @@
+[
+  {
+    "id": "L045-min-max.ex1",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max",
+    "modules": [
+      "package generated\n\np contains x if {\n\tmax([1, 2, 3, 4], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0013.yaml:4"
+  },
+  {
+    "id": "L045-min-max.ex2",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max set",
+    "modules": [
+      "package generated\n\np := x if {\n\tmax({1, 2, 3, 4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 4
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0014.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex3",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max virtual",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = [y | data.generated.q[y]]\n\tmax(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0015.yaml:4"
+  },
+  {
+    "id": "L045-min-max.ex4",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max virtual set",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.generated.q\n\tmax(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 4
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0016.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex5",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min",
+    "modules": [
+      "package generated\n\np contains x if {\n\tmin([1, 2, 3, 4], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0017.yaml:4"
+  },
+  {
+    "id": "L045-min-max.ex6",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min dups",
+    "modules": [
+      "package generated\n\np contains x if {\n\tmin([1, 2, 1, 3, 4], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0018.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex7",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min out-of-order",
+    "modules": [
+      "package generated\n\np contains x if {\n\tmin([3, 2, 1, 4, 6, -7, 10], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            -7
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0019.yaml:4"
+  },
+  {
+    "id": "L045-min-max.ex8",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min set",
+    "modules": [
+      "package generated\n\np := x if {\n\tmin({1, 2, 3, 4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0020.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex9",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min virtual",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = [y | data.generated.q[y]]\n\tmin(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0021.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex10",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min virtual set",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.generated.q\n\tmin(__local0__, x)\n}\n\nq contains x if {\n\tdata.a[_] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0022.yaml:4"
+  },
+  {
+    "id": "L045-min-max.ex11",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/reduce ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[3]\n\tmax([1, 2, 3, 4], __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0023.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex12",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L045-min-max"
+    ],
+    "note": "aggregates/reduce ref dest (2)",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[3]\n\tnot max([1, 2, 3, 4, 5], __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0024.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex13",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max: empty array is undefined",
+    "modules": [
+      "package test\n\np := max([])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:3"
+  },
+  {
+    "id": "L045-min-max.ex14",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max: empty set is undefined",
+    "modules": [
+      "package test\n\np := max(set())\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:11"
+  },
+  {
+    "id": "L045-min-max.ex15",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min: empty array is undefined",
+    "modules": [
+      "package test\n\np := min([])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:19"
+  },
+  {
+    "id": "L045-min-max.ex16",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min: empty set is undefined",
+    "modules": [
+      "package test\n\np := min(set())\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:27"
+  },
+  {
+    "id": "L045-min-max.ex17",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max: undefined in an array literal makes the array undefined",
+    "modules": [
+      "package test\n\np := [max([])]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:35"
+  },
+  {
+    "id": "L045-min-max.ex18",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L045-min-max"
+    ],
+    "note": "aggregates/min: undefined in an object literal makes the object undefined",
+    "modules": [
+      "package test\n\np := {\"a\": min([])}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:43"
+  },
+  {
+    "id": "L045-min-max.ex19",
+    "leaf": "L045-min-max",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L043-count",
+      "L045-min-max"
+    ],
+    "note": "aggregates/max: undefined as a call argument makes the call undefined",
+    "modules": [
+      "package test\n\np := count([max([])])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-empty-collection.yaml:51"
+  }
+]

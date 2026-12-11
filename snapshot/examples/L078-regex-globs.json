@@ -1,0 +1,176 @@
+[
+  {
+    "id": "L078-regex-globs.ex1",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match",
+    "modules": [
+      "package generated\n\np if {\n\tregex.globs_match(\"a.a.[0-9]+z\", \".b.b2359825792*594823z\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0865.yaml:3"
+  },
+  {
+    "id": "L078-regex-globs.ex2",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match",
+    "modules": [
+      "package generated\n\np if {\n\tregex.globs_match(\"[a-z]+\", \"[0-9]*\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0866.yaml:3"
+  },
+  {
+    "id": "L078-regex-globs.ex3",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match: bad pattern err",
+    "modules": [
+      "package generated\n\np if {\n\tregex.globs_match(\"pqrs]\", \"[a-b]+\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "input:pqrs], pos:5, set-close ']' with no preceding '[': the input provided is invalid"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0867.yaml:3"
+  },
+  {
+    "id": "L078-regex-globs.ex4",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match: ref",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.d.e[x]\n\tregex.globs_match(\"b.*\", __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0868.yaml:3"
+  },
+  {
+    "id": "L078-regex-globs.ex5",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match: raw",
+    "modules": [
+      "package generated\n\np if {\n\tregex.globs_match(`[a-z]+\\[[0-9]+\\]`, \"foo\\\\[1\\\\]\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0869.yaml:3"
+  },
+  {
+    "id": "L078-regex-globs.ex6",
+    "leaf": "L078-regex-globs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L078-regex-globs"
+    ],
+    "note": "globsmatch/regex.globs_match: raw: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tregex.globs_match(`[a-z]+\\[[0-9]+\\]`, \"foo[\\\"bar\\\"]\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/globsmatch/test-globsmatch-0870.yaml:3"
+  }
+]

@@ -1,0 +1,679 @@
+[
+  {
+    "id": "L025-every.ex1",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/empty domain (array)",
+    "modules": [
+      "package test\n\np if {\n\tevery x in [] { x != x }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:3"
+  },
+  {
+    "id": "L025-every.ex2",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/empty domain (set)",
+    "modules": [
+      "package test\n\np if {\n\tevery x in set() { x != x }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:14"
+  },
+  {
+    "id": "L025-every.ex3",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/empty domain (object)",
+    "modules": [
+      "package test\n\np if {\n\tevery x in {} { x != x }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:25"
+  },
+  {
+    "id": "L025-every.ex4",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/empty domain (partial rule ref)",
+    "modules": [
+      "package test\n\nl contains 1 if {\n\tfalse\n}\n\np if {\n\tevery x in l { x != x }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:36"
+  },
+  {
+    "id": "L025-every.ex5",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L025-every"
+    ],
+    "note": "every/domain undefined (input)",
+    "modules": [
+      "package test\n\np if {\n\tevery _ in input { true }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:51"
+  },
+  {
+    "id": "L025-every.ex6",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L025-every"
+    ],
+    "note": "every/domain undefined (data ref)",
+    "modules": [
+      "package test\n\np if {\n\tevery _ in data.foo { true }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:61"
+  },
+  {
+    "id": "L025-every.ex7",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/simple key/val (set)",
+    "modules": [
+      "package test\n\np if {\n\tevery k, v in {1, 2} { k == v }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:93"
+  },
+  {
+    "id": "L025-every.ex8",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/simple key/val (partial rule ref)",
+    "modules": [
+      "package test\n\nl contains 1\n\nl contains 2\n\np if {\n\tevery k, v in l { k == v }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:104"
+  },
+  {
+    "id": "L025-every.ex9",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/simple failure, first",
+    "modules": [
+      "package test\n\np if {\n\tevery v in [1, 2] { v != 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:131"
+  },
+  {
+    "id": "L025-every.ex10",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/simple failure, last",
+    "modules": [
+      "package test\n\np if {\n\tevery v in [1, 2] { v != 2 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:141"
+  },
+  {
+    "id": "L025-every.ex11",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/followed by another query",
+    "modules": [
+      "package test\n\np contains v if {\n\tevery v in [1, 2] { v < 3 }\n\tv := 10\n\tv > 3\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            10
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:173"
+  },
+  {
+    "id": "L025-every.ex12",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: int",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in 42 { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:3"
+  },
+  {
+    "id": "L025-every.ex13",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: string",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in \"foobar\" { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:16"
+  },
+  {
+    "id": "L025-every.ex14",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: bool",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in true { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:29"
+  },
+  {
+    "id": "L025-every.ex15",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: null",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in null { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:42"
+  },
+  {
+    "id": "L025-every.ex16",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: rule ref",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in q { v > 1 }\n}\n\nq := 1\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:83"
+  },
+  {
+    "id": "L025-every.ex17",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: data int",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in data.iterate_me { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"iterate_me\":1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:98"
+  },
+  {
+    "id": "L025-every.ex18",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: input int",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in input.iterate_me { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"iterate_me\":1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:113"
+  },
+  {
+    "id": "L025-every.ex19",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every"
+    ],
+    "note": "every/non-iter domain: input int (1st level)",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in input { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "1",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:128"
+  },
+  {
+    "id": "L025-every.ex20",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L024-some-in",
+      "L025-every"
+    ],
+    "note": "every/example some/every",
+    "modules": [
+      "package test\n\ndeny if {\n\tsome s in input.servers\n\tevery port in s.ports {\n\t\tport != 443\n\t}\n}\n"
+    ],
+    "query": "data.test.deny = x",
+    "input": "{\"servers\":[{\"ports\":[\"80\",\"443\"]},{\"ports\":[\"80\"]}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/textbook.yaml:118"
+  },
+  {
+    "id": "L025-every.ex21",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L025-every"
+    ],
+    "note": "negation/not-body: negated call with vars, inside every, call succeeds",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\ndefault p := false\n\np if {\n  every x in input.x {\n    not f(x, input.y)\n  }\n}\n\nf(_, _) := true\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":[1,2],\"y\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:84"
+  },
+  {
+    "id": "L025-every.ex22",
+    "leaf": "L025-every",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L025-every"
+    ],
+    "note": "negation/not-body: negated call with vars, inside every, undefined operands",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\ndefault p := false\n\np if {\n  every x in input.x {\n    not f(x, input.y)\n  }\n}\n\nf(_, _) := true\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":[1,2]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:106"
+  }
+]

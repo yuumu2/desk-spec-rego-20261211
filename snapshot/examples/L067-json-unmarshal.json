@@ -1,0 +1,371 @@
+[
+  {
+    "id": "L067-json-unmarshal.ex1",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json is_valid empty string",
+    "modules": [
+      "package test\n\np := json.is_valid(\"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-is-valid-empty.yaml:3"
+  },
+  {
+    "id": "L067-json-unmarshal.ex2",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json is_valid whitespace only",
+    "modules": [
+      "package test\n\np := json.is_valid(\"  \")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-is-valid-empty.yaml:12"
+  },
+  {
+    "id": "L067-json-unmarshal.ex3",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json is_valid",
+    "modules": [
+      "package generated\n\ndocuments := [\n\t`plainstring`,\n\t`{`,\n\t`{\"json\": \"ok\"}`,\n]\n\np := [x | doc = documents[_]; json.is_valid(doc, x)]\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-is-valid.yaml:3"
+  },
+  {
+    "id": "L067-json-unmarshal.ex4",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json is_valid not string",
+    "modules": [
+      "package generated\n\np := x if {\n\tjson.is_valid(input.foo, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"foo\":1}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-is-valid.yaml:22"
+  },
+  {
+    "id": "L067-json-unmarshal.ex5",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/unmarshal number beyond the supported exponent is undefined",
+    "modules": [
+      "package generated\n\np := json.unmarshal(`{\"a\": 1e2147483648}`)\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-unmarshal-number-range.yaml:5"
+  },
+  {
+    "id": "L067-json-unmarshal.ex6",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/unmarshal number with too big an exponent is undefined",
+    "modules": [
+      "package generated\n\np := json.unmarshal(`{\"a\": [1e40000]}`)\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-unmarshal-number-range.yaml:14"
+  },
+  {
+    "id": "L067-json-unmarshal.ex7",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/unmarshal number with large exponent within limits",
+    "modules": [
+      "package generated\n\np := json.unmarshal(`{\"a\": 1e400}`).a > 1\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-json-unmarshal-number-range.yaml:23"
+  },
+  {
+    "id": "L067-json-unmarshal.ex8",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/unmarshal",
+    "modules": [
+      "package generated\n\np := x if {\n\tjson.unmarshal(\"[{\\\"foo\\\":[1,2,3]}]\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "foo": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-0925.yaml:3"
+  },
+  {
+    "id": "L067-json-unmarshal.ex9",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/unmarshal-non-string",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.a[0]\n\tjson.unmarshal(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 1 must be string but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-0926.yaml:3"
+  },
+  {
+    "id": "L067-json-unmarshal.ex10",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json.unmarshal replaces a lone surrogate in a value",
+    "modules": [
+      "package test\n\np := [\n\tjson.unmarshal(\"\\\"\\\\ud800\\\"\"),\n\tjson.unmarshal(\"\\\"a\\\\ud800b\\\"\"),\n\tjson.unmarshal(\"\\\"\\\\ude00\\\"\"),\n\tjson.unmarshal(\"\\\"\\\\ud83d\\\\ude00\\\"\"),\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "�",
+            "a�b",
+            "�",
+            "😀"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-lone-surrogates.yaml:3"
+  },
+  {
+    "id": "L067-json-unmarshal.ex11",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/json.unmarshal replaces a lone surrogate in an object key",
+    "modules": [
+      "package test\n\np := json.unmarshal(\"{\\\"\\\\ud800\\\": 1}\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "�": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-lone-surrogates.yaml:17"
+  },
+  {
+    "id": "L067-json-unmarshal.ex12",
+    "leaf": "L067-json-unmarshal",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L043-count",
+      "L067-json-unmarshal"
+    ],
+    "note": "jsonbuiltins/a lone surrogate in a string counts as one code point",
+    "modules": [
+      "package test\n\np := count(json.unmarshal(\"\\\"\\\\ud800\\\"\"))\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-lone-surrogates.yaml:27"
+  }
+]

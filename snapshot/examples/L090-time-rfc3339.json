@@ -1,0 +1,93 @@
+[
+  {
+    "id": "L090-time-rfc3339.ex1",
+    "leaf": "L090-time-rfc3339",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify",
+      "L090-time-rfc3339"
+    ],
+    "note": "time/parse_rfc3339_nanos",
+    "modules": [
+      "package generated\n\np[t] := ns if {\n\tt = input.cases[_]\n\ttime.parse_rfc3339_ns(t, ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"cases\":[\"1677-09-21T00:12:43.145224192-00:00\",\"1970-01-01T00:00:00-00:00\",\"2017-06-02T19:00:00-07:00\",\"2262-04-11T23:47:16.854775807-00:00\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "1677-09-21T00:12:43.145224192-00:00": -9223372036854775808,
+            "1970-01-01T00:00:00-00:00": 0,
+            "2017-06-02T19:00:00-07:00": 1496455200000000000,
+            "2262-04-11T23:47:16.854775807-00:00": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0949.yaml:3"
+  },
+  {
+    "id": "L090-time-rfc3339.ex2",
+    "leaf": "L090-time-rfc3339",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L090-time-rfc3339"
+    ],
+    "note": "time/parse_rfc3339_nanos_too_small",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.parse_rfc3339_ns(\"1677-09-21T00:12:43.145224191-00:00\", ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0949.yaml:25"
+  },
+  {
+    "id": "L090-time-rfc3339.ex3",
+    "leaf": "L090-time-rfc3339",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L090-time-rfc3339"
+    ],
+    "note": "time/parse_rfc3339_nanos_too_large",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.parse_rfc3339_ns(\"2262-04-11T23:47:16.854775808-00:00\", ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0949.yaml:37"
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "L096-metadata.ex1",
+    "leaf": "L096-metadata",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L095-annotations",
+      "L096-metadata"
+    ],
+    "note": "regometadatachain/simple",
+    "modules": [
+      "# METADATA\n# description: The Rego test suite\npackage testing\n\n# METADATA\n# title: Testing annotations\n# authors:\n# - The OPA contributors\np := x if {\n\tx := rego.metadata.chain()\n}\n"
+    ],
+    "query": "data.testing.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "annotations": {
+                "authors": [
+                  {
+                    "name": "The OPA contributors"
+                  }
+                ],
+                "scope": "rule",
+                "title": "Testing annotations"
+              },
+              "path": [
+                "testing",
+                "p"
+              ]
+            },
+            {
+              "annotations": {
+                "description": "The Rego test suite",
+                "scope": "package"
+              },
+              "path": [
+                "testing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regometadatachain/test-regometadatachain-1.yaml:3"
+  },
+  {
+    "id": "L096-metadata.ex2",
+    "leaf": "L096-metadata",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L095-annotations",
+      "L096-metadata"
+    ],
+    "note": "regometadatachain/rule mixed scope",
+    "modules": [
+      "# METADATA\n# description: The Rego test suite\npackage testing\n\n# METADATA\n# scope: document\n# title: Testing annotations\n# authors:\n# - The OPA contributors\np := \"foo\" if {\n\tfalse\n}\n\n# METADATA\n# title: Another annotation\np := x if {\n\tx := rego.metadata.chain()\n}\n"
+    ],
+    "query": "data.testing.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "annotations": {
+                "scope": "rule",
+                "title": "Another annotation"
+              },
+              "path": [
+                "testing",
+                "p"
+              ]
+            },
+            {
+              "annotations": {
+                "authors": [
+                  {
+                    "name": "The OPA contributors"
+                  }
+                ],
+                "scope": "document",
+                "title": "Testing annotations"
+              },
+              "path": [
+                "testing",
+                "p"
+              ]
+            },
+            {
+              "annotations": {
+                "description": "The Rego test suite",
+                "scope": "package"
+              },
+              "path": [
+                "testing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regometadatachain/test-regometadatachain-1.yaml:33"
+  },
+  {
+    "id": "L096-metadata.ex3",
+    "leaf": "L096-metadata",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L095-annotations",
+      "L096-metadata"
+    ],
+    "note": "regometadatachain/package spanning modules",
+    "modules": [
+      "# METADATA\n# description: A set of package annotations seen across multiple modules\npackage testing\n",
+      "package testing\n\np := rego.metadata.chain()\n"
+    ],
+    "query": "data.testing.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "path": [
+                "testing",
+                "p"
+              ]
+            },
+            {
+              "annotations": {
+                "description": "A set of package annotations seen across multiple modules",
+                "scope": "package"
+              },
+              "path": [
+                "testing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regometadatachain/test-regometadatachain-1.yaml:76"
+  },
+  {
+    "id": "L096-metadata.ex4",
+    "leaf": "L096-metadata",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L095-annotations",
+      "L096-metadata"
+    ],
+    "note": "regometadatarule/simple",
+    "modules": [
+      "# METADATA\n# description: The Rego test suite\npackage testing\n\n# METADATA\n# title: Testing annotations\n# authors:\n# - The OPA contributors\np := x if {\n\tx := rego.metadata.rule()\n}\n"
+    ],
+    "query": "data.testing.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "authors": [
+              {
+                "name": "The OPA contributors"
+              }
+            ],
+            "scope": "rule",
+            "title": "Testing annotations"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regometadatarule/test-regometadatarule-1.yaml:3"
+  },
+  {
+    "id": "L096-metadata.ex5",
+    "leaf": "L096-metadata",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L095-annotations",
+      "L096-metadata"
+    ],
+    "note": "regometadatarule/rule scope only",
+    "modules": [
+      "# METADATA\n# description: The Rego test suite\npackage testing\n\n# METADATA\n# title: Testing annotations\n# authors:\n# - The OPA contributors\np := \"foo\" if {\n\tfalse\n}\n\n# METADATA\n# title: Another annotation\np := x if {\n\tx := rego.metadata.rule()\n}\n"
+    ],
+    "query": "data.testing.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scope": "rule",
+            "title": "Another annotation"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regometadatarule/test-regometadatarule-1.yaml:24"
+  }
+]

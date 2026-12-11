@@ -1,0 +1,401 @@
+[
+  {
+    "id": "L049-sets.ex1",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "intersection/intersection_0_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\tintersection(set(), x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/intersection/test-intersection-0352.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex2",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "intersection/intersection_2_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\tintersection({set(), {1, 2}}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/intersection/test-intersection-0353.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex3",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "intersection/intersection_2_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {1, 2, 3}\n\ts2 = {2}\n\tintersection({s1, s2}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/intersection/test-intersection-0354.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex4",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "intersection/intersection_3_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {1, 2, 3}\n\ts2 = {2, 3, 4}\n\ts3 = {4, 5, 6}\n\tintersection({s1, s2, s3}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/intersection/test-intersection-0355.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex5",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "intersection/intersection_4_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {\"a\", \"b\", \"c\", \"d\"}\n\ts2 = {\"b\", \"c\", \"d\"}\n\ts3 = {\"c\", \"d\"}\n\ts4 = {\"d\"}\n\tintersection({s1, s2, s3, s4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "d"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/intersection/test-intersection-0356.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex6",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "sets/intersect",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local1__ = data.a[1]\n\t__local2__ = data.a[2]\n\t__local3__ = data.a[2]\n\t__local0__ = {3, __local1__, __local2__} & {3, 4, __local3__}\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0875.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex7",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "sets/union",
+    "modules": [
+      "package generated\n\np if {\n\t__local1__ = data.a[1]\n\t__local2__ = data.a[2]\n\t__local3__ = data.a[2]\n\t__local0__ = {3, __local1__, __local2__} | {3, 4, __local3__}\n\t{2, 3, 4} = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sets/test-sets-0876.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex8",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "union/union_0_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\tunion(set(), x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/union/test-union-0357.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex9",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "union/union_2_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\tunion({set(), {1, 2}}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/union/test-union-0358.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex10",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "union/union_2_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {1, 2, 3}\n\ts2 = {2}\n\tunion({s1, s2}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/union/test-union-0359.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex11",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "union/union_3_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {1, 2, 3}\n\ts2 = {2, 3, 4}\n\ts3 = {4, 5, 6}\n\tunion({s1, s2, s3}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/union/test-union-0360.yaml:3"
+  },
+  {
+    "id": "L049-sets.ex12",
+    "leaf": "L049-sets",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L049-sets"
+    ],
+    "note": "union/union_4_sets",
+    "modules": [
+      "package generated\n\np := x if {\n\ts1 = {\"a\", \"b\", \"c\", \"d\"}\n\ts2 = {\"b\", \"c\", \"d\"}\n\ts3 = {\"c\", \"d\"}\n\ts4 = {\"d\"}\n\tunion({s1, s2, s3, s4}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/union/test-union-0361.yaml:3"
+  }
+]

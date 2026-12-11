@@ -1,0 +1,497 @@
+[
+  {
+    "id": "L053-object-subset.ex1",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/simple object subset 1",
+    "modules": [
+      "package test\n\nA := {\n\t\"a\": 5,\n\t\"b\": 7,\n\t\"c\": 15,\n}\n\nB := {\"a\": 5}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:3"
+  },
+  {
+    "id": "L053-object-subset.ex2",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/simple object subset 2",
+    "modules": [
+      "package test\n\nA := {\n\t\"a\": 5,\n\t\"b\": 7,\n\t\"c\": 15,\n}\n\nB := {\n\t\"a\": 5,\n\t\"b\": 10,\n}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tnot AsubB # B is not a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:27"
+  },
+  {
+    "id": "L053-object-subset.ex3",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/nested object subset 1",
+    "modules": [
+      "package test\n\nA := {\n\t\"a\": 5,\n\t\"b\": 7,\n\t\"c\": 15,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t\t\"z\": 20,\n\t},\n}\n\nB := {\n\t\"a\": 5,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t\t\"z\": 20,\n\t},\n}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:54"
+  },
+  {
+    "id": "L053-object-subset.ex4",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/nested object subset 2",
+    "modules": [
+      "package test\n\nA := {\n\t\"a\": 5,\n\t\"b\": 7,\n\t\"c\": 15,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t\t\"z\": 20,\n\t},\n}\n\n# The subset operation applies recursively to nested objects\n\nB := {\n\t\"a\": 5,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t},\n}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:90"
+  },
+  {
+    "id": "L053-object-subset.ex5",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/nested object subset 3",
+    "modules": [
+      "package test\n\nA := {\n\t\"a\": 5,\n\t\"b\": 7,\n\t\"c\": 15,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t\t\"z\": 20,\n\t\t\"set1\": {1, 2, 3, 4},\n\t\t\"arr1\": [6, 7, 8, 9],\n\t},\n}\n\n# The subset operation applies recursively to nested objects\n\nB := {\n\t\"a\": 5,\n\t\"nested\": {\n\t\t\"x\": 10,\n\t\t\"y\": 15,\n\t\t\"set1\": {4, 1},\n\t\t\"arr1\": [6, 7],\n\t},\n}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:127"
+  },
+  {
+    "id": "L053-object-subset.ex6",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/sets 1",
+    "modules": [
+      "package test\n\nA := {1, 2, 3}\n\nB := {3, 2}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:168"
+  },
+  {
+    "id": "L053-object-subset.ex7",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/nested sets 1",
+    "modules": [
+      "package test\n\nA := {1, 2, 3, {\"a\", \"b\", \"c\"}}\n\nB := {3, 2, {\"a\", \"b\", \"c\"}}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:188"
+  },
+  {
+    "id": "L053-object-subset.ex8",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/nested sets 2",
+    "modules": [
+      "package test\n\nA := {1, 2, 3, {\"a\", \"b\", \"c\"}}\n\nB := {3, 2, {\"a\", \"b\"}}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tnot AsubB # B is not a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:208"
+  },
+  {
+    "id": "L053-object-subset.ex9",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 1",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [3, 4, 5]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:232"
+  },
+  {
+    "id": "L053-object-subset.ex10",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 2",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [1, 2, 3]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:256"
+  },
+  {
+    "id": "L053-object-subset.ex11",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 3",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [4, 5, 6]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:280"
+  },
+  {
+    "id": "L053-object-subset.ex12",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 4",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [1, 2, 3, 4, 5, 6]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tBsubA # A is a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:304"
+  },
+  {
+    "id": "L053-object-subset.ex13",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/array and set 1",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := {4, 3, 2}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tAsubB # B is a subset of A\n\tnot BsubA # It is invalid operands\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:328"
+  },
+  {
+    "id": "L053-object-subset.ex14",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/array and set 2",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := {9, 8, 7}\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\ntest_result if {\n\tnot AsubB # B is not a subset of A\n\tnot BsubA # It is invalid operands\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:348"
+  },
+  {
+    "id": "L053-object-subset.ex15",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 5",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [4, 5, 6, 8]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tnot AsubB # B is not a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:368"
+  },
+  {
+    "id": "L053-object-subset.ex16",
+    "leaf": "L053-object-subset",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L053-object-subset"
+    ],
+    "note": "subset/arrays 6",
+    "modules": [
+      "package test\n\nA := [1, 2, 3, 4, 5, 6]\n\nB := [8, 9, 10]\n\nAsubB := object.subset(A, B)\n\nBsubA := object.subset(B, A)\n\n# Notice that there isn't really a well-defined way to \"match\" the two\n# nested sets to one another, so we B is not a subset of A in this\n# case.\n\ntest_result if {\n\tnot AsubB # B is not a subset of A\n\tnot BsubA # A is not a subset of B\n}\n"
+    ],
+    "query": "data.test.test_result = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/subset/test-subset.yaml:392"
+  }
+]

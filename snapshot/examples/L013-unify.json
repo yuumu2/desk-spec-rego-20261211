@@ -1,0 +1,3831 @@
+[
+  {
+    "id": "L013-unify.ex1",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "comparisonexpr/equals",
+    "modules": [
+      "package generated\n\np if {\n\t1 = 1\n\tdata.a[i] = x\n\tx = 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0608.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex2",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "comparisonexpr/undefined: equals",
+    "modules": [
+      "package generated\n\np if {\n\t0 = 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0614.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex3",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/undefined",
+    "modules": [
+      "package generated\n\np := null if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0495.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex4",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/null",
+    "modules": [
+      "package generated\n\np := null\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": null
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0496.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex5",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/bool: true",
+    "modules": [
+      "package generated\n\np := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0497.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex6",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/bool: false",
+    "modules": [
+      "package generated\n\np := false\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0498.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex7",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/number: 3",
+    "modules": [
+      "package generated\n\np := 3\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0499.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex8",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/number: 3.0",
+    "modules": [
+      "package generated\n\np := 3.0\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0500.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex9",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/number: 66.66667",
+    "modules": [
+      "package generated\n\np := 66.66667\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 66.66667
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0501.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex10",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/string: \"hello\"",
+    "modules": [
+      "package generated\n\np := \"hello\"\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hello"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0502.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex11",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "completedoc/string: \"\"",
+    "modules": [
+      "package generated\n\np := \"\"\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/completedoc/test-completedoc-0503.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex12",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "containskeyword/empty body",
+    "modules": [
+      "package test\n\np contains \"x\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "x"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/containskeyword/test-contains-future-keyword.yaml:37"
+  },
+  {
+    "id": "L013-unify.ex13",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify"
+    ],
+    "note": "containskeyword/ordinary deny rule",
+    "modules": [
+      "package test\n\np contains msg if {\n\tmsg := \"nono\"\n}\n\np contains msg if {\n\tmsg := \"nonono\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "nono",
+            "nonono"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/containskeyword/test-contains-future-keyword.yaml:47"
+  },
+  {
+    "id": "L013-unify.ex14",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "data/toplevel integer",
+    "modules": [
+      "package test\n\np := data[2]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"2\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/dataderef/test-data-derefs.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex15",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "data/nested integer",
+    "modules": [
+      "package test\n\np := data.nested[2]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"nested\":{\"2\":\"bar\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/dataderef/test-data-derefs.yaml:14"
+  },
+  {
+    "id": "L013-unify.ex16",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify"
+    ],
+    "note": "data/negative case: nested integer",
+    "modules": [
+      "package test\n\np := obj[2] if {\n\tobj := data.nested\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"nested\":{\"2\":\"bar\"}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/dataderef/test-data-derefs.yaml:26"
+  },
+  {
+    "id": "L013-unify.ex17",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify"
+    ],
+    "note": "defaultkeyword/undefined",
+    "modules": [
+      "package generated\n\np := 1 if {\n\tfalse\n}\n\ndefault p := 0\n\np := 2 if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0804.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex18",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify"
+    ],
+    "note": "defaultkeyword/defined",
+    "modules": [
+      "package generated\n\ndefault p := 0\n\np := 1\n\np := 2 if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0805.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex19",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify"
+    ],
+    "note": "defaultkeyword/defined-ooo",
+    "modules": [
+      "package generated\n\np := 1\n\ndefault p := 0\n\np := 2 if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0806.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex20",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: query set",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a[i] = x\n}\n\np contains y if {\n\tdata.b[j] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "goodbye",
+            "hello"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0763.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex21",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: query set constants",
+    "modules": [
+      "package generated\n\np contains 100\n\np contains x if {\n\tdata.a[x]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            1,
+            2,
+            3,
+            100
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0764.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex22",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: query object",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.b[v] = k\n}\n\np[k] := v if {\n\tdata.a[i] = v\n\tdata.g[k][j] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"},\"g\":{\"a\":[\"1\",\"0\",\"0\",\"0\"],\"b\":[\"0\",\"2\",\"0\",\"0\"],\"c\":[\"0\",\"0\",\"0\",\"4\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "1",
+            "b": "2",
+            "c": "4",
+            "goodbye": "v2",
+            "hello": "v1"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0765.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex23",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: iter set",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[x]\n}\n\nq contains x if {\n\tdata.a[i] = x\n}\n\nq contains y if {\n\tdata.b[j] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "goodbye",
+            "hello"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0767.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex24",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: eval set",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q = s\n\ts[x]\n}\n\nq contains x if {\n\tdata.a[_0] = x\n}\n\nq contains y if {\n\tdata.b[_0] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "goodbye",
+            "hello"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0768.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex25",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "disjunction/incr: eval object",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.generated.q[k] = v\n}\n\nq[k] := v if {\n\tdata.b[v] = k\n}\n\nq[k] := v if {\n\tdata.a[i] = v\n\tdata.g[k][j] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"},\"g\":{\"a\":[\"1\",\"0\",\"0\",\"0\"],\"b\":[\"0\",\"2\",\"0\",\"0\"],\"c\":[\"0\",\"0\",\"0\",\"4\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "1",
+            "b": "2",
+            "c": "4",
+            "goodbye": "v2",
+            "hello": "v1"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0769.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex26",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tfalse\n}\n\np if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0771.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex27",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: error",
+    "modules": [
+      "package generated\n\np := true\n\np := false if {\n\tfalse\n}\n\np := false\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.p produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0772.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex28",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: valid",
+    "modules": [
+      "package generated\n\np := true\n\np := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0773.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex29",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: valid-2",
+    "modules": [
+      "package generated\n\np := true\n\np := false if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0774.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex30",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: reference error",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq := true\n\nq := false\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex31",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: conflict involving early-exit complete rule, data array enumeration",
+    "modules": [
+      "package test\n\np if {\n\tq\n}\n\nq := data.arr[_]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"arr\":[\"1\",\"2\"]}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.test.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:175"
+  },
+  {
+    "id": "L013-unify.ex32",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: conflict involving early-exit complete rule, data object enumeration",
+    "modules": [
+      "package test\n\np if {\n\tq\n}\n\nq := data.obj[_]\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"obj\":{\"a\":\"1\",\"b\":\"2\"}}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.test.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:192"
+  },
+  {
+    "id": "L013-unify.ex33",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "disjunction/complete: reference valid",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq := true\n\nq := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0776.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex34",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify"
+    ],
+    "note": "elsekeyword/default-1",
+    "modules": [
+      "package ex\n\ndefault default_1 := 1\n\ndefault_1 if {\n\tfalse\n}\n\ndefault_1 := 2\n"
+    ],
+    "query": "data.ex.default_1 = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1061.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex35",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify"
+    ],
+    "note": "elsekeyword/default-2",
+    "modules": [
+      "package ex\n\ndefault default_2 := 2\n\ndefault_2 if {\n\tfalse\n}\n\ndefault_2 := 1 if {\n\tfalse\n}\n"
+    ],
+    "query": "data.ex.default_2 = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/elsekeyword/test-elsekeyword-1062.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex36",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "embeddedvirtualdoc/deep embedded vdoc",
+    "modules": [
+      "package b.c.d\n\np contains x if {\n\tdata.a[i] = x\n\tdata.b.c.d.q[x]\n}\n\nq contains x if {\n\tdata.g[j][k] = x\n}\n"
+    ],
+    "query": "data.b.c.d.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"g\":{\"a\":[\"1\",\"0\",\"0\",\"0\"],\"b\":[\"0\",\"2\",\"0\",\"0\"],\"c\":[\"0\",\"0\",\"0\",\"4\"]}}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/embeddedvirtualdoc/test-embeddedvirtualdoc-0976.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex37",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/undefined: same type",
+    "modules": [
+      "package generated\n\np if {\n\ttrue = false\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0545.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex38",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/undefined: ref value",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[3] = 9999\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0547.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex39",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/undefined: ref values",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = 9999\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0548.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex40",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/undefined: ground var",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[3] = x\n\tx = 3\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0549.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex41",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: bool",
+    "modules": [
+      "package generated\n\np if {\n\ttrue = true\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0556.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex42",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: string",
+    "modules": [
+      "package generated\n\np if {\n\t\"string\" = \"string\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0557.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex43",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: number",
+    "modules": [
+      "package generated\n\np if {\n\t17 = 17\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0558.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex44",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: null",
+    "modules": [
+      "package generated\n\np if {\n\tnull = null\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0559.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex45",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: ref 1",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[2] = 3\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0563.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex46",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: ref 2",
+    "modules": [
+      "package generated\n\np if {\n\tdata.b.v2 = \"goodbye\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0564.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex47",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/ground: ref 4",
+    "modules": [
+      "package generated\n\np if {\n\tdata.c[0].x[1] = data.c[0].z.q\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.1415],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0566.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex48",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: x=y=z",
+    "modules": [
+      "package generated\n\np contains x if {\n\tz = 42\n\ty = z\n\tx = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            42
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0567.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex49",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: ref value",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[3] = x\n\tx = 4\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0568.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex50",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: ref values",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = x\n\tx = 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0569.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex51",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: ref key",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = 4\n\tx = 3\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0570.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex52",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: ref keys",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = x\n\ti = 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0571.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex53",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "eqexpr/var: ref ground var",
+    "modules": [
+      "package generated\n\np contains x if {\n\ti = 2\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0572.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex54",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "eqexpr/indexing: intersection",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = data.g[i][j]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"g\":{\"a\":[1,0,0,0],\"b\":[0,2,0,0],\"c\":[0,0,0,4]}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0598.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex55",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/true",
+    "modules": [
+      "package generated\n\np := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0525.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex56",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/false",
+    "modules": [
+      "package generated\n\np if {\n\tfalse\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0526.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex57",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/number non-zero",
+    "modules": [
+      "package generated\n\np if {\n\t-3.14\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0527.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex58",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/number zero",
+    "modules": [
+      "package generated\n\np if {\n\tnull\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0528.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex59",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/null",
+    "modules": [
+      "package generated\n\np if {\n\tnull\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0529.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex60",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/string non-empty",
+    "modules": [
+      "package generated\n\np if {\n\t\"abc\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0530.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex61",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/string empty",
+    "modules": [
+      "package generated\n\np if {\n\t\"\"\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0531.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex62",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/ref",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0538.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex63",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/ref undefined",
+    "modules": [
+      "package generated\n\np if {\n\tdata.deadbeef[i]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0539.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex64",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/ref undefined (path)",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[true]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0540.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex65",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/ref false",
+    "modules": [
+      "package generated\n\np if {\n\tdata.c[0].x[1]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,\"3.14159\"],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0541.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex66",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "evaltermexpr/arbitrary position",
+    "modules": [
+      "package generated\n\np if {\n\tdata.a[i] = x\n\tx\n\ti\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/evaltermexpr/test-evaltermexpr-0544.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex67",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "example/public servers",
+    "modules": [
+      "package opa.example\n\npublic_servers contains server if {\n\tserver = data.servers[_]\n\tserver.ports[_] = data.ports[i].id\n\tdata.ports[i].networks[_] = data.networks[j].id\n\tdata.networks[j].public = true\n}\n\nviolations contains server if {\n\tserver = data.servers[_]\n\tserver.protocols[_] = \"http\"\n\tdata.opa.example.public_servers[server]\n}\n"
+    ],
+    "query": "data.opa.example.public_servers = x",
+    "data": "{\"networks\":[{\"id\":\"n1\",\"public\":false},{\"id\":\"n2\",\"public\":false},{\"id\":\"n3\",\"public\":true}],\"ports\":[{\"id\":\"p1\",\"networks\":[\"n1\"]},{\"id\":\"p2\",\"networks\":[\"n3\"]},{\"id\":\"p3\",\"networks\":[\"n2\"]}],\"servers\":[{\"id\":\"s1\",\"name\":\"app\",\"ports\":[\"p1\",\"p2\",\"p3\"],\"protocols\":[\"https\",\"ssh\"]},{\"id\":\"s2\",\"name\":\"db\",\"ports\":[\"p3\"],\"protocols\":[\"mysql\"]},{\"id\":\"s3\",\"name\":\"cache\",\"ports\":[\"p3\"],\"protocols\":[\"memcache\",\"http\"]},{\"id\":\"s4\",\"name\":\"dev\",\"ports\":[\"p1\",\"p2\"],\"protocols\":[\"http\"]}]}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "id": "s1",
+              "name": "app",
+              "ports": [
+                "p1",
+                "p2",
+                "p3"
+              ],
+              "protocols": [
+                "https",
+                "ssh"
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "dev",
+              "ports": [
+                "p1",
+                "p2"
+              ],
+              "protocols": [
+                "http"
+              ]
+            }
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/example/test-example-1070.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex68",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify"
+    ],
+    "note": "functionerrors/function output conflict, used as boolean",
+    "modules": [
+      "package test\n\nf(_) := true\n\nf(_) := false\n\nr if {\n\tdata.test.f(1)\n}\n"
+    ],
+    "query": "data.test.r = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test.f produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-functionerrors-1012.yaml:18"
+  },
+  {
+    "id": "L013-unify.ex69",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify"
+    ],
+    "note": "functionerrors/function output conflict multiple",
+    "modules": [
+      "package test3\n\np(1, a) := y if {\n\ty = a\n}\n\np(x, y) := z if {\n\tz = x\n}\n\nr := y if {\n\tdata.test3.p(1, 0, y)\n}\n"
+    ],
+    "query": "data.test3.r = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test3.p produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-functionerrors-1014.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex70",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify"
+    ],
+    "note": "functions/nested complete doc with conflict",
+    "modules": [
+      "package generated\n\np(_) if {\n\tdata.generated.q\n}\n\nq := true\n\nq := false\n"
+    ],
+    "query": "data.generated.p(1) = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-nested-with-early-exit.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex71",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify"
+    ],
+    "note": "functions/nested function with conflict",
+    "modules": [
+      "package generated\n\np(x) if {\n\ty := data.generated.q(x)\n}\n\nq(_) := true\n\nq(_) := false\n"
+    ],
+    "query": "data.generated.p(1) = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.generated.q produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-nested-with-early-exit.yaml:41"
+  },
+  {
+    "id": "L013-unify.ex72",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L011-functions",
+      "L013-unify"
+    ],
+    "note": "unused arg",
+    "modules": [
+      "package p\n\nf(x) if {\n\tr = input.that_is_not_there\n}\n"
+    ],
+    "query": "data.p.f(1)",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-unused-arg.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex73",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "a member of one group reaches that group's rule",
+    "modules": [
+      "package indexing\n\np := \"devs\" if data.groups.devs.members[input.subject]\n\np := \"admins\" if data.groups.admins.members[input.subject]\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}},\"admins\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"bob\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "admins"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex74",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "a member of no group reaches no rule",
+    "modules": [
+      "package indexing\n\np := \"devs\" if data.groups.devs.members[input.subject]\n\np := \"admins\" if data.groups.admins.members[input.subject]\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}},\"admins\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"carol\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:23"
+  },
+  {
+    "id": "L013-unify.ex75",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "a collection the data does not hold reaches no rule",
+    "modules": [
+      "package indexing\n\nt if data.groups.devs.members[input.subject]\n"
+    ],
+    "query": "data.indexing.t = x",
+    "data": "{\"groups\":{}}",
+    "input": "{\"subject\": \"alice\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:80"
+  },
+  {
+    "id": "L013-unify.ex76",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "jsonbuiltins/a lone surrogate escape in input",
+    "modules": [
+      "package test\n\np := input\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"s\": \"\\ud800\", \"\\ud800\": 1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "s": "�",
+            "�": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonbuiltins/test-jsonbuiltins-lone-surrogates.yaml:47"
+  },
+  {
+    "id": "L013-unify.ex77",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/ground ref",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.h[0][0]\n\tdata.a[__local0__] = 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"h\":[[1,2,3],[2,3,4]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0709.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex78",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/non-ground ref",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.h[i][j]\n\tx = data.a[__local0__]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"h\":[[1,2,3],[2,3,4]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0710.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex79",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/two deep",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a[i]\n\t__local1__ = data.a[__local0__]\n\tx = data.a[__local1__]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0711.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex80",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/two deep",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a[j]\n\t__local1__ = data.h[i][__local0__]\n\tx = data.a[__local1__]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"h\":[[1,2,3],[2,3,4]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0712.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex81",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/two deep repeated var",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a[i]\n\t__local1__ = data.h[i][__local0__]\n\tx = data.a[__local1__]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"h\":[[1,2,3],[2,3,4]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0713.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex82",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/no suffix",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.three\n\t4 = data.a[__local0__]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"three\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0714.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex83",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/undefined",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.three.deadbeef\n\tdata.a[__local0__] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0716.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex84",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/vdoc ref: complete: no suffix",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.generated.q\n\t2 = data.a[__local0__]\n}\n\nq := 1\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0719.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex85",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "nestedreferences/vdoc ref: partial object: nested bdoc ref-2",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.d.e[_]\n\t__local1__ = data.generated.q[__local0__]\n\tx = data.a[__local1__]\n}\n\nq[k] := v if {\n\tdata.strings[k] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4],\"d\":{\"e\":[\"bar\",\"baz\"]},\"strings\":{\"bar\":2,\"baz\":3,\"foo\":1}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/nestedreferences/test-nestedreferences-0724.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex86",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "partialobjectdoc/identity",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.b[k] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "v1": "hello",
+            "v2": "goodbye"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-partialobjectdoc-0519.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex87",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "partialobjectdoc/composites",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.d[k] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "e": [
+              "bar",
+              "baz"
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-partialobjectdoc-0520.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex88",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "partialobjectdoc/body/join var",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.a[i] = v\n\tdata.g[k][i] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"],\"g\":{\"a\":[\"1\",\"0\",\"0\",\"0\"],\"b\":[\"0\",\"2\",\"0\",\"0\"],\"c\":[\"0\",\"0\",\"0\",\"4\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "1",
+            "b": "2",
+            "c": "4"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-partialobjectdoc-0521.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex89",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/unexpected 'var requires evaluation'",
+    "modules": [
+      "package x\n\np contains a if {\n\ta := q\n}\n\nq contains b if {\n\tb := 1\n}\n"
+    ],
+    "query": "data.x.p[x] = z",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ],
+          "z": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-issue-3369.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex90",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc: object sort while iter",
+    "modules": [
+      "package foo\n\np contains x if {\n\tdata.a[x] # iterates data.a\n\tq[_]\n}\n\nq contains x if {\n\tx = data.a # inserts data.a into a set, sorts the object keys\n}\n"
+    ],
+    "query": "data.foo.p = x",
+    "data": "{\"a\":{\"apples\":\"2\",\"bananas\":\"1\",\"clementines\":\"3\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "apples",
+            "bananas",
+            "clementines"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-issue-3819.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex91",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/array values",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0511.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex92",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/array indices",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.a[x] = _\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0512.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex93",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/object keys",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.b[x] = _\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "v1",
+            "v2"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0513.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex94",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/object values",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.b[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "goodbye",
+            "hello"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0514.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex95",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/nested composites",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.f[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"f\":[{\"xs\":[\"1\"],\"ys\":[\"2\"]},{\"xs\":[\"2\"],\"ys\":[\"3\"]}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "xs": [
+                "1"
+              ],
+              "ys": [
+                "2"
+              ]
+            },
+            {
+              "xs": [
+                "2"
+              ],
+              "ys": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0515.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex96",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "partialsetdoc/deep ref/heterogeneous",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.c[i][j][k] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            null,
+            false,
+            true,
+            3.14159,
+            "foo"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/partialsetdoc/test-partialsetdoc-0516.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex97",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify"
+    ],
+    "note": "ir/no call-dynamic with mixed partial rules",
+    "modules": [
+      "package test\n\np := data.a.b[c] if c := \"c\"\n",
+      "package a\n\nb[c] := \"C\" if c := \"c\"\n\nb[\"d\"] := \"D\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "C"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:27"
+  },
+  {
+    "id": "L013-unify.ex98",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "refheads/complete: direct query",
+    "modules": [
+      "package test\n\na.b.c.p := true\n"
+    ],
+    "query": "data.test.a.b.c.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:42"
+  },
+  {
+    "id": "L013-unify.ex99",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "refheads/complete: direct query q",
+    "modules": [
+      "package test\n\nq := 0\n"
+    ],
+    "query": "data.test.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:51"
+  },
+  {
+    "id": "L013-unify.ex100",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "regression/type checking with ref rules, number",
+    "modules": [
+      "package test\n\np[0] := 1\n"
+    ],
+    "query": "data.test.p[0] = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:79"
+  },
+  {
+    "id": "L013-unify.ex101",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "regression/type checking with ref rules, bool",
+    "modules": [
+      "package test\n\np[true] := 1\n"
+    ],
+    "query": "data.test.p[true] = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:88"
+  },
+  {
+    "id": "L013-unify.ex102",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "varreferences/ref binding",
+    "modules": [
+      "package generated\n\np contains x if {\n\tv = data.c[i][j]\n\tx = v[k]\n\tx = true\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/varreferences/test-varreferences-0729.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex103",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "varreferences/existing ref binding",
+    "modules": [
+      "package generated\n\np := x if {\n\tq = data.a\n\tq[0] = x\n\tq[0]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/varreferences/test-varreferences-0730.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex104",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: set 1",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[1]\n}\n\nq contains x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0620.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex105",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: set 2",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[1] = x\n}\n\nq contains x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0621.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex106",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: set undefined",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[1000]\n}\n\nq contains x if {\n\tdata.a[x] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0623.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex107",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: set ground var",
+    "modules": [
+      "package generated\n\np contains x if {\n\tx = 1\n\tdata.generated.q[x]\n}\n\nq contains y if {\n\tdata.a[y] = i\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0625.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex108",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object 1",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[1] = 2\n}\n\nq[i] := x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0630.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex109",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object 2",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[1] = 0\n}\n\nq[x] := i if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0631.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex110",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object undefined val",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[1] = 9999\n}\n\nq[i] := x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0634.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex111",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object undefined key 1",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[9999] = 2\n}\n\nq[i] := x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0635.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex112",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object undefined key 2",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q.foo = 2\n}\n\nq[i] := x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0636.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex113",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object dereference ground",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[0].x[1] = false\n}\n\nq[i] := x if {\n\tx = data.c[i]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0637.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex114",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object dereference ground 2",
+    "modules": [
+      "package generated\n\np contains v if {\n\tx = \"a\"\n\tdata.generated.q[x][y] = v\n}\n\nq[k] := v if {\n\tk = \"a\"\n\tv = data.a\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0638.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex115",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/input: object defererence non-ground",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q[0][x][y] = false\n}\n\nq[i] := x if {\n\tx = data.c[i]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0639.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex116",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/output: set",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[x]\n}\n\nq contains y if {\n\tdata.a[i] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0643.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex117",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/output: object key",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[x] = 4\n}\n\nq[i] := x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0649.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex118",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/output: object value",
+    "modules": [
+      "package generated\n\np[x] := y if {\n\tdata.generated.q[x] = y\n}\n\nq[k] := v if {\n\tdata.b[k] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "v1": "hello",
+            "v2": "goodbye"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0651.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex119",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/output: object dereference ground",
+    "modules": [
+      "package generated\n\np contains i if {\n\tdata.generated.q[i].x[1] = false\n}\n\nq[i] := x if {\n\tx = data.c[i]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0653.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex120",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: complete",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0677.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex121",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: complete vars",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq := x if {\n\tx = true\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0678.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex122",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: complete incr (error)",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n}\n\nq := false\n\nq := true\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.generated.q produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0679.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex123",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: object",
+    "modules": [
+      "package generated\n\np[x] := y if {\n\tdata.generated.q = o\n\to[x] = y\n}\n\nq[x] := y if {\n\tdata.b[x] = y\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "v1": "hello",
+            "v2": "goodbye"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0681.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex124",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: object incr",
+    "modules": [
+      "package generated\n\np[x] := y if {\n\tdata.generated.q = o\n\to[x] = y\n}\n\nq[x] := y if {\n\tdata.b[x] = y\n}\n\nq[x1] := y1 if {\n\tdata.d.e[y1] = x1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"},\"d\":{\"e\":[\"bar\",\"baz\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": 0,
+            "baz": 1,
+            "v1": "hello",
+            "v2": "goodbye"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0682.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex125",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: bound ref with long prefix (#238)",
+    "modules": [
+      "package generated\n\np if {\n\tdata.generated.q\n\tdata.generated.q\n}\n\nq := x if {\n\tx = data.c[0].z.p\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"c\":[{\"true\":[null,3.14159],\"x\":[true,false,\"foo\"],\"z\":{\"p\":true,\"q\":false}}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0686.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex126",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/no suffix: set",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q = s\n\ts[x]\n}\n\nq contains x if {\n\tdata.a[i] = x\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0688.yaml:3"
+  },
+  {
+    "id": "L013-unify.ex127",
+    "leaf": "L013-unify",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify"
+    ],
+    "note": "virtualdocs/empty partial set",
+    "modules": [
+      "package generated\n\np contains 1 if {\n\tdata.a[0] = 100\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0689.yaml:3"
+  }
+]

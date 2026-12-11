@@ -1,0 +1,240 @@
+[
+  {
+    "id": "L058-case-reverse.ex1",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/lower",
+    "modules": [
+      "package generated\n\np := x if {\n\tlower(\"AbCdEf\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "abcdef"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0901.yaml:3"
+  },
+  {
+    "id": "L058-case-reverse.ex2",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/upper",
+    "modules": [
+      "package generated\n\np := x if {\n\tupper(\"AbCdEf\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "ABCDEF"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0902.yaml:3"
+  },
+  {
+    "id": "L058-case-reverse.ex3",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_bar",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "rab"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:3"
+  },
+  {
+    "id": "L058-case-reverse.ex4",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_unicode_multi_char_emojii",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":\"2️⃣\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "⃣️2"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:14"
+  },
+  {
+    "id": "L058-case-reverse.ex5",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_unicode",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":\"1😀𝛾\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "𝛾😀1"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:25"
+  },
+  {
+    "id": "L058-case-reverse.ex6",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_empty",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":\"\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:36"
+  },
+  {
+    "id": "L058-case-reverse.ex7",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_number_error",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":123}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "reverse: operand 1 must be string but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:47"
+  },
+  {
+    "id": "L058-case-reverse.ex8",
+    "leaf": "L058-case-reverse",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L058-case-reverse"
+    ],
+    "note": "strings/reverse_object_error",
+    "modules": [
+      "package test\n\np := strings.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":{\"bar\":\"baz\"}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "reverse: operand 1 must be string but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0924.yaml:59"
+  }
+]

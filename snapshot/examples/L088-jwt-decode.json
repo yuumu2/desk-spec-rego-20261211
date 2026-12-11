@@ -1,0 +1,435 @@
+[
+  {
+    "id": "L088-jwt-decode.ex1",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/simple",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwiaXNzIjoib3BhIn0.XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "iss": "opa",
+              "sub": "0"
+            },
+            "5e65682e81c8de9c4cb4c3bf59138d3122731940cff690e3cbc269d3fb5d4576"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0389.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex2",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/simple-non-registered",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuZXciOiJJIGFtIGEgdXNlciBjcmVhdGVkIGZpZWxkIiwiaXNzIjoib3BhIn0.6UmjsclVDGD9jcmX_F8RJzVgHtUZuLu2pxkF_UEQCrE\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "iss": "opa",
+              "new": "I am a user created field"
+            },
+            "e949a3b1c9550c60fd8dc997fc5f112735601ed519b8bbb6a71905fd41100ab1"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0390.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex3",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/no-support-jwe",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImVuYyI6ImJsYWgifQ.eyJuZXciOiJJIGFtIGEgdXNlciBjcmVhdGVkIGZpZWxkIiwiaXNzIjoib3BhIn0.McGUb1e-UviZKy6UyQErNNQzEUgeV25Buwk7OHOa8U8\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "JWT is a JWE object, which is not supported"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0391.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex4",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/no-periods",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIwIiwiaXNzIjoib3BhIn0XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "encoded JWT had no period separators"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0392.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex5",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/wrong-period-count",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV.CJ9eyJzdWIiOiIwIiwiaXNzIjoib3BhIn0XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "encoded JWT must have 3 sections, found 2"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0393.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex6",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/bad-header-encoding",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIU^%zI1NiI+sInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwiaXNzIjoib3BhIn0.XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "JWT header had invalid encoding: illegal base64 data at input byte 13"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0394.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex7",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/bad-payload-encoding",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwia/XNzIjoib3BhIn0.XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "JWT payload had invalid encoding: illegal base64 data at input byte 17"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0395.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex8",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/bad-signature-encoding",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwiaXNzIjoib3BhIn0.XmVoLoHI3pxMtMO(_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "JWT signature had invalid encoding: illegal base64 data at input byte 15"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0396.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex9",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/nested",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImN0eSI6IkpXVCJ9.ImV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUp6ZFdJaU9pSXdJaXdpYVhOeklqb2liM0JoSW4wLlhtVm9Mb0hJM3B4TXRNT19XUk9OTVNKekdVRFA5cERqeThKcDBfdGRSWFki.8W0qx4mLxslmZl7wEMUWBxH7tST3XsEuWXxesXqFnRI\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "iss": "opa",
+              "sub": "0"
+            },
+            "5e65682e81c8de9c4cb4c3bf59138d3122731940cff690e3cbc269d3fb5d4576"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0397.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex10",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/double-nested",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImN0eSI6IkpXVCJ9.ImV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNJc0ltTjBlU0k2SWtwWFZDSjkuSW1WNVNtaGlSMk5wVDJsS1NWVjZTVEZPYVVselNXNVNOV05EU1RaSmEzQllWa05LT1M1bGVVcDZaRmRKYVU5cFNYZEphWGRwWVZoT2VrbHFiMmxpTTBKb1NXNHdMbGh0Vm05TWIwaEpNM0I0VFhSTlQxOVhVazlPVFZOS2VrZFZSRkE1Y0VScWVUaEtjREJmZEdSU1dGa2kuOFcwcXg0bUx4c2xtWmw3d0VNVVdCeEg3dFNUM1hzRXVXWHhlc1hxRm5SSSI.U8rwnGAJ-bJoGrAYKEzNtbJQWd3x1eW0Y25nLKHDCgo\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "iss": "opa",
+              "sub": "0"
+            },
+            "5e65682e81c8de9c4cb4c3bf59138d3122731940cff690e3cbc269d3fb5d4576"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0398.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex11",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/complex-values",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwiaXNzIjoib3BhIiwiZXh0Ijp7ImFiYyI6IjEyMyIsImNiYSI6WzEwLCIxMCJdfX0.IIxF-uJ6i4K5Dj71xNLnUeqB9jmujl6ujTInhii1PxE\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "ext": {
+                "abc": "123",
+                "cba": [
+                  10,
+                  "10"
+                ]
+              },
+              "iss": "opa",
+              "sub": "0"
+            },
+            "208c45fae27a8b82b90e3ef5c4d2e751ea81f639ae8e5eae8d32278628b53f11"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0399.yaml:3"
+  },
+  {
+    "id": "L088-jwt-decode.ex12",
+    "leaf": "L088-jwt-decode",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L088-jwt-decode"
+    ],
+    "note": "jwtbuiltins/duplicate-keys",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tio.jwt.decode(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiAiMCIsImlzcyI6ICJub3Qgb3BhIiwgImlzcyI6ICJhbHNvIG5vdCBvcGEiLCAiaXNzIjogIm9wYSJ9.XmVoLoHI3pxMtMO_WRONMSJzGUDP9pDjy8Jp0_tdRXY\", [x, y, z])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "alg": "HS256",
+              "typ": "JWT"
+            },
+            {
+              "iss": "opa",
+              "sub": "0"
+            },
+            "5e65682e81c8de9c4cb4c3bf59138d3122731940cff690e3cbc269d3fb5d4576"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-0400.yaml:3"
+  }
+]

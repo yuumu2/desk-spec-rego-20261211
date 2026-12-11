@@ -1,0 +1,878 @@
+[
+  {
+    "id": "L059-search.ex1",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "containskeyword/base case",
+    "modules": [
+      "package test\n\np if {\n\tcontains(\"fireplace\", \"repl\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/containskeyword/test-contains-future-keyword.yaml:3"
+  },
+  {
+    "id": "L059-search.ex2",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "containskeyword/with unused kw import",
+    "modules": [
+      "package test\n\np if {\n\tcontains(\"fireplace\", \"repl\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/containskeyword/test-contains-future-keyword.yaml:14"
+  },
+  {
+    "id": "L059-search.ex3",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "containskeyword/with kw and builtin used",
+    "modules": [
+      "package test\n\np contains \"x\" if {\n\tcontains(\"fireplace\", \"repl\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "x"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/containskeyword/test-contains-future-keyword.yaml:25"
+  },
+  {
+    "id": "L059-search.ex4",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"abcdefgh\", \"cde\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0887.yaml:3"
+  },
+  {
+    "id": "L059-search.ex5",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"abcabcabcdefgh\", \"cde\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 8
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0887.yaml:14"
+  },
+  {
+    "id": "L059-search.ex6",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: not found",
+    "modules": [
+      "package generated\n\np := x if {\n\tindexof(\"abcdefgh\", \"xyz\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0888.yaml:3"
+  },
+  {
+    "id": "L059-search.ex7",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/contains",
+    "modules": [
+      "package generated\n\np if {\n\tcontains(\"abcdefgh\", \"defg\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0895.yaml:3"
+  },
+  {
+    "id": "L059-search.ex8",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/contains: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tcontains(\"abcdefgh\", \"ac\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0896.yaml:3"
+  },
+  {
+    "id": "L059-search.ex9",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n_single_match",
+    "modules": [
+      "package test\n\np := indexof_n(\"dogcat\", \"cat\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0925.yaml:3"
+  },
+  {
+    "id": "L059-search.ex10",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n_multiple_matches",
+    "modules": [
+      "package test\n\np := indexof_n(\"dogcatdogcat\", \"cat\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0925.yaml:13"
+  },
+  {
+    "id": "L059-search.ex11",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n_no_match",
+    "modules": [
+      "package test\n\np := indexof_n(\"dogcat\", \"rabbit\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0925.yaml:24"
+  },
+  {
+    "id": "L059-search.ex12",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n_unicode_matches",
+    "modules": [
+      "package test\n\np := indexof_n(\"😇😀😇😀😇😀\", \"😀\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0925.yaml:33"
+  },
+  {
+    "id": "L059-search.ex13",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n_unicode_no_match",
+    "modules": [
+      "package test\n\np := indexof_n(\"😇😀😇😀😇😀\", \"😂\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0925.yaml:42"
+  },
+  {
+    "id": "L059-search.ex14",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_single_word_match",
+    "modules": [
+      "package test\n\np := strings.count(\"cheese\", \"e\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:3"
+  },
+  {
+    "id": "L059-search.ex15",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_multiple_separate_matches",
+    "modules": [
+      "package test\n\np := strings.count(\"hello hello hello world\", \"hello\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:12"
+  },
+  {
+    "id": "L059-search.ex16",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_n_no_match",
+    "modules": [
+      "package test\n\np := strings.count(\"dummy\", \"x\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:21"
+  },
+  {
+    "id": "L059-search.ex17",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_empty_string",
+    "modules": [
+      "package test\np := strings.count(\"dummy\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 6
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:30"
+  },
+  {
+    "id": "L059-search.ex18",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_empty_string_twice",
+    "modules": [
+      "package test\np := strings.count(\"\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:38"
+  },
+  {
+    "id": "L059-search.ex19",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_empty_haystack_non-empty_needle",
+    "modules": [
+      "package test\np := strings.count(\"\", \"x\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:46"
+  },
+  {
+    "id": "L059-search.ex20",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_odd_even_case",
+    "modules": [
+      "package test\np := strings.count(\"11111\", \"11\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:54"
+  },
+  {
+    "id": "L059-search.ex21",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/count_equal",
+    "modules": [
+      "package test\np := strings.count(\"11111\", \"11111\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0926.yaml:62"
+  },
+  {
+    "id": "L059-search.ex22",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: empty search string is an error",
+    "modules": [
+      "package test\n\np := indexof(\"abc\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "indexof: empty search character"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-empty.yaml:3"
+  },
+  {
+    "id": "L059-search.ex23",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: empty search string in the empty string is an error",
+    "modules": [
+      "package test\n\np := indexof(\"\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "indexof: empty search character"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-empty.yaml:13"
+  },
+  {
+    "id": "L059-search.ex24",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n: empty search string is an error",
+    "modules": [
+      "package test\n\np := indexof_n(\"abc\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "indexof_n: empty search character"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-empty.yaml:23"
+  },
+  {
+    "id": "L059-search.ex25",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof_n: empty search string in the empty string is an error",
+    "modules": [
+      "package test\n\np := indexof_n(\"\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "indexof_n: empty search character"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-empty.yaml:33"
+  },
+  {
+    "id": "L059-search.ex26",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: unicode char",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"μx\", \"x\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-unicode.yaml:3"
+  },
+  {
+    "id": "L059-search.ex27",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: unicode chars not found",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"μ\", \"μμ\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-unicode.yaml:14"
+  },
+  {
+    "id": "L059-search.ex28",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: unicode string",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"skön var våren\", \"vår\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 9
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-unicode.yaml:25"
+  },
+  {
+    "id": "L059-search.ex29",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: unicode string emoji",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"🍧🍨🧁🍰🍮\", \"🍮\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 4
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-unicode.yaml:36"
+  },
+  {
+    "id": "L059-search.ex30",
+    "leaf": "L059-search",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L059-search"
+    ],
+    "note": "strings/indexof: unicode string emojis",
+    "modules": [
+      "package test\n\np := x if {\n\tindexof(\"🍧🍨🧁🍰🍮\", \"🍧🍨🧁🍰🍮\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-indexof-unicode.yaml:42"
+  }
+]

@@ -1,0 +1,431 @@
+[
+  {
+    "id": "L087-hmac.ex1",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacequal/crypto.hmac.equal_md5",
+    "modules": [
+      "package test\n\np contains res if {\n\tres := crypto.hmac.equal(input.mac1, input.mac2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"mac1\":\"31b6db9e5eb4addb42f1a6ca07367adc\",\"mac2\":\"31b6db9e5eb4addb42f1a6ca07367adc\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacequal/test-cryptohmacequal.yaml:3"
+  },
+  {
+    "id": "L087-hmac.ex2",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacequal/crypto.hmac.equal_sha1",
+    "modules": [
+      "package test\n\np contains res if {\n\tres := crypto.hmac.equal(input.mac1, input.mac2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"mac1\":\"85d155c55ed286a300bd1cf124de08d87e914f3a\",\"mac2\":\"85d155c55ed286a300bd1cf124de08d87e914f3a\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacequal/test-cryptohmacequal.yaml:18"
+  },
+  {
+    "id": "L087-hmac.ex3",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacequal/crypto.hmac.equal_sha256",
+    "modules": [
+      "package test\n\np contains res if {\n\tres := crypto.hmac.equal(input.mac1, input.mac2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"mac1\":\"147933218aaabc0b8b10a2b3a5c34684c8d94341bcf10a4736dc7270f7741851\",\"mac2\":\"147933218aaabc0b8b10a2b3a5c34684c8d94341bcf10a4736dc7270f7741851\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacequal/test-cryptohmacequal.yaml:33"
+  },
+  {
+    "id": "L087-hmac.ex4",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacequal/crypto.hmac.equal_sha512",
+    "modules": [
+      "package test\n\np contains res if {\n\tres := crypto.hmac.equal(input.mac1, input.mac2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"mac1\":\"24257d7210582a65c731ec55159c8184cc24c02489453e58587f71f44c23a2d61b4b72154a89d17b2d49448a8452ea066f4fc56a2bcead45c088572ffccdb3d8\",\"mac2\":\"24257d7210582a65c731ec55159c8184cc24c02489453e58587f71f44c23a2d61b4b72154a89d17b2d49448a8452ea066f4fc56a2bcead45c088572ffccdb3d8\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacequal/test-cryptohmacequal.yaml:48"
+  },
+  {
+    "id": "L087-hmac.ex5",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacequal/crypto.hmac.equal_false",
+    "modules": [
+      "package test\n\np contains res if {\n\tres := crypto.hmac.equal(input.mac1, input.mac2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"mac1\":\"31b6db9e5eb4addb42f1a6ca07367adc\",\"mac2\":\"31b6db9e5eb4addb\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacequal/test-cryptohmacequal.yaml:63"
+  },
+  {
+    "id": "L087-hmac.ex6",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacmd5/crypto.hmac.md5",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.md5(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"bar\",\"message\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "31b6db9e5eb4addb42f1a6ca07367adc"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacmd5/test-cryptohmacmd5.yaml:3"
+  },
+  {
+    "id": "L087-hmac.ex7",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacmd5/crypto.hmac.md5_unicode",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.md5(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"秘密の\",\"message\":\"åäöçß🥲♙Ω\"}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "20a8743c2157ac60b7e8b79c83651b8d"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacmd5/test-cryptohmacmd5.yaml:18"
+  },
+  {
+    "id": "L087-hmac.ex8",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha1/crypto.hmac.sha1",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha1(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"bar\",\"message\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "85d155c55ed286a300bd1cf124de08d87e914f3a"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha1/test-cryptohmacsha1.yaml:3"
+  },
+  {
+    "id": "L087-hmac.ex9",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha1/crypto.hmac.sha1_unicode",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha1(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"秘密の\",\"message\":\"åäöçß🥲♙Ω\"}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "81759c39013935fcf0de833d44c8018d7c1455dd"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha1/test-cryptohmacsha1.yaml:18"
+  },
+  {
+    "id": "L087-hmac.ex10",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha256/crypto.hmac.sha256",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha256(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"bar\",\"message\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "147933218aaabc0b8b10a2b3a5c34684c8d94341bcf10a4736dc7270f7741851"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha256/test-cryptohmacsha256.yaml:3"
+  },
+  {
+    "id": "L087-hmac.ex11",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha256/crypto.hmac.sha256_unicode",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha256(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"秘密の\",\"message\":\"åäöçß🥲♙Ω\"}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "eb90daeb76d4b2571fbdaf94bbb240809faa8fed93ec0c260dd38c3fdf8d963a"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha256/test-cryptohmacsha256.yaml:18"
+  },
+  {
+    "id": "L087-hmac.ex12",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha512/crypto.hmac.sha512",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha512(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"bar\",\"message\":\"foo\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "24257d7210582a65c731ec55159c8184cc24c02489453e58587f71f44c23a2d61b4b72154a89d17b2d49448a8452ea066f4fc56a2bcead45c088572ffccdb3d8"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha512/test-cryptohmacsha512.yaml:3"
+  },
+  {
+    "id": "L087-hmac.ex13",
+    "leaf": "L087-hmac",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L087-hmac"
+    ],
+    "note": "cryptohmacsha512/crypto.hmac.sha512_unicode",
+    "modules": [
+      "package test\n\np contains mac if {\n\tmac := crypto.hmac.sha512(input.message, input.key)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"key\":\"秘密の\",\"message\":\"åäöçß🥲♙Ω\"}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192f5afded233d6e21427aa26ed267ac118cfa2971013d91cbed530c0b208d78138b83dfe1d6cc3553d7bd518f22a481402c723028e1279d1ffbe8f11ea6b125"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/cryptohmacsha512/test-cryptohmacsha512.yaml:18"
+  }
+]

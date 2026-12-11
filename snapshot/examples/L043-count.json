@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "L043-count.ex1",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.a\n\tcount(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0001.yaml:3"
+  },
+  {
+    "id": "L043-count.ex2",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "aggregates/count virtual",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = [y | data.generated.q[y]]\n\tcount(__local0__, x)\n}\n\nq contains x if {\n\tx = data.a[_]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0002.yaml:4"
+  },
+  {
+    "id": "L043-count.ex3",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count keys",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = data.b\n\tcount(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0003.yaml:3"
+  },
+  {
+    "id": "L043-count.ex4",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "aggregates/count keys virtual",
+    "modules": [
+      "package generated\n\np contains x if {\n\t__local0__ = [k | data.generated.q[k] = _]\n\tcount(__local0__, x)\n}\n\nq[k] := v if {\n\tdata.b[k] = v\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0004.yaml:3"
+  },
+  {
+    "id": "L043-count.ex5",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count set",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = data.generated.q\n\tcount(__local0__, x)\n}\n\nq contains x if {\n\tx = data.a[_]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 4
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0005.yaml:3"
+  },
+  {
+    "id": "L043-count.ex6",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count string",
+    "modules": [
+      "package generated\n\np := x if {\n\tcount(\"abcde\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 5
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0027.yaml:3"
+  },
+  {
+    "id": "L043-count.ex7",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count string",
+    "modules": [
+      "package generated\n\np := x if {\n\tcount(\"åäö\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0027.yaml:14"
+  },
+  {
+    "id": "L043-count.ex8",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count error null",
+    "modules": [
+      "package generated\n\np := x if {\n\tcount(input.foo, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"foo\":null}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 1 must be one of {array, object, set, string} but got null"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0028.yaml:3"
+  },
+  {
+    "id": "L043-count.ex9",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L043-count"
+    ],
+    "note": "aggregates/count error number",
+    "modules": [
+      "package generated\n\np := x if {\n\tcount(input.foo, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"foo\":5}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 1 must be one of {array, object, set, string} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-0028.yaml:17"
+  },
+  {
+    "id": "L043-count.ex10",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L043-count"
+    ],
+    "note": "aggregates/count: strings are counted in runes",
+    "modules": [
+      "package test\n\np := [count(\"😀\"), count(\"😀a\"), count(\"日本語\"), count(\"héllo\")]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-count-runes.yaml:3"
+  },
+  {
+    "id": "L043-count.ex11",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "comparisonexpr/type order: every pair of types is ordered null, boolean, number, string, array, object, set",
+    "modules": [
+      "package test\n\nvalues := [null, false, 0, \"a\", [], {\"a\": 1}, {1}]\n\nordered := [1 |\n    some i, a in values\n    some j, b in values\n    i < j\n    a < b\n]\n\nmisordered := [1 |\n    some i, a in values\n    some j, b in values\n    i < j\n    a >= b\n]\n\np := {\"ordered\": count(ordered), \"misordered\": count(misordered)}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "ordered": 21,
+            "misordered": 0
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:129"
+  },
+  {
+    "id": "L043-count.ex12",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L027-set-compr",
+      "L043-count"
+    ],
+    "note": "comprehensions/var bindings have no effect outside",
+    "modules": [
+      "package test\n\nxs := {\"a\", \"b\", \"c\"}\n\np := x if {\n\ty := {x | xs[x]}\n\tz := {x | xs[x]}\n\tcount(y) == count(z)\n\tx := count(y)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-and-vars.yaml:3"
+  },
+  {
+    "id": "L043-count.ex13",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L043-count"
+    ],
+    "note": "a with statement may replace the collection with a set",
+    "modules": [
+      "package indexing\n\nw contains \"g0\" if data.groups.g0.members[input.subject]\n\nw contains \"g1\" if data.groups.g1.members[input.subject]\n",
+      "package indexing.caller\n\nn := c if {\n\tc := count(data.indexing.w) with data.groups.g0.members as {\"carol\"}\n}\n"
+    ],
+    "query": "data.indexing.caller.n = x",
+    "data": "{\"groups\":{\"g0\":{\"members\":{\"alice\":true}},\"g1\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"carol\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:110"
+  },
+  {
+    "id": "L043-count.ex14",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L043-count"
+    ],
+    "note": "a set the subject is not in reaches no rule",
+    "modules": [
+      "package indexing\n\nw contains \"g0\" if data.groups.g0.members[input.subject]\n\nw contains \"g1\" if data.groups.g1.members[input.subject]\n",
+      "package indexing.caller\n\nn := c if {\n\tc := count(data.indexing.w) with data.groups.g0.members as {\"dave\"}\n}\n"
+    ],
+    "query": "data.indexing.caller.n = x",
+    "data": "{\"groups\":{\"g0\":{\"members\":{\"alice\":true}},\"g1\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"carol\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:136"
+  },
+  {
+    "id": "L043-count.ex15",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops",
+      "L043-count"
+    ],
+    "note": "logic_op/builtin_calls: comprehension in builtin, or branch",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  count([n | n := input.xs[_]; n > 0]) > 0 or count([n | n := input.ys[_]; n > 0]) > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,-2],\"ys\":[3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/builtin_calls.yaml:62"
+  },
+  {
+    "id": "L043-count.ex16",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L021-not",
+      "L029-with-docs",
+      "L043-count"
+    ],
+    "note": "negation/not-body: with statement, ref replaced",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  not q with input.x as 1\n}\n\nq if {\n  count([1,2,3]) = input.x\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"x\":3}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:143"
+  },
+  {
+    "id": "L043-count.ex17",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "negation/not-body: with statement, built-in call replaced",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  not q with count as mock_count\n}\n\nq if {\n  count([1,2,3]) == 3\n}\n\nmock_count(_) = 100\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:162"
+  },
+  {
+    "id": "L043-count.ex18",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "negation/not-body: with statement, rego-function call replaced",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  not q with foo as mock_foo\n}\n\nq if {\n  foo([1,2,3]) == 3\n}\n\nfoo(x) := count(x)\n\nmock_foo(_) := 100\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:181"
+  },
+  {
+    "id": "L043-count.ex19",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "partialiter/sets unique",
+    "modules": [
+      "package test\n\np := count([x | q[x]])\n\nq contains 1\n\nq contains 1\n\nq contains 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialiter/test-partialiter-001.yaml:3"
+  },
+  {
+    "id": "L043-count.ex20",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "partialiter/objects unique",
+    "modules": [
+      "package test\n\np := count([x | q[x]])\n\nq[1] := 1\n\nq[1] := 1\n\nq[2] := 1\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialiter/test-partialiter-001.yaml:18"
+  },
+  {
+    "id": "L043-count.ex21",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L026-array-compr",
+      "L043-count"
+    ],
+    "note": "partialiter/objects conflict",
+    "modules": [
+      "package test\n\np := count([x | q[x]])\n\nq[1] := 1\n\nq[1] := 2\n\nq[2] := 1\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/partialiter/test-partialiter-001.yaml:33"
+  },
+  {
+    "id": "L043-count.ex22",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: direct call, arity 1",
+    "modules": [
+      "package test\n\nf(_) := 1\n\np := y if {\n\ty = count([1, 2, 3]) with count as f\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:16"
+  },
+  {
+    "id": "L043-count.ex23",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: indirect call, arity 1",
+    "modules": [
+      "package test\n\nf(_) := 1\n\np if {\n\tq with count as f\n}\n\nq if {\n\tcount([1, 2, 3]) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:29"
+  },
+  {
+    "id": "L043-count.ex24",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in",
+      "L027-set-compr",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: mock function calls original",
+    "modules": [
+      "package test\n\nmock_count(\"one\") := 1\n\nmock_count(x) := count(x) if {\n\tx != \"one\"\n}\n\nnumbers := {\"one\", \"two\", \"tree\"}\n\np := s if {\n\ts := {count(n) | some n in numbers} with count as mock_count\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:221"
+  },
+  {
+    "id": "L043-count.ex25",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: multiple with",
+    "modules": [
+      "package test\n\nf(_) := 1\n\ng(x) := count(x) # replaced with f by inner \"with\"\n\nq := y if {\n\ty = count([1, 2, 3]) with count as f\n}\n\np := y if {\n\ty = q with count as g\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:294"
+  },
+  {
+    "id": "L043-count.ex26",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin-value: arity-1",
+    "modules": [
+      "package test\n\np if {\n\tcount([]) == 1 with count as 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:411"
+  },
+  {
+    "id": "L043-count.ex27",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin-value: arity-1, captured",
+    "modules": [
+      "package test\n\np if {\n\tcount([], 1) with count as 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:422"
+  },
+  {
+    "id": "L043-count.ex28",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin-value: arity-1, input must still be defined",
+    "modules": [
+      "package test\n\np if {\n\tcount(input) == 1 with count as 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:433"
+  },
+  {
+    "id": "L043-count.ex29",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin-builtin: arity 1, replacement is compound",
+    "modules": [
+      "package test\n\np := x if {\n\tx = count([{}, {\"foo\": 3}]) with count as object.union_n\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": 3
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:454"
+  },
+  {
+    "id": "L043-count.ex30",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: direct call, arity 1, replacement is value that needs eval (array comprehension)",
+    "modules": [
+      "package test\n\np if {\n\tcount([1, 2, 3]) == 1 with count as [1 | true][0]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:477"
+  },
+  {
+    "id": "L043-count.ex31",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L026-array-compr",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: indirect call, arity 1, replacement is value that needs eval (array comprehension)",
+    "modules": [
+      "package test\n\np if {\n\tq with count as [1 | true][0]\n}\n\nq if count([1, 2, 3]) == 1\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:488"
+  },
+  {
+    "id": "L043-count.ex32",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L024-some-in",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L040-numbers-range",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: indirect call, arity 1, replacement is local variable via scan",
+    "modules": [
+      "package test\np if {\n  some v in numbers.range(1, 10)\n  q with count as v\n}\nq if r\nr if count(\"foo\") == 10\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:501"
+  },
+  {
+    "id": "L043-count.ex33",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: direct call, arity 1, rule replacement",
+    "modules": [
+      "package test\n\nf := 1 # a rule\n\np := y if {\n\ty = count([1, 2, 3]) with count as f\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mocks-issue-5299.yaml:46"
+  },
+  {
+    "id": "L043-count.ex34",
+    "leaf": "L043-count",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count"
+    ],
+    "note": "withkeyword/builtin: indirect call, arity 1, rule replacement",
+    "modules": [
+      "package test\n\nf := 1 # a rule\n\ng(x) := count(x)\n\np := y if {\n\ty = g([1, 2, 3]) with count as f\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mocks-issue-5299.yaml:59"
+  }
+]

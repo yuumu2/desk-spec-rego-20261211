@@ -1,0 +1,93 @@
+[
+  {
+    "id": "L022-some.ex1",
+    "leaf": "L022-some",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L022-some"
+    ],
+    "note": "ir/fixpoint key/value (negative)",
+    "modules": [
+      "package test\n\np if {\n\tsome foo\n\tfoo == input.foos[foo]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"foos\":[\"foo\"]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-array-ir-unify.yaml:25"
+  },
+  {
+    "id": "L022-some.ex2",
+    "leaf": "L022-some",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L022-some"
+    ],
+    "note": "ir/fixpoint key/value",
+    "modules": [
+      "package test\n\np := foo if {\n\tsome foo\n\tfoo == input.foos[foo]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"foos\":[2,1,0]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-array-ir-unify.yaml:39"
+  },
+  {
+    "id": "L022-some.ex3",
+    "leaf": "L022-some",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L022-some"
+    ],
+    "note": "refheads/website-example/partial-obj",
+    "modules": [
+      "package example\n\napps_by_hostname[hostname] := app if {\n\tsome i\n\tserver := sites[_].servers[_]\n\thostname := server.hostname\n\tapps[i].servers[_] == server.name\n\tapp := apps[i].name\n}\n\nsites := [\n\t{\n\t\t\"region\": \"east\",\n\t\t\"name\": \"prod\",\n\t\t\"servers\": [\n\t\t\t{\n\t\t\t\t\"name\": \"web-0\",\n\t\t\t\t\"hostname\": \"hydrogen\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t\"name\": \"web-1\",\n\t\t\t\t\"hostname\": \"helium\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t\"name\": \"db-0\",\n\t\t\t\t\"hostname\": \"lithium\",\n\t\t\t},\n\t\t],\n\t},\n\t{\n\t\t\"region\": \"west\",\n\t\t\"name\": \"smoke\",\n\t\t\"servers\": [\n\t\t\t{\n\t\t\t\t\"name\": \"web-1000\",\n\t\t\t\t\"hostname\": \"beryllium\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t\"name\": \"web-1001\",\n\t\t\t\t\"hostname\": \"boron\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t\"name\": \"db-1000\",\n\t\t\t\t\"hostname\": \"carbon\",\n\t\t\t},\n\t\t],\n\t},\n\t{\n\t\t\"region\": \"west\",\n\t\t\"name\": \"dev\",\n\t\t\"servers\": [\n\t\t\t{\n\t\t\t\t\"name\": \"web-dev\",\n\t\t\t\t\"hostname\": \"nitrogen\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t\"name\": \"db-dev\",\n\t\t\t\t\"hostname\": \"oxygen\",\n\t\t\t},\n\t\t],\n\t},\n]\n\napps := [\n\t{\n\t\t\"name\": \"web\",\n\t\t\"servers\": [\"web-0\", \"web-1\", \"web-1000\", \"web-1001\", \"web-dev\"],\n\t},\n\t{\n\t\t\"name\": \"mysql\",\n\t\t\"servers\": [\"db-0\", \"db-1000\"],\n\t},\n\t{\n\t\t\"name\": \"mongodb\",\n\t\t\"servers\": [\"db-dev\"],\n\t},\n]\n\ncontainers := [\n\t{\n\t\t\"image\": \"redis\",\n\t\t\"ipaddress\": \"10.0.0.1\",\n\t\t\"name\": \"big_stallman\",\n\t},\n\t{\n\t\t\"image\": \"nginx\",\n\t\t\"ipaddress\": \"10.0.0.2\",\n\t\t\"name\": \"cranky_euclid\",\n\t},\n]\n"
+    ],
+    "query": "data.example.apps_by_hostname.helium = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "web"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:206"
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "id": "L069-graph.ex1",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L069-graph"
+    ],
+    "note": "reachable/empty",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tgraph.reachable({}, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0322.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex2",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort",
+      "L069-graph"
+    ],
+    "note": "reachable/cycle",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tgraph.reachable({\n\t\t\"a\": {\"b\"},\n\t\t\"b\": {\"c\"},\n\t\t\"c\": {\"a\"},\n\t}, {\"a\"}, __local1__)\n\tsort(__local1__, __local2__)\n\t__local0__ = __local2__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0323.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex3",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort",
+      "L069-graph"
+    ],
+    "note": "reachable/components",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tgraph.reachable({\n\t\t\"a\": {\"b\", \"c\"},\n\t\t\"b\": {\"d\"},\n\t\t\"c\": {\"d\"},\n\t\t\"d\": set(),\n\t\t\"e\": {\"f\"},\n\t\t\"f\": {\"e\"},\n\t\t\"x\": {\"x\"},\n\t}, {\"b\", \"e\"}, __local1__)\n\tsort(__local1__, __local2__)\n\t__local0__ = __local2__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b",
+            "d",
+            "e",
+            "f"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0324.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex4",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L046-sort",
+      "L069-graph"
+    ],
+    "note": "reachable/arrays",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tgraph.reachable({\n\t\t\"a\": [\"b\"],\n\t\t\"b\": [\"c\"],\n\t\t\"c\": [\"a\"],\n\t}, [\"a\"], __local1__)\n\tsort(__local1__, __local2__)\n\t__local0__ = __local2__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0325.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex5",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable/malformed 1",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.graph\n\t__local3__ = input.initial\n\tgraph.reachable(__local2__, __local3__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"graph\": 1, \"initial\": [1]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0326.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex6",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable/malformed 2",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.graph\n\t__local3__ = input.initial\n\tgraph.reachable(__local2__, __local3__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"graph\": {\"a\": null}, \"initial\": [\"a\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0327.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex7",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable/malformed 3",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.graph\n\t__local3__ = input.initial\n\tgraph.reachable(__local2__, __local3__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"graph\": {\"a\": []}, \"initial\": \"a\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-0328.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex8",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L069-graph"
+    ],
+    "note": "reachable_paths/empty",
+    "modules": [
+      "package reachable\n\np := result if {\n\tgraph.reachable_paths({}, {\"a\"}, result)\n}\n"
+    ],
+    "query": "data.reachable.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-paths-0422.yaml:3"
+  },
+  {
+    "id": "L069-graph.ex9",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable_paths/malformed 1",
+    "modules": [
+      "package reachable\n\np := result if {\n\tgraph.reachable_paths(input.graph, input.initial, result)\n}\n"
+    ],
+    "query": "data.reachable.p = x",
+    "data": "{}",
+    "input": "{ \"graph\": 1, \"initial\": [1] }",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-paths-0422.yaml:64"
+  },
+  {
+    "id": "L069-graph.ex10",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable_paths/malformed 2",
+    "modules": [
+      "package reachable\n\np := result if {\n\tgraph.reachable_paths(input.graph, input.initial, result)\n}\n"
+    ],
+    "query": "data.reachable.p = x",
+    "data": "{}",
+    "input": "{ \"graph\": { \"a\": null }, \"initial\": [\"a\"] }",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-paths-0422.yaml:77"
+  },
+  {
+    "id": "L069-graph.ex11",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable_paths/malformed 3",
+    "modules": [
+      "package reachable\n\np := result if {\n\tgraph.reachable_paths(input.graph, input.initial, result)\n}\n"
+    ],
+    "query": "data.reachable.p = x",
+    "data": "{}",
+    "input": "{ \"graph\": { \"a\": [] }, \"initial\": \"a\" }",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-paths-0422.yaml:91"
+  },
+  {
+    "id": "L069-graph.ex12",
+    "leaf": "L069-graph",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L069-graph"
+    ],
+    "note": "reachable_paths/shared_ancestor",
+    "modules": [
+      "package reachable\n\np := result if {\n\tgraph.reachable_paths(input.graph, input.initial, result)\n}\n"
+    ],
+    "query": "data.reachable.p = x",
+    "data": "{}",
+    "input": "{ \"graph\": { \"1\": [], \"2\": [\"1\"], \"3\": [\"2\"], \"4\": [\"3\", \"2\"], \"5\": [\"4\"] }, \"initial\": [\"5\"] }",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "5",
+              "4",
+              "2",
+              "1"
+            ],
+            [
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/reachable/test-reachable-paths-0422.yaml:122"
+  }
+]

@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "L041-to-number.ex1",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number",
+    "modules": [
+      "package generated\n\np := [x, y, z, i, j] if {\n\tto_number(\"-42.0\", x)\n\tto_number(false, y)\n\tto_number(100.1, z)\n\tto_number(null, i)\n\tto_number(true, j)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            -42,
+            0,
+            100.1,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0824.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex2",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[2]\n\tto_number(\"3\", __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0825.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex3",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[2]\n\tnot to_number(\"-1\", __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0826.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex4",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: bad input",
+    "modules": [
+      "package generated\n\np if {\n\tto_number(\"broken\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "invalid syntax"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0827.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex5",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: nan input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"nan\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex6",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: inf input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"inf\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:14"
+  },
+  {
+    "id": "L041-to-number.ex7",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: -inf input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"-inf\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:25"
+  },
+  {
+    "id": "L041-to-number.ex8",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: Infinity input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"Infinity\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:36"
+  },
+  {
+    "id": "L041-to-number.ex9",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: -Infinity input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"-Infinity\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:47"
+  },
+  {
+    "id": "L041-to-number.ex10",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: -nan input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"-nan\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:58"
+  },
+  {
+    "id": "L041-to-number.ex11",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: -NaN input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"-NaN\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:69"
+  },
+  {
+    "id": "L041-to-number.ex12",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "casts/to_number: iNf input",
+    "modules": [
+      "package generated\n\np if {\n  to_number(\"iNf\", b)\n}\n"
+    ],
+    "query": "data.generated.p = b",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/casts/test-casts-0828.yaml:80"
+  },
+  {
+    "id": "L041-to-number.ex13",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L028-object-compr",
+      "L041-to-number"
+    ],
+    "note": "comprehensions/object simple",
+    "modules": [
+      "package generated\n\np contains i if {\n\txs = {s: x | x = data.a[_]; format_int(x, 10, s)}\n\ty = xs[i]\n\ty > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0788.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex14",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L028-object-compr",
+      "L041-to-number"
+    ],
+    "note": "comprehensions/object embedded array",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = {s: x | x = data.a[_]; format_int(x, 10, s)}\n\txs = [__local0__]\n\t__local1__ = xs[0][i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0791.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex15",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L028-object-compr",
+      "L041-to-number"
+    ],
+    "note": "comprehensions/object embedded object",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = {s: x | x = data.a[_]; format_int(x, 10, s)}\n\txs = {\"a\": __local0__}\n\t__local1__ = xs.a[i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0792.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex16",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L028-object-compr",
+      "L041-to-number"
+    ],
+    "note": "comprehensions/object embedded set",
+    "modules": [
+      "package generated\n\np := xs if {\n\t__local0__ = {s: x | x = data.a[_]; format_int(x, 10, s)}\n\txs = {__local0__}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "1": 1,
+              "2": 2,
+              "3": 3,
+              "4": 4
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0793.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex17",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/loopback",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n"
+    ],
+    "query": "data.z.loopback = x",
+    "data": "{}",
+    "input": "{\"foo\": 1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0977.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex18",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/loopback undefined",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = input\n}\n"
+    ],
+    "query": "data.z.loopback = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0978.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex19",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/simple",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = input\n}\n"
+    ],
+    "query": "data.z.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "input": "{\"req1\": {\"foo\": 4}, \"req2\": {\"bar\": 4}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0979.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex20",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/missing",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tinput.req1.foo = 1\n\tinput.req2.bar = 1\n\tinput.req1.foo = 1\n\tinput.req2.bar = 1\n\t1 = input.req2.bar\n\t1 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 2\n\tinput.req2.bar = 2\n\tinput.req1.foo = 2\n\tinput.req2.bar = 2\n\t2 = input.req2.bar\n\t2 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 3\n\tinput.req2.bar = 3\n\tinput.req1.foo = 3\n\tinput.req2.bar = 3\n\t3 = input.req2.bar\n\t3 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 4\n\tinput.req2.bar = 4\n\tinput.req1.foo = 4\n\tinput.req2.bar = 4\n\t4 = input.req2.bar\n\t4 = input.req1.foo\n\t_result = true\n}\n"
+    ],
+    "query": "data.z.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "input": "{\"req1\": {\"foo\": 4}}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0980.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex21",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/namespaced",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tinput.req1.foo = 1\n\tinput.req2.bar = 1\n\tinput.req1.foo = 1\n\tinput.req2.bar = 1\n\t1 = input.req2.bar\n\t1 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 2\n\tinput.req2.bar = 2\n\tinput.req1.foo = 2\n\tinput.req2.bar = 2\n\t2 = input.req2.bar\n\t2 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 3\n\tinput.req2.bar = 3\n\tinput.req1.foo = 3\n\tinput.req2.bar = 3\n\t3 = input.req2.bar\n\t3 = input.req1.foo\n\t_result = true\n}\n\n__result__ := _result if {\n\tinput.req1.foo = 4\n\tinput.req2.bar = 4\n\tinput.req1.foo = 4\n\tinput.req2.bar = 4\n\t4 = input.req2.bar\n\t4 = input.req1.foo\n\t_result = true\n}\n"
+    ],
+    "query": "data.z.s = x",
+    "data": "{}",
+    "input": "{\"req3\": {\"a\": {\"b\": {\"x\": [1, 2, 3, 4]}}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0981.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex22",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L041-to-number"
+    ],
+    "note": "inputvalues/namespaced with alias",
+    "modules": [
+      "package z\n\np if {\n\tdata.a[i] = x\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.q[x]\n}\n\nq contains x if {\n\tinput.req1.foo = x\n\tinput.req2.bar = x\n\tdata.z.r[x]\n}\n\nr contains x if {\n\t__local1__ = input.req2.bar\n\t__local2__ = input.req1.foo\n\t{\"bar\": [x], \"foo\": __local1__} = {\"bar\": [__local2__], \"foo\": x}\n}\n\ns if {\n\tinput.req3.a.b.x[0] = 1\n}\n\nt if {\n\tinput.req4.a.b.x[0] = 1\n}\n\nu contains x if {\n\tinput.req3.a.b[_] = x\n\tx > 1\n}\n\nw := [[1, 2], [3, 4]]\n\ngt1 if {\n\t__local3__ = input.req1\n\t__local3__ > 1\n}\n\nkeys[x] := y if {\n\tdata.numbers[_] = x\n\tto_number(x, y)\n}\n\nloopback := __local0__ if {\n\ttrue\n\t__local0__ = input\n}\n\nsets if {\n\tinput.foo[{1}][1] = 1\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tinput.req3.a.b.x[0] = 1\n\t_result = true\n}\n"
+    ],
+    "query": "data.z.t = x",
+    "data": "{}",
+    "input": "{\"req4\": {\"a\": {\"b\": {\"x\": [1, 2, 3, 4]}}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/inputvalues/test-inputvalues-0982.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex23",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L041-to-number"
+    ],
+    "note": "logic_op/and/short-circuit: lhs fails, rhs builtin not evaluated",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.x > 0 and to_number(\"foo\") == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0}",
+    "strict": true,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_short_circuit.yaml:6"
+  },
+  {
+    "id": "L041-to-number.ex24",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L041-to-number"
+    ],
+    "note": "logic_op/and/short-circuit: lhs succeeds, rhs builtin error surfaces",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.x > 0 and to_number(\"foo\") == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "to_number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_short_circuit.yaml:20"
+  },
+  {
+    "id": "L041-to-number.ex25",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L041-to-number"
+    ],
+    "note": "logic_op/or/short-circuit: lhs succeeds, rhs builtin not evaluated",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.x > 0 or to_number(\"foo\") == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_short_circuit.yaml:6"
+  },
+  {
+    "id": "L041-to-number.ex26",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L041-to-number"
+    ],
+    "note": "logic_op/or/short-circuit: lhs fails, rhs builtin error surfaces",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.x > 0 or to_number(\"foo\") == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "to_number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_short_circuit.yaml:21"
+  },
+  {
+    "id": "L041-to-number.ex27",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int",
+    "modules": [
+      "package generated\n\np := x if {\n\tformat_int(15.5, 16, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "f"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0877.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex28",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: undefined",
+    "modules": [
+      "package generated\n\np if {\n\tformat_int(15.5, 16, \"10000\")\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0878.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex29",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.numbers[2]\n\tformat_int(3.1, 10, __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"numbers\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0879.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex30",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: ref dest (2)",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.numbers[2]\n\tnot format_int(4.1, 10, __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"numbers\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0880.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex31",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: err: bad base",
+    "modules": [
+      "package generated\n\np if {\n\tformat_int(4.1, 199, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 2 must be one of {2, 8, 10, 16}"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0881.yaml:3"
+  },
+  {
+    "id": "L041-to-number.ex32",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: computed base",
+    "modules": [
+      "package test\n\np := format_int(255, 8 + 8)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "ff"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-computed-int-args.yaml:20"
+  },
+  {
+    "id": "L041-to-number.ex33",
+    "leaf": "L041-to-number",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L041-to-number"
+    ],
+    "note": "strings/format_int: bignum exact (>64-bit integer, all bases + negative)",
+    "modules": [
+      "package generated\n\np := result if {\n\tresult := {\n\t\t\"b16\": format_int(18446744073709551617, 16),\n\t\t\"b10\": format_int(18446744073709551617, 10),\n\t\t\"b8\": format_int(18446744073709551617, 8),\n\t\t\"b2\": format_int(18446744073709551617, 2),\n\t\t\"neg16\": format_int(-18446744073709551617, 16),\n\t\t\"neg10\": format_int(-18446744073709551617, 10),\n\t\t\"frac16\": format_int(15.9, 16),\n\t\t\"fracneg16\": format_int(-15.9, 16),\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b16": "10000000000000001",
+            "b10": "18446744073709551617",
+            "b8": "2000000000000000000001",
+            "b2": "10000000000000000000000000000000000000000000000000000000000000001",
+            "neg16": "-10000000000000001",
+            "neg10": "-18446744073709551617",
+            "frac16": "f",
+            "fracneg16": "-f"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-format-int-bignum.yaml:3"
+  }
+]

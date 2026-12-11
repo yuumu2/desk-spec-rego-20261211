@@ -1,0 +1,269 @@
+[
+  {
+    "id": "L089-jwt-hs.ex1",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs256/success",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs256(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWxpY2UiLCJhenAiOiJhbGljZSIsInN1Ym9yZGluYXRlcyI6W10sImhyIjpmYWxzZX0.rz3jTY033z-NrKfwrK89_dcLF7TN4gwCMj-fVBDyLoM\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs256/test-jwtverifyhs256-0440.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex2",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs256/failure-bad token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs256(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWxpY2UiLCJhenAiOiJhbGljZSIsInN1Ym9yZGluYXRlcyI6W10sImhyIjpmYWxzZX0.R0NDxM1gHTucWQKwayMDre2PbMNR9K9efmOfygDZWcE\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs256/test-jwtverifyhs256-0441.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex3",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs256/failure-invalid token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs256(\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWxpY2UiLCJhenAiOiJhbGljZSIsInN1Ym9yZGluYXRlcyI6W10sImhyIjpmYWxzZX0\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "encoded JWT must have 3 sections, found 2"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs256/test-jwtverifyhs256-0442.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex4",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs384/success",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs384(\"eyJhbGciOiJIUzM4NCJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0.g98lHYzuqINVppLMoEZT7jlpX0IBSo9zKGoN9DhQg7Ua3YjLXbJMjzESjIHXOGLB\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs384/test-jwtverifyhs384-0443.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex5",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs384/failure-bad token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs384(\"eyJhbGciOiJIUzM4NCJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0.g98lHYzuqINVppLMoEZT7jlpX0IBSo9zKGoN9DhQg7Ua3YjLXbJMjzESjIHXOBAD\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs384/test-jwtverifyhs384-0444.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex6",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs384/failure-invalid token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs384(\"eyJhbGciOiJIUzM4NCJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "encoded JWT must have 3 sections, found 2"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs384/test-jwtverifyhs384-0445.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex7",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs512/success",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs512(\"eyJhbGciOiJIUzUxMiJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0.F6-xviRhK2OLcJJHFivhQqMN_dgX5boDrwbVKkdo9flQQNk-AaKpH3uYycFvBEd_erVefcsri_PkL4fjLSZ7ZA\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs512/test-jwtverifyhs512-0446.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex8",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs512/failure-bad token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs512(\"eyJhbGciOiJIUzUxMiJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0.F6-xviRhK2OLcJJHFivhQqMN_dgX5boDrwbVKkdo9flQQNk-AaKpH3uYycFvBEd_erVefcsri_PkL4fjLSZBAD\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs512/test-jwtverifyhs512-0447.yaml:3"
+  },
+  {
+    "id": "L089-jwt-hs.ex9",
+    "leaf": "L089-jwt-hs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L089-jwt-hs"
+    ],
+    "note": "jwtverifyhs512/failure-invalid token",
+    "modules": [
+      "package generated\n\np := x if {\n\tio.jwt.verify_hs512(\"eyJhbGciOiJIUzUxMiJ9.eyJTY29wZXMiOlsiZm9vIiwiYmFyIl0sIm5iZiI6MTQ1MTYwNjQwMH0\", \"secret\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "encoded JWT must have 3 sections, found 2"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jwtverifyhs512/test-jwtverifyhs512-0448.yaml:3"
+  }
+]

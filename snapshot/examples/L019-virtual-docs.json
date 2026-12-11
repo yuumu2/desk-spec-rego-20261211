@@ -1,0 +1,1390 @@
+[
+  {
+    "id": "L019-virtual-docs.ex1",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L008-default",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "assignments/file-level/default_value",
+    "modules": [
+      "package test\n\ndefault a := 1\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/assignments/test-file-level-assignments.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex2",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "assignments/file-level/rule",
+    "modules": [
+      "package test\n\nb := 2\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/assignments/test-file-level-assignments.yaml:13"
+  },
+  {
+    "id": "L019-virtual-docs.ex3",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L017-else",
+      "L019-virtual-docs"
+    ],
+    "note": "assignments/file-level/else_keyword",
+    "modules": [
+      "package test\n\nc := 3 if {\n\tfalse\n} else := 4\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "c": 4
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/assignments/test-file-level-assignments.yaml:23"
+  },
+  {
+    "id": "L019-virtual-docs.ex4",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "assignments/file-level/partial_rule",
+    "modules": [
+      "package test\n\nd[msg] := 5 if {\n\tmsg = [1, 2, 3][_]\n}\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "d": {
+              "1": 5,
+              "2": 5,
+              "3": 5
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/assignments/test-file-level-assignments.yaml:35"
+  },
+  {
+    "id": "L019-virtual-docs.ex5",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "assignments/file-level/function_return_value",
+    "modules": [
+      "package test\n\ne := f(6)\n\nf(x) := x\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "e": 6
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/assignments/test-file-level-assignments.yaml:50"
+  },
+  {
+    "id": "L019-virtual-docs.ex6",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L008-default",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "defaultkeyword/function with var arg",
+    "modules": [
+      "package test\n\ndefault f(_) := 100\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-default-functions.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex7",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L008-default",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "defaultkeyword/function with var arg, ref head",
+    "modules": [
+      "package test\n\ndefault p.q.r.f(x) := 100\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": {
+              "q": {
+                "r": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-default-functions.yaml:12"
+  },
+  {
+    "id": "L019-virtual-docs.ex8",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "disjunction/incr: query object constant key",
+    "modules": [
+      "package generated\n\np[\"a\"] := 1\n\np[\"b\"] := 2\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0766.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex9",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "disjunction/incr: eval object constant key",
+    "modules": [
+      "package generated\n\np[k] := v if {\n\tdata.generated.q[k] = v\n}\n\nq[\"a\"] := 1\n\nq[\"b\"] := 2\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0770.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex10",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "example/both",
+    "modules": [
+      "package opa.example\n\npublic_servers contains server if {\n\tserver = data.servers[_]\n\tserver.ports[_] = data.ports[i].id\n\tdata.ports[i].networks[_] = data.networks[j].id\n\tdata.networks[j].public = true\n}\n\nviolations contains server if {\n\tserver = data.servers[_]\n\tserver.protocols[_] = \"http\"\n\tdata.opa.example.public_servers[server]\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {{\"id\": \"s4\", \"name\": \"dev\", \"ports\": [\"p1\", \"p2\"], \"protocols\": [\"http\"]}}\n}\n"
+    ],
+    "query": "data.opa.example = x",
+    "data": "{\"networks\":[{\"id\":\"n1\",\"public\":false},{\"id\":\"n2\",\"public\":false},{\"id\":\"n3\",\"public\":true}],\"ports\":[{\"id\":\"p1\",\"networks\":[\"n1\"]},{\"id\":\"p2\",\"networks\":[\"n3\"]},{\"id\":\"p3\",\"networks\":[\"n2\"]}],\"servers\":[{\"id\":\"s1\",\"name\":\"app\",\"ports\":[\"p1\",\"p2\",\"p3\"],\"protocols\":[\"https\",\"ssh\"]},{\"id\":\"s2\",\"name\":\"db\",\"ports\":[\"p3\"],\"protocols\":[\"mysql\"]},{\"id\":\"s3\",\"name\":\"cache\",\"ports\":[\"p3\"],\"protocols\":[\"memcache\",\"http\"]},{\"id\":\"s4\",\"name\":\"dev\",\"ports\":[\"p1\",\"p2\"],\"protocols\":[\"http\"]}]}",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "public_servers": [
+              {
+                "id": "s1",
+                "name": "app",
+                "ports": [
+                  "p1",
+                  "p2",
+                  "p3"
+                ],
+                "protocols": [
+                  "https",
+                  "ssh"
+                ]
+              },
+              {
+                "id": "s4",
+                "name": "dev",
+                "ports": [
+                  "p1",
+                  "p2"
+                ],
+                "protocols": [
+                  "http"
+                ]
+              }
+            ],
+            "violations": [
+              {
+                "id": "s4",
+                "name": "dev",
+                "ports": [
+                  "p1",
+                  "p2"
+                ],
+                "protocols": [
+                  "http"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/example/test-example-1072.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex11",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "fix1863/is defined",
+    "modules": [
+      "package a.b\n\n# this module is empty\n",
+      "package x\n\np := __local0__ if { # p should be defined (an empty object)\n\ttrue\n\t__local0__ = data.a.b\n}\n"
+    ],
+    "query": "data.x = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": {}
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/fix1863/test-fix1863-0707.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex12",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "fix1863/is defined",
+    "modules": [
+      "package a.b\n\n# this module is empty\n",
+      "package x\n\np := __local0__ if { # p should be defined (an empty object)\n\ttrue\n\t__local0__ = data.a.b\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = {\"p\": {}}\n}\n"
+    ],
+    "query": "data.x.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/fix1863/test-fix1863-0708.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex13",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "partialdocconstants/obj",
+    "modules": [
+      "package ex\n\nfoo[\"bar\"] := 0\n\nfoo[\"baz\"] := 1\n\nfoo[\"*\"] := [1, 2, 3] if {\n\tinput.foo = 7\n}\n\nbar contains \"x\"\n\nbar contains \"y\"\n\nbar contains \"*\" if {\n\tinput.foo = 7\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\t_result = 0\n}\n"
+    ],
+    "query": "data.ex.foo = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": 0,
+            "baz": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialdocconstants/test-partialdocconstants-0985.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex14",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "partialdocconstants/obj-all",
+    "modules": [
+      "package partial.ex\n\nfoo[\"bar\"] := 0\n\nfoo[\"baz\"] := 1\n\nfoo[\"*\"] := [1, 2, 3] if {\n\tinput.foo = 7\n}\n",
+      "package ex\n\nfoo[\"bar\"] := 0\n\nfoo[\"baz\"] := 1\n\nfoo[\"*\"] := [1, 2, 3] if {\n\tinput.foo = 7\n}\n\nbar contains \"x\"\n\nbar contains \"y\"\n\nbar contains \"*\" if {\n\tinput.foo = 7\n}\n",
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tdata.partial.ex.foo = _result\n}\n"
+    ],
+    "query": "data.ex.foo = x",
+    "data": "{}",
+    "input": "{\"foo\": 7}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "*": [
+              1,
+              2,
+              3
+            ],
+            "bar": 0,
+            "baz": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialdocconstants/test-partialdocconstants-0986.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex15",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs"
+    ],
+    "note": "partialdocconstants/set-1",
+    "modules": [
+      "package topdown_test_partial\n\n__result__ := _result if {\n\tdata.partial.ex.foo = _result\n}\n",
+      "package partial.ex\n\nfoo[\"bar\"] := 0\n\nfoo[\"baz\"] := 1\n\nfoo[\"*\"] := [1, 2, 3] if {\n\tinput.foo = 7\n}\n",
+      "package ex\n\nfoo[\"bar\"] := 0\n\nfoo[\"baz\"] := 1\n\nfoo[\"*\"] := [1, 2, 3] if {\n\tinput.foo = 7\n}\n\nbar contains \"x\"\n\nbar contains \"y\"\n\nbar contains \"*\" if {\n\tinput.foo = 7\n}\n"
+    ],
+    "query": "data.ex.bar.x = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "x"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialdocconstants/test-partialdocconstants-0987.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex16",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "partialobjectdoc/ref",
+    "modules": [
+      "package generated\n\np.q[k] := v if {\n\tk := [\"foo\", \"bar\"][v]\n}\n\np.baz := 2\n\nq if {\n\tx := \"bar\"\n\ty := \"q\"\n\tp[y][x] == 1\n}\n"
+    ],
+    "query": "data.generated.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-partialobjectdoc-ref.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex17",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L019-virtual-docs"
+    ],
+    "note": "wasm/additive",
+    "modules": [
+      "package x\n\np[\"a\"] := 1\n\np[\"b\"] := 2\n\nq if {\n\tp == {\"a\": 1, \"b\": 2}\n}\n"
+    ],
+    "query": "data.x.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex18",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "wasm/additive (negative)",
+    "modules": [
+      "package x\n\np[\"a\"] := 1\n\np[\"b\"] := 2\n\np[\"c\"] := 3\n"
+    ],
+    "query": "data.x.p = input",
+    "input": "{\"a\":1,\"b\":2}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:18"
+  },
+  {
+    "id": "L019-virtual-docs.ex19",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L019-virtual-docs"
+    ],
+    "note": "wasm/input",
+    "modules": [
+      "package x\n\np[\"a\"] := 1 if input.x = 1\n\np[\"b\"] := 2 if input.y = 2\n\nq if {\n\tp == {\"a\": 1, \"b\": 2}\n}\n"
+    ],
+    "query": "data.x.q = x",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:33"
+  },
+  {
+    "id": "L019-virtual-docs.ex20",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L019-virtual-docs"
+    ],
+    "note": "wasm/input (negative)",
+    "modules": [
+      "package x\n\np[\"a\"] := 1 if input.x = 1\n\np[\"b\"] := 2 if input.y = 2\n\np[\"c\"] := 3 if input.z = 3\n\nq if {\n\tp == data.z\n}\n"
+    ],
+    "query": "data.x.q = x",
+    "data": "{\"z\":{\"a\":1,\"b\":2}}",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:51"
+  },
+  {
+    "id": "L019-virtual-docs.ex21",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L019-virtual-docs"
+    ],
+    "note": "wasm/conflict error",
+    "modules": [
+      "package x\n\np[\"x\"] := 1\n\np[\"x\"] := 2\n\nq if {\n\tp == data.z\n}\n"
+    ],
+    "query": "data.x.q = x",
+    "data": "{\"z\":{\"a\":1}}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "rule data.x.p.x produced conflicting values"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:94"
+  },
+  {
+    "id": "L019-virtual-docs.ex22",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic with mixed partial rules",
+    "modules": [
+      "package test\n\np := a[b].c if b := \"b\"\n\na.b.c := \"C\"\n\na.x.d := \"D\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "C"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:42"
+  },
+  {
+    "id": "L019-virtual-docs.ex23",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic with mixed partial rules, ref heads",
+    "modules": [
+      "package test\n\np := a[b][c] if {\n\tb := \"b\"\n\tc := \"c\"\n}\n\na.b.c := \"C\"\n\na.x.d := \"D\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "C"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:68"
+  },
+  {
+    "id": "L019-virtual-docs.ex24",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic with ref heads, issue 5839",
+    "modules": [
+      "package test\n\np := a[b][c].allow if {\n\tb := \"b\"\n\tc := \"c\"\n}\n\na.b.c.allow := true\n\na.x.d.allow := true\n\na.y[x] := \"E\" if x := \"x\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:84"
+  },
+  {
+    "id": "L019-virtual-docs.ex25",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic with ref heads, issue 5839, penultimate",
+    "modules": [
+      "package test\n\np := a[b][c] if {\n\tb := \"b\"\n\tc := \"c\"\n}\n\na.b.c := true\n\na.x.d := true\n\na.y := \"E\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:102"
+  },
+  {
+    "id": "L019-virtual-docs.ex26",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic with ref heads and unrelated rule (issue 7399)",
+    "modules": [
+      "package test\np := data[first].allow.see.something_else if first := \"primary\"\n",
+      "package primary\nallow[action].something if  action := \"show\"\nallow.see.something_else if true\n",
+      "package unrelated\nallow.other.stuff if true\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:120"
+  },
+  {
+    "id": "L019-virtual-docs.ex27",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic not used with ref heads and mixed-length rules (issue 7399)",
+    "modules": [
+      "package test\n\np.allow[action][resource] if { action := \"list\"; resource := \"fruit\" }\n\np.unrelated.eat.veggies if true\n\nq := p[input.rule][input.action][input.resource]\n"
+    ],
+    "query": "data.test.q = x",
+    "input": "{\"rule\":\"allow\",\"action\":\"list\",\"resource\":\"fruit\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:135"
+  },
+  {
+    "id": "L019-virtual-docs.ex28",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "ir/call-dynamic not used with ref heads and mixed-length rules (issue 7399), second rule",
+    "modules": [
+      "package test\n\np.allow[action][resource] if { action := \"list\"; resource := \"fruit\" }\n\np.unrelated.eat.veggies if true\n\nq := p[input.rule][input.action][input.resource]\n"
+    ],
+    "query": "data.test.q = x",
+    "input": "{\"rule\":\"unrelated\",\"action\":\"eat\",\"resource\":\"veggies\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:152"
+  },
+  {
+    "id": "L019-virtual-docs.ex29",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value",
+    "modules": [
+      "package test\n\np.q.r := 1\n\np.q.s := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "q": {
+              "r": 1,
+              "s": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex30",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value, with var",
+    "modules": [
+      "package test\n\np.q.r := 1\n\np.q[s] := 2 if s := \"s\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "q": {
+              "r": 1,
+              "s": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:17"
+  },
+  {
+    "id": "L019-virtual-docs.ex31",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/complete: full package extent",
+    "modules": [
+      "package test\n\na.b.c.p := true\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": {
+                  "p": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:60"
+  },
+  {
+    "id": "L019-virtual-docs.ex32",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value rule",
+    "modules": [
+      "package test\n\na.b[x] := y if {\n\tx := \"c\"\n\ty := \"d\"\n}\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": {
+              "c": "d"
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:92"
+  },
+  {
+    "id": "L019-virtual-docs.ex33",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/multi-value: same rule",
+    "modules": [
+      "package test\n\na.b.c.d contains 1\n",
+      "package test.a\n\nb.c.d contains 2\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": {
+              "c": {
+                "d": [
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:131"
+  },
+  {
+    "id": "L019-virtual-docs.ex34",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L008-default",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value default rule",
+    "modules": [
+      "package test\n\ndefault a.b.c := \"d\"\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": {
+              "c": "d"
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:149"
+  },
+  {
+    "id": "L019-virtual-docs.ex35",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value example",
+    "modules": [
+      "package test\n\nq[7] := 8\n\na[x] if q[x]\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "7": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:160"
+  },
+  {
+    "id": "L019-virtual-docs.ex36",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "refheads/single-value example, false",
+    "modules": [
+      "package test\n\nq[7] := 8 if false\n\na[x] if q[x]\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:172"
+  },
+  {
+    "id": "L019-virtual-docs.ex37",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "regression/ref-not-hashable",
+    "modules": [
+      "package test\n\nms[m.z] := m if {\n\tm := input.xs[y]\n}\n"
+    ],
+    "query": "data.test = x",
+    "input": "{\"xs\":{\"something\":{\"z\":\"a\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "ms": {
+              "a": {
+                "z": "a"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:3"
+  },
+  {
+    "id": "L019-virtual-docs.ex38",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "regression/full extent with partial object rule with empty indexer lookup result",
+    "modules": [
+      "package test\n\np[x] := 2 if {\n\tx := input # we'll get 0 rules for data.test.p\n\tfalse\n}\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": {}
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:97"
+  },
+  {
+    "id": "L019-virtual-docs.ex39",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "regression/full extent with non-string (number) last term",
+    "modules": [
+      "package test\n\np[0] := true\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": {
+              "0": true
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:119"
+  },
+  {
+    "id": "L019-virtual-docs.ex40",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "regression/full extent with non-string (boolean) last term",
+    "modules": [
+      "package test\n\np[true] := true\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": {
+              "true": true
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:141"
+  },
+  {
+    "id": "L019-virtual-docs.ex41",
+    "leaf": "L019-virtual-docs",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs"
+    ],
+    "note": "virtualdocs/empty partial object",
+    "modules": [
+      "package generated\n\np[\"x\"] := 1 if {\n\tdata.a[0] = 100\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0690.yaml:3"
+  }
+]

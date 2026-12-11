@@ -1,0 +1,1491 @@
+[
+  {
+    "id": "L060-replace-substring.ex1",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/replace multiple patterns",
+    "modules": [
+      "package generated\n\np contains x if {\n\tstrings.replace_n({\"<\": \"&lt;\", \">\": \"&gt;\"}, \"This is <b>HTML</b>!\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "This is &lt;b&gt;HTML&lt;/b&gt;!"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-0374.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex2",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/replace multiple patterns/overlapping",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"f\": \"x\", \"foo\": \"xxx\"}, \"foobar\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "xoobar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-0374.yaml:18"
+  },
+  {
+    "id": "L060-replace-substring.ex3",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L028-object-compr",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/replace multiple patterns/overlapping/insertion order does not matter",
+    "modules": [
+      "package test\n\np := x if {\n\tx := strings.replace_n({k: v | k := [\"f\", \"foo\"][i]; v := [\"x\", \"xxx\"][i]}, \"foo\")\n\ty := strings.replace_n({k: v | k := [\"foo\", \"f\"][i]; v := [\"xxx\", \"x\"][i]}, \"foo\")\n\tx == y\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "xoo"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-0374.yaml:28"
+  },
+  {
+    "id": "L060-replace-substring.ex4",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/find no patterns",
+    "modules": [
+      "package generated\n\np contains x if {\n\tstrings.replace_n({\"old1\": \"new1\", \"old2\": \"new2\"}, \"Everything is new1, new2\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "Everything is new1, new2"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-0375.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex5",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L028-object-compr",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/bad pattern object operand/non-string key",
+    "modules": [
+      "package test\n\np := strings.replace_n({2: \"x\" | true}, \"foo\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.replace_n: operand 1 non-string key found in pattern object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-bad-operands.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex6",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/bad pattern object operand/non-string value",
+    "modules": [
+      "package test\n\np := strings.replace_n(data.pattern, \"foo\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"pattern\":{\"f\":100}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.replace_n: operand 1 non-string value found in pattern object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-bad-operands.yaml:13"
+  },
+  {
+    "id": "L060-replace-substring.ex7",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/bad pattern object operand/non-string value",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"foo\": \"baz\"}, data.string)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"string\":100}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "strings.replace_n: operand 2 must be string but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-bad-operands.yaml:26"
+  },
+  {
+    "id": "L060-replace-substring.ex8",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/longer key sorted first wins",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"info\": \"X\", \"anotherinfo\": \"Y\"}, \"anotherinfo\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Y"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex9",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/shorter key sorted first wins",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"a\": \"YY\", \"bba\": \"bX\"}, \"bbab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "bXb"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:12"
+  },
+  {
+    "id": "L060-replace-substring.ex10",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/replaced output is not re-scanned",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"ab\": \"b\", \"b\": \"Y\"}, \"baaabbbba\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "YaabYYYa"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:21"
+  },
+  {
+    "id": "L060-replace-substring.ex11",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/no chained replacements",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"a\": \"b\", \"b\": \"a\"}, \"abba\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "baab"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:30"
+  },
+  {
+    "id": "L060-replace-substring.ex12",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/overlapping keys",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"a\": \"Xa\", \"ab\": \"X\", \"ba\": \"bYa\", \"aaa\": \"X\"}, \"aaaaab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "XaXaXaXaXab"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:39"
+  },
+  {
+    "id": "L060-replace-substring.ex13",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/overlapping keys with empty values",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"aab\": \"Y\", \"a\": \"\", \"b\": \"\"}, \"bbaab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:48"
+  },
+  {
+    "id": "L060-replace-substring.ex14",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/empty key/empty string",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"\": \"X\"}, \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "X"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:57"
+  },
+  {
+    "id": "L060-replace-substring.ex15",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/empty key/inserts at every position",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"\": \"X\"}, \"ab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "XaXbX"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:66"
+  },
+  {
+    "id": "L060-replace-substring.ex16",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/empty key/with non-empty keys",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"\": \"X\", \"a\": \"Y\"}, \"ab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "XYXbX"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:75"
+  },
+  {
+    "id": "L060-replace-substring.ex17",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "replacen/semantics/empty key/multi-byte key",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"\": \"-\", \"é\": \"e\"}, \"aéb\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "-a-e-b-"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/replacen/test-replacen-semantics.yaml:84"
+  },
+  {
+    "id": "L060-replace-substring.ex18",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"abcdefgh\", 2, 3, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "cde"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0889.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex19",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"åäö\", 0, 2, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "åä"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0889.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex20",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: remainder",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"abcdefgh\", 2, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "cdefgh"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0890.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex21",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: remainder unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"aåäö\", 2, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "äö"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0890.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex22",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: too long",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"abcdefgh\", 2, 10000, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "cdefgh"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0891.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex23",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: too long unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"abcdefghåäö\", 2, 10000, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "cdefghåäö"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0891.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex24",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset negative",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"aaa\", -1, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "negative offset"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0892.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex25",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset negative unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"åäö\", -1, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "negative offset"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0892.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex26",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset too long",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"aaa\", 3, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0893.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex27",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset too long unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"åäö\", 3, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0893.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex28",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset too long 2",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"aaa\", 4, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0894.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex29",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: offset too long 2 unicode",
+    "modules": [
+      "package generated\n\np := x if {\n\tsubstring(\"åäö\", 4, -1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0894.yaml:15"
+  },
+  {
+    "id": "L060-replace-substring.ex30",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: empty string",
+    "modules": [
+      "package generated\n\np := x if {\n\treplace(\"\", \"hi\", \"bye\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": ""
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0906.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex31",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: one",
+    "modules": [
+      "package generated\n\np := x if {\n\treplace(\"foo.bar\", \".\", \",\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo,bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0907.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex32",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: many",
+    "modules": [
+      "package generated\n\np := x if {\n\treplace(\"foo.bar.baz\", \".\", \",\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo,bar,baz"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0908.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex33",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: overlap",
+    "modules": [
+      "package generated\n\np := x if {\n\treplace(\"foo...bar\", \"..\", \",,\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "foo,,.bar"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0909.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex34",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: computed offset and length",
+    "modules": [
+      "package test\n\np := substring(\"abc\", 0, 1 + 1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "ab"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-computed-int-args.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex35",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/substring: fractional length is undefined",
+    "modules": [
+      "package test\n\np := substring(\"abc\", 0, 1.5)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-computed-int-args.yaml:12"
+  },
+  {
+    "id": "L060-replace-substring.ex36",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: single replacement",
+    "modules": [
+      "package test\n\np := replace(\"a/b/c\", \"/\", \"_\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a_b_c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:3"
+  },
+  {
+    "id": "L060-replace-substring.ex37",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: replacement longer than the search string",
+    "modules": [
+      "package test\n\np := replace(\"registry.example.com/team/app:latest\", \"example.com\", \"internal.local\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "registry.internal.local/team/app:latest"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:12"
+  },
+  {
+    "id": "L060-replace-substring.ex38",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: empty replacement removes the match",
+    "modules": [
+      "package test\n\np := replace(\"a/b/c\", \"/\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "abc"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:21"
+  },
+  {
+    "id": "L060-replace-substring.ex39",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: no match returns the input",
+    "modules": [
+      "package test\n\np := replace(\"abc\", \"x\", \"_\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "abc"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:30"
+  },
+  {
+    "id": "L060-replace-substring.ex40",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: matches do not overlap",
+    "modules": [
+      "package test\n\np := replace(\"aaaa\", \"aa\", \"b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "bb"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:39"
+  },
+  {
+    "id": "L060-replace-substring.ex41",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: multi-byte characters",
+    "modules": [
+      "package test\n\np := replace(\"héllo wörld\", \"ö\", \"o\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "héllo world"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:48"
+  },
+  {
+    "id": "L060-replace-substring.ex42",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: empty search string matches before every character and at the end",
+    "modules": [
+      "package test\n\np := replace(\"abc\", \"\", \"-\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "-a-b-c-"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:57"
+  },
+  {
+    "id": "L060-replace-substring.ex43",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace: empty search string in the empty string",
+    "modules": [
+      "package test\n\np := replace(\"\", \"\", \"-\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "-"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:66"
+  },
+  {
+    "id": "L060-replace-substring.ex44",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: single pattern",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"/\": \"_\"}, \"a/b/c\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a_b_c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:75"
+  },
+  {
+    "id": "L060-replace-substring.ex45",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: single pattern, no match returns the input",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"@\": \"x\"}, \"a/b/c\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a/b/c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:84"
+  },
+  {
+    "id": "L060-replace-substring.ex46",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: several patterns",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"/\": \"_\", \":\": \"-\", \".\": \"_\"}, \"registry.example.com/team/app:latest\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "registry_example_com_team_app-latest"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:93"
+  },
+  {
+    "id": "L060-replace-substring.ex47",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: several patterns, no match returns the input",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"@\": \"x\", \"#\": \"y\"}, \"a/b/c\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "a/b/c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:102"
+  },
+  {
+    "id": "L060-replace-substring.ex48",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: patterns are tried in key order",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"a\": \"y\", \"aa\": \"x\"}, \"aa\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "yy"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:111"
+  },
+  {
+    "id": "L060-replace-substring.ex49",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: empty pattern",
+    "modules": [
+      "package test\n\np := strings.replace_n({\"\": \"x\"}, \"ab\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "xaxbx"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:120"
+  },
+  {
+    "id": "L060-replace-substring.ex50",
+    "leaf": "L060-replace-substring",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L060-replace-substring"
+    ],
+    "note": "strings/replace_n: no patterns",
+    "modules": [
+      "package test\n\np := strings.replace_n({}, \"abc\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "abc"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-replace.yaml:129"
+  }
+]

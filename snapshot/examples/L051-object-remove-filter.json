@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "L051-object-remove-filter.ex1",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/base",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7,
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0300.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex2",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/multiple roots set",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 1, \"b\": 2, \"c\": 3, \"e\": 9}, {\"a\", \"e\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0301.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex3",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/multiple roots array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 1, \"b\": 2, \"c\": 3, \"e\": 9}, [\"a\", \"e\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0302.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex4",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/multiple roots object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 1, \"b\": 2, \"c\": 3, \"e\": 9}, {\"a\": \"foo\", \"e\": \"\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0303.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex5",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/duplicate roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 7,
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0304.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex6",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/empty roots set",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 7}, set(), __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0305.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex7",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/empty roots array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 7}, [], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0306.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex8",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/empty roots object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({\"a\": 7}, {}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0307.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex9",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/empty object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.filter({}, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0308.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex10",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid object param type array input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": [\"a\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 1 must be object but got array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0309.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex11",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid object param type bool input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": false}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 1 must be object but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0310.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex12",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid object param type number input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": 123}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 1 must be object but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0311.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex13",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid object param type string input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 1 must be object but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0312.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex14",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid object param type nil input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": null}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 1 must be object but got null"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0313.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex15",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid key param type string input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 2 must be one of {object, set, array} but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0314.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex16",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid key param type boolean input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": true}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 2 must be one of {object, set, array} but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0315.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex17",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid key param type number input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": 22}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 2 must be one of {object, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0316.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex18",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilter/error invalid key param type nil input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.filter({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": null}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.filter: operand 2 must be one of {object, set, array} but got null"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilter/test-objectfilter-0317.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex19",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilteridempotent/TestBuiltinObjectFilterIdempotent",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = {\"a\": 1, \"b\": 2, \"c\": 3}\n\tobject.filter(__local0__, {\"a\"}, __local1__)\n\t__local1__ = {\"a\": 1}\n\tobject.filter(__local0__, {\"b\"}, __local2__)\n\t__local2__ = {\"b\": 2}\n\tobject.filter(__local0__, {\"c\"}, __local3__)\n\t__local3__ = {\"c\": 3}\n\t__local0__ = {\"a\": 1, \"b\": 2, \"c\": 3}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilteridempotent/test-objectfilteridempotent-0319.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex20",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectfilternonstringkey/non string root",
+    "modules": [
+      "package generated\n\np if {\n\tobject.filter({\"a\": 1, [[7]]: 2}, {[[7]]}, __local1__)\n\t__local0__ = __local1__\n\t__local0__ = {[[7]]: 2}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectfilternonstringkey/test-objectfilternonstringkey-0318.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex21",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/base",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}}, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": {
+              "c": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0279.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex22",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/multiple keys set",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}, \"d\": 4}, {\"b\", \"d\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0280.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex23",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/multiple keys array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}, \"d\": 4}, [\"d\", \"b\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0281.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex24",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/multiple keys object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}, \"d\": 4}, {\"b\": 1, \"d\": \"\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0282.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex25",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/multiple keys object nested",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": {\"b\": {\"c\": 2}}, \"x\": 123}, {\"a\": {\"b\": {\"foo\": \"bar\"}}}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "x": 123
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0283.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex26",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/empty object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({}, {\"a\", \"b\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0284.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex27",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/empty keys set",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}}, set(), __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": {
+              "c": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0285.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex28",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/empty keys array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}}, [], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": {
+              "c": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0286.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex29",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/empty keys obj",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}}, {}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": {
+              "c": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0287.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex30",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/key doesnt exist",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.remove({\"a\": 1, \"b\": {\"c\": 3}}, {\"z\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": {
+              "c": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0288.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex31",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid object param type array input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": [\"a\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 1 must be object but got array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0289.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex32",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid object param type bool input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": false}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 1 must be object but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0290.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex33",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid object param type number input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": 123}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 1 must be object but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0291.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex34",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid object param type string input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 1 must be object but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0292.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex35",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid object param type nil input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove(__local2__, {\"a\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": null}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 1 must be object but got null"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0293.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex36",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid key param type string input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 2 must be one of {object, set, array} but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0294.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex37",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid key param type boolean input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": true}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 2 must be one of {object, set, array} but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0295.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex38",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid key param type number input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": 22}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 2 must be one of {object, set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0296.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex39",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremove/error invalid key param type nil input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tobject.remove({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": null}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.remove: operand 2 must be one of {object, set, array} but got null"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectremove/test-objectremove-0297.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex40",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremoveidempotent/TestBuiltinObjectRemoveIdempotent",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = {\"a\": 1, \"b\": 2, \"c\": 3}\n\tobject.remove(__local0__, {\"a\"}, __local1__)\n\t__local1__ = {\"b\": 2, \"c\": 3}\n\tobject.remove(__local0__, {\"b\"}, __local2__)\n\t__local2__ = {\"a\": 1, \"c\": 3}\n\tobject.remove(__local0__, {\"c\"}, __local3__)\n\t__local3__ = {\"a\": 1, \"b\": 2}\n\t__local0__ = {\"a\": 1, \"b\": 2, \"c\": 3}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremoveidempotent/test-objectremoveidempotent-0298.yaml:3"
+  },
+  {
+    "id": "L051-object-remove-filter.ex41",
+    "leaf": "L051-object-remove-filter",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L051-object-remove-filter"
+    ],
+    "note": "objectremovenonstringkey/non string root",
+    "modules": [
+      "package generated\n\np if {\n\tobject.remove({\"a\": 1, [[7]]: 2}, {[[7]]}, __local1__)\n\t__local0__ = __local1__\n\t__local0__ = {\"a\": 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectremovenonstringkey/test-objectremovenonstringkey-0299.yaml:3"
+  }
+]

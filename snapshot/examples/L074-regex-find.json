@@ -1,0 +1,643 @@
+[
+  {
+    "id": "L074-regex-find.ex1",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/finds all match values",
+    "modules": [
+      "package test\np := regex.find_n(\"a.\", \"paranormal\", -1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "ar",
+            "an",
+            "al"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex2",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/finds 2 matched values",
+    "modules": [
+      "package test\np := regex.find_n(\"a.\", \"paranormal\", 2)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "ar",
+            "an"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:14"
+  },
+  {
+    "id": "L074-regex-find.ex3",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/finds 0 matched values",
+    "modules": [
+      "package test\np := regex.find_n(\"a.\", \"paranormal\", 0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:24"
+  },
+  {
+    "id": "L074-regex-find.ex4",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/regex is anchored, start",
+    "modules": [
+      "package test\np := regex.find_n(\"^a.\", \"abacadaeaf\", -1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "ab"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:32"
+  },
+  {
+    "id": "L074-regex-find.ex5",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/regex is anchored,end",
+    "modules": [
+      "package test\np := regex.find_n(\".$\", \"abacadaeaf\", -1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "f"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:41"
+  },
+  {
+    "id": "L074-regex-find.ex6",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/regex with overlapping matches",
+    "modules": [
+      "package test\np := regex.find_n(\"[abcdef]{2}\", \"abacadaeaf\", -1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "ab",
+            "ac",
+            "ad",
+            "ae",
+            "af"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0334.yaml:50"
+  },
+  {
+    "id": "L074-regex-find.ex7",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/finds specified number of match values",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_n(\"a.\", \"paranormal\", 2, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "ar",
+              "an"
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0335.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex8",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/finds no matching values",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_n(\"bork\", \"paranormal\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            []
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-0336.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex9",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L074-regex-find"
+    ],
+    "note": "regexfind/find_n: computed count",
+    "modules": [
+      "package test\n\np := regex.find_n(\"a.\", \"aaaa\", 1 + 1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "aa",
+            "aa"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfind/test-regexfind-computed-int-args.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex10",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/finds no matches",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"a(x*)b\", \"-\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            []
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0337.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex11",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/single match without captures",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"a(x*)b\", \"-ab-\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "ab",
+                ""
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0338.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex12",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/single match with a capture",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"a(x*)b\", \"-axxb-\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "axxb",
+                "xx"
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0339.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex13",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/multiple matches with captures-1",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"a(x*)b\", \"-ab-axb-\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "ab",
+                ""
+              ],
+              [
+                "axb",
+                "x"
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0340.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex14",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/multiple matches with captures-2",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"a(x*)b\", \"-axxb-ab-\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "axxb",
+                "xx"
+              ],
+              [
+                "ab",
+                ""
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0341.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex15",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/multiple patterns, matches, and captures",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"[^aouiye]([aouiye])([^aouiye])?\", \"somestri\", -1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "som",
+                "o",
+                "m"
+              ],
+              [
+                "ri",
+                "i",
+                ""
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0342.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex16",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/multiple patterns, matches, and captures with specified number of matches",
+    "modules": [
+      "package generated\n\np contains x if {\n\tregex.find_all_string_submatch_n(\"[^aouiye]([aouiye])([^aouiye])?\", \"somestri\", 1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                "som",
+                "o",
+                "m"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-0343.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex17",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/find_all_string_submatch_n: computed count",
+    "modules": [
+      "package test\n\np := regex.find_all_string_submatch_n(\"a(.)\", \"abac\", 1 + 1)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "ab",
+              "b"
+            ],
+            [
+              "ac",
+              "c"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-computed-int-args.yaml:3"
+  },
+  {
+    "id": "L074-regex-find.ex18",
+    "leaf": "L074-regex-find",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L024-some-in",
+      "L074-regex-find"
+    ],
+    "note": "regexfindallstringsubmatch/large input",
+    "modules": [
+      "package test\n\np contains m if some m in regex.find_all_string_submatch_n(\"^.*$\", input.long, -1)\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"long\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexfindallstringsubmatch/test-regexfindallstringsubmatch-large-input.yaml:3"
+  }
+]

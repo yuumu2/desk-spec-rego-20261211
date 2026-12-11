@@ -1,0 +1,100 @@
+[
+  {
+    "id": "L086-hashes.ex1",
+    "leaf": "L086-hashes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L086-hashes"
+    ],
+    "note": "cryptomd5/crypto.md5 with string",
+    "modules": [
+      "package generated\n\np contains __local0__ if {\n\tcrypto.md5(\"lorem ipsum\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "80a751fde577028640c419000e33eba6"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/cryptomd5/test-cryptomd5-0130.yaml:3"
+  },
+  {
+    "id": "L086-hashes.ex2",
+    "leaf": "L086-hashes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L086-hashes"
+    ],
+    "note": "cryptosha1/crypto.sha1 with string",
+    "modules": [
+      "package generated\n\np contains __local0__ if {\n\tcrypto.sha1(\"lorem ipsum\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "bfb7759a67daeb65410490b4d98bb9da7d1ea2ce"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/cryptosha1/test-cryptosha1-0131.yaml:3"
+  },
+  {
+    "id": "L086-hashes.ex3",
+    "leaf": "L086-hashes",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L086-hashes"
+    ],
+    "note": "cryptosha256/crypto.sha256 with string",
+    "modules": [
+      "package generated\n\np contains __local0__ if {\n\tcrypto.sha256(\"lorem ipsum\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "5e2bf57d3f40c4b6df69daf1936cb766f832374b4fc0259a7cbff06e2f70f269"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/cryptosha256/test-cryptosha256-0132.yaml:3"
+  }
+]

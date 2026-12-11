@@ -1,0 +1,800 @@
+[
+  {
+    "id": "L085-cidr-merge.ex1",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/ipv4-mapped ipv6, same twice",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"::ffff:10.0.0.0/104\", \"::ffff:10.0.0.0/104\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "10.0.0.0/8"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv4-mapped-ipv6.yaml:3"
+  },
+  {
+    "id": "L085-cidr-merge.ex2",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/ipv4-mapped ipv6, adjacent",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"::ffff:10.0.0.0/104\", \"::ffff:11.0.0.0/104\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "10.0.0.0/7"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv4-mapped-ipv6.yaml:15"
+  },
+  {
+    "id": "L085-cidr-merge.ex3",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/ipv4-mapped ipv6 and ipv4, adjacent",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"::ffff:10.0.0.0/104\", \"11.0.0.0/8\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "10.0.0.0/7"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv4-mapped-ipv6.yaml:27"
+  },
+  {
+    "id": "L085-cidr-merge.ex4",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr ipv6 with prefix",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv6-with-and-without-prefix.yaml:3"
+  },
+  {
+    "id": "L085-cidr-merge.ex5",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr ipv6 with prefix, same twice",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128\", \"2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv6-with-and-without-prefix.yaml:15"
+  },
+  {
+    "id": "L085-cidr-merge.ex6",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr ipv6 with prefix, two different prefixes",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"2601:600:8a80:207e:a57d:7567:e2c9:e7b3/64\", \"2601:600:8a80:207e:a57d:7567:e2c9:e7b3/128\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "2601:600:8a80:207e::/64"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv6-with-and-without-prefix.yaml:27"
+  },
+  {
+    "id": "L085-cidr-merge.ex7",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr ipv6 without prefix",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"2601:600:8a80:207e:a57d:7567:e2c9:e7b3\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_merge: IPv6 invalid: needs prefix length"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv6-with-and-without-prefix.yaml:39"
+  },
+  {
+    "id": "L085-cidr-merge.ex8",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr ipv6 without prefix, same twice",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"2601:600:8a80:207e:a57d:7567:e2c9:e7b3\", \"2601:600:8a80:207e:a57d:7567:e2c9:e7b3\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_merge: IPv6 invalid: needs prefix length"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-ipv6-with-and-without-prefix.yaml:50"
+  },
+  {
+    "id": "L085-cidr-merge.ex9",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr single subnet",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.128.0/24\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.128.0/24"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:3"
+  },
+  {
+    "id": "L085-cidr-merge.ex10",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr duplicate",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.128.0/24\", \"192.0.128.0/24\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.128.0/24"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:15"
+  },
+  {
+    "id": "L085-cidr-merge.ex11",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr IPv4 zero address",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.128.0/24\", \"0.0.0.0/0\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "0.0.0.0/0"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:27"
+  },
+  {
+    "id": "L085-cidr-merge.ex12",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr merge subnets case 1",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.128.0/24\", \"192.0.129.0/24\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.128.0/23"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:39"
+  },
+  {
+    "id": "L085-cidr-merge.ex13",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr merge subnets case 2",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.2.112/30\", \"192.0.2.116/31\", \"192.0.2.118/31\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.112/29"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:51"
+  },
+  {
+    "id": "L085-cidr-merge.ex14",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr no overlap case 1",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.129.0/24\", \"192.0.130.0/24\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.129.0/24",
+            "192.0.130.0/24"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:63"
+  },
+  {
+    "id": "L085-cidr-merge.ex15",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr no overlap case 2",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.2.112/30\", \"192.0.2.116/32\", \"192.0.2.118/31\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.112/30",
+            "192.0.2.116/32",
+            "192.0.2.118/31"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:76"
+  },
+  {
+    "id": "L085-cidr-merge.ex16",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr mix case 1",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.2.112/31\", \"192.0.2.116/31\", \"192.0.2.118/31\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.112/31",
+            "192.0.2.116/30"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:91"
+  },
+  {
+    "id": "L085-cidr-merge.ex17",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr mix case 2",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.1.254/31\", \"192.0.2.0/28\", \"192.0.2.16/28\", \"192.0.2.32/28\", \"192.0.2.48/28\", \"192.0.2.64/28\", \"192.0.2.80/28\", \"192.0.2.96/28\", \"192.0.2.112/28\", \"192.0.2.128/28\", \"192.0.2.144/28\", \"192.0.2.160/28\", \"192.0.2.176/28\", \"192.0.2.192/28\", \"192.0.2.208/28\", \"192.0.2.224/28\", \"192.0.2.240/28\", \"192.0.3.0/28\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.1.254/31",
+            "192.0.2.0/24",
+            "192.0.3.0/28"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:104"
+  },
+  {
+    "id": "L085-cidr-merge.ex18",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr IPv6 zero address case 1",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"::/0\", \"fe80::1/128\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "::/0"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:118"
+  },
+  {
+    "id": "L085-cidr-merge.ex19",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr IPv6 zero address case 2",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"::/0\", \"::192.0.2.0/124\", \"ff00::101/128\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "::/0"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:130"
+  },
+  {
+    "id": "L085-cidr-merge.ex20",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr IPv4 and IPv6",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"fe80::/120\", \"192.0.2.0/24\", \"192.0.3.0/24\", \"192.0.4.0/25\", \"192.0.4.128/25\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.0/23",
+            "192.0.4.0/24",
+            "fe80::/120"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:142"
+  },
+  {
+    "id": "L085-cidr-merge.ex21",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr empty",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:157"
+  },
+  {
+    "id": "L085-cidr-merge.ex22",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr merge ip and subnets",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.2.112\", \"192.0.2.116/31\", \"192.0.2.118/31\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.0/24"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:168"
+  },
+  {
+    "id": "L085-cidr-merge.ex23",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr merge ip addresses",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"192.0.128.0\", \"192.0.129.0\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.128.0/23"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:180"
+  },
+  {
+    "id": "L085-cidr-merge.ex24",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr merge subnets set",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge({\"192.0.2.112/30\", \"192.0.2.116/31\", \"192.0.2.118/31\"}, x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.0.2.112/29"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:192"
+  },
+  {
+    "id": "L085-cidr-merge.ex25",
+    "leaf": "L085-cidr-merge",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L085-cidr-merge"
+    ],
+    "note": "netcidrmerge/cidr invalid IP",
+    "modules": [
+      "package test\n\np := x if {\n\tnet.cidr_merge([\"foo\"], x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrmerge/test-netcidrmerge0117.yaml:204"
+  }
+]

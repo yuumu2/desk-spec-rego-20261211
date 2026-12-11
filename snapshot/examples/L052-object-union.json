@@ -1,0 +1,781 @@
+[
+  {
+    "id": "L052-object-union.ex1",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/both empty",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({}, {}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0268.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex2",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/left empty",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({}, {\"a\": 1}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0269.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex3",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/right empty",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": 1}, {}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0270.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex4",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/base",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": 1}, {\"b\": 2}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0271.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex5",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/nested",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": {\"b\": {\"c\": 1}}}, {\"b\": 2}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 1
+              }
+            },
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0272.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex6",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/nested reverse",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"b\": 2}, {\"a\": {\"b\": {\"c\": 1}}}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 1
+              }
+            },
+            "b": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0273.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex7",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/conflict simple",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": 1}, {\"a\": 2}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0274.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex8",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/conflict nested and extra field",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": 1}, {\"a\": {\"b\": {\"c\": 1}}, \"d\": 7}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "c": 1
+              }
+            },
+            "d": 7
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0275.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex9",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/conflict multiple",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.union({\"a\": {\"b\": {\"c\": 1}}, \"e\": 1}, {\"a\": {\"b\": \"foo\", \"b1\": \"bar\"}, \"d\": 7, \"e\": 17}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": "foo",
+              "b1": "bar"
+            },
+            "d": 7,
+            "e": 17
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0276.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex10",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/error wrong lhs type input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.a\n\tobject.union(__local2__, {\"b\": 2}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"a\": [1, 2, 3]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.union: operand 1 must be object but got array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0277.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex11",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunion/error wrong rhs type input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.b\n\tobject.union({\"a\": 1}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"b\": [1, 2, 3]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.union: operand 2 must be object but got array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectunion/test-objectunion-0278.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex12",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunionn/empty array",
+    "modules": [
+      "package test\n\np := object.union_n([{}])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:3"
+  },
+  {
+    "id": "L052-object-union.ex13",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunionn/single item array",
+    "modules": [
+      "package test\n\np := object.union_n([{\"foo\": \"bar\"}])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": "bar"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:12"
+  },
+  {
+    "id": "L052-object-union.ex14",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunionn/merge objects",
+    "modules": [
+      "package test\n\nx := object.union_n([{\"foo\": \"bar\"}, {\"x\": \"y\"}])\n"
+    ],
+    "query": "data.test.x = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": "bar",
+            "x": "y"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:22"
+  },
+  {
+    "id": "L052-object-union.ex15",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunionn/merge objects conflict",
+    "modules": [
+      "package test\n\nx := object.union_n([{\"foo\": \"bar\"}, {\"foo\": \"baz\"}])\n"
+    ],
+    "query": "data.test.x = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": "baz"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:33"
+  },
+  {
+    "id": "L052-object-union.ex16",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L052-object-union"
+    ],
+    "note": "objectunionn/merge objects extended",
+    "modules": [
+      "package test\n\nx := object.union_n([\n\t{\n\t\t\"a\": 1,\n\t\t\"b\": 2,\n\t\t\"c\": 3,\n\t},\n\t{\n\t\t\"foo\": \"baz\",\n\t\t\"a\": \"a\",\n\t\t\"b\": 2,\n\t\t\"d\": 4,\n\t},\n\t{\n\t\t\"a\": \"final A!\",\n\t\t\"e\": 5.0,\n\t},\n])\n"
+    ],
+    "query": "data.test.x = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": "final A!",
+            "b": 2,
+            "c": 3,
+            "d": 4,
+            "e": 5,
+            "foo": "baz"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:43"
+  },
+  {
+    "id": "L052-object-union.ex17",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L052-object-union"
+    ],
+    "note": "# 5073 regression test",
+    "modules": [
+      "package test\n\nx := object.union_n(input)\n"
+    ],
+    "query": "data.test.x = x",
+    "input": "[{\"foo\": 1}, {\"bar\": 2}, \"baz\"]",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectunionn/test-objectunionn-0001.yaml:74"
+  },
+  {
+    "id": "L052-object-union.ex18",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count",
+      "L049-sets",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/builtin: mock will not call other mock",
+    "modules": [
+      "package test\n\nf(x) := object.union_n(x) if {x: i | x := [\"a\", \"a\"][i]} # never called, runtime error\n\ng(x) := count(x)\n\np if {\n\tq with count as f\n}\n\nq if {\n\tr with object.union_n as g\n}\n\nr if {\n\tobject.union_n([{}])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:313"
+  },
+  {
+    "id": "L052-object-union.ex19",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count",
+      "L048-array-reverse-flatten",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/builtin: nested scope handling",
+    "modules": [
+      "package test\n\nf(x) := object.union_n(x) # b1\n\ng(x) := 123 if {\n\tcount(x) # b2\n\ts with array.reverse as h\n}\n\nh(_) := [\"replaced\"]\n\np if q with object.union_n as f\n\nq if r with count as g\n\nr if {\n\tx := [{\"foo\": 4}, {\"baz\": 5}]\n\tcount(x) == 123\n\tobject.union_n(x) == {\"foo\": 4, \"baz\": 5}\n}\n\ns if {\n\tx := [{}]\n\tarray.reverse(x) == [\"replaced\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:336"
+  },
+  {
+    "id": "L052-object-union.ex20",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/builtin-builtin: arity 1, replacement is simple",
+    "modules": [
+      "package test\n\np := x if {\n\tx = object.union_n([{}, {\"foo\": 3}]) with object.union_n as count\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:466"
+  },
+  {
+    "id": "L052-object-union.ex21",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count",
+      "L048-array-reverse-flatten",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/function: nested scope handling",
+    "modules": [
+      "package test\n\nf1(x) := object.union_n(x)\n\nf2(x) := count(x)\n\nf3(x) := array.reverse(x)\n\nf(x) := f1(x)\n\ng(x) := 123 if {\n\tf2(x)\n\ts with f3 as h\n}\n\nh(_) := [\"replaced\"]\n\np if q with f1 as f\n\nq if r with f2 as g\n\nr if {\n\tx := [{\"foo\": 4}, {\"baz\": 5}]\n\tf2(x) == 123\n\tf1(x) == {\"foo\": 4, \"baz\": 5}\n}\n\ns if {\n\tx := [{}]\n\tf3(x) == [\"replaced\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:72"
+  },
+  {
+    "id": "L052-object-union.ex22",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/rewrite declared variables nested in function call in with value",
+    "modules": [
+      "package test\n\nallow if {\n\ta := {\"x\": 0}\n\n\tinput.x == 1 with input as object.union(a, {\"x\": 1})\n\tinput.x == -1 with input as object.union(a, {\"x\": -1})\n\n\tinput.x == 2 with input as object.union(a, object.union(a, {\"x\": 2}))\n\tinput.x == -2 with input as object.union(a, object.union(a, {\"x\": -2}))\n}\n"
+    ],
+    "query": "data.test.allow = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1054.yaml:16"
+  },
+  {
+    "id": "L052-object-union.ex23",
+    "leaf": "L052-object-union",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L045-min-max",
+      "L052-object-union"
+    ],
+    "note": "withkeyword/rewrite declared variables nested in function/array/object in with value",
+    "modules": [
+      "package test\n\nallow if {\n\ta := 1\n\tb := 2\n\n\tinput.min == 1 with input as object.union({\"min\": 0}, {\"min\": min([a, b])})\n}\n"
+    ],
+    "query": "data.test.allow = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-withkeyword-1054.yaml:59"
+  }
+]

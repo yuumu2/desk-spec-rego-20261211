@@ -1,0 +1,769 @@
+[
+  {
+    "id": "L050-object-get-keys.ex1",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/basic case . found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({\"a\": \"b\"}, \"a\", \"c\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "b"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0262.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex2",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/basic case . not found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({\"a\": \"b\"}, \"c\", \"c\", __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "c"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0263.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex3",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/integer key found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({1: 2}, 1, 3, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0264.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex4",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/integer key . not found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({1: 2}, 2, 3, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 3
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0265.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex5",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/complex value . found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({\"a\": {\"b\": \"c\"}}, \"a\", true, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": "c"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0266.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex6",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/complex value . not found",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tobject.get({\"a\": {\"b\": \"c\"}}, \"b\", true, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-0267.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex7",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/empty_path_returns_object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": 1}, [], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex8",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_single_element",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": 1}, [\"a\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:15"
+  },
+  {
+    "id": "L050-object-get-keys.ex9",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_two_elements",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": 1}}, [\"a\", \"b\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:26"
+  },
+  {
+    "id": "L050-object-get-keys.ex10",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_three_elements",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": {\"c\": 1}}}, [\"a\", \"b\", \"c\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:37"
+  },
+  {
+    "id": "L050-object-get-keys.ex11",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_single_element_no_result",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": 1}, [\"b\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:48"
+  },
+  {
+    "id": "L050-object-get-keys.ex12",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_two_elements_no_result",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": 1}}, [\"b\", \"a\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:59"
+  },
+  {
+    "id": "L050-object-get-keys.ex13",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_three_elements_no_result",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": {\"c\": 1}}}, [\"a\", \"b\", \"a\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:70"
+  },
+  {
+    "id": "L050-object-get-keys.ex14",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/path_with_non_string_keys",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({1: {\"b\": {[1, 2, 3]: 1}}}, [1, \"b\", [1, 2, 3]], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:81"
+  },
+  {
+    "id": "L050-object-get-keys.ex15",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/get_intermediate_non_object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": [1, 2, 3]}}, [\"a\", \"b\", \"a\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:92"
+  },
+  {
+    "id": "L050-object-get-keys.ex16",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/get_intermediate_array",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get({\"a\": {\"b\": [{\"c\": 1}]}}, [\"a\", \"b\", 0, \"c\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:103"
+  },
+  {
+    "id": "L050-object-get-keys.ex17",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectget/get_for_non_object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := object.get(input.obj, [\"a\"], 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"obj\":\"object\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.get: operand 1 must be object but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectget/test-objectget-path.yaml:114"
+  },
+  {
+    "id": "L050-object-get-keys.ex18",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/string_keys_found",
+    "modules": [
+      "package test\n\np := object.keys({\"a\": 1, \"b\": 2})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:3"
+  },
+  {
+    "id": "L050-object-get-keys.ex19",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/number_keys_found",
+    "modules": [
+      "package test\n\np := object.keys({1: 1, 2: 2})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:14"
+  },
+  {
+    "id": "L050-object-get-keys.ex20",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/object_keys_found",
+    "modules": [
+      "package test\n\np := object.keys({{\"a\": 1}: 1, {\"b\": 2}: 2})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "a": 1
+            },
+            {
+              "b": 2
+            }
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:25"
+  },
+  {
+    "id": "L050-object-get-keys.ex21",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/set_keys_found",
+    "modules": [
+      "package test\n\np := object.keys({{\"a\"}: 1, {\"b\"}: 2})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:36"
+  },
+  {
+    "id": "L050-object-get-keys.ex22",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/array_keys_found",
+    "modules": [
+      "package test\n\np := object.keys({[\"a\"]: 1, [\"b\"]: 2})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:47"
+  },
+  {
+    "id": "L050-object-get-keys.ex23",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/empty_result",
+    "modules": [
+      "package test\n\np := object.keys({})\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:58"
+  },
+  {
+    "id": "L050-object-get-keys.ex24",
+    "leaf": "L050-object-get-keys",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L050-object-get-keys"
+    ],
+    "note": "objectkeys/error_on_non_object",
+    "modules": [
+      "package test\n\np := object.keys(input.obj)\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"obj\":\"object\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "object.keys: operand 1 must be object but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/objectkeys/test-objectkeys.yaml:67"
+  }
+]

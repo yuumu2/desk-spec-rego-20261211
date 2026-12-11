@@ -1,0 +1,132 @@
+[
+  {
+    "id": "L084-cidr-expand.ex1",
+    "leaf": "L084-cidr-expand",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L084-cidr-expand"
+    ],
+    "note": "netcidrexpand/cidr includes host and broadcast",
+    "modules": [
+      "package generated\n\np := x if {\n\tnet.cidr_expand(\"192.168.1.1/30\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.168.1.0",
+            "192.168.1.1",
+            "192.168.1.2",
+            "192.168.1.3"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrexpand/test-netcidrexpand-0113.yaml:3"
+  },
+  {
+    "id": "L084-cidr-expand.ex2",
+    "leaf": "L084-cidr-expand",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L084-cidr-expand"
+    ],
+    "note": "netcidrexpand/cidr last octet all 1s",
+    "modules": [
+      "package generated\n\np := x if {\n\tnet.cidr_expand(\"172.16.100.255/30\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "172.16.100.252",
+            "172.16.100.253",
+            "172.16.100.254",
+            "172.16.100.255"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrexpand/test-netcidrexpand-0114.yaml:3"
+  },
+  {
+    "id": "L084-cidr-expand.ex3",
+    "leaf": "L084-cidr-expand",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L084-cidr-expand"
+    ],
+    "note": "netcidrexpand/cidr all bits",
+    "modules": [
+      "package generated\n\np := x if {\n\tnet.cidr_expand(\"192.168.1.1/32\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "192.168.1.1"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrexpand/test-netcidrexpand-0115.yaml:3"
+  },
+  {
+    "id": "L084-cidr-expand.ex4",
+    "leaf": "L084-cidr-expand",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L084-cidr-expand"
+    ],
+    "note": "netcidrexpand/cidr invalid mask",
+    "modules": [
+      "package generated\n\np := x if {\n\tnet.cidr_expand(\"192.168.1.1/33\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "net.cidr_expand: invalid CIDR address: 192.168.1.1/33"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/netcidrexpand/test-netcidrexpand-0116.yaml:3"
+  }
+]

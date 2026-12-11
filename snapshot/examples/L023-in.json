@@ -1,0 +1,1237 @@
+[
+  {
+    "id": "L023-in.ex1",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple, set",
+    "modules": [
+      "package test\n\np if {\n\t1 in {1}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:3"
+  },
+  {
+    "id": "L023-in.ex2",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member check set with with both key and value",
+    "modules": [
+      "package test\n\np if {\n  # a set \"key\" is also its value\n  \"foo\", \"foo\" in {\"foo\", \"bar\"}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:15"
+  },
+  {
+    "id": "L023-in.ex3",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple, array",
+    "modules": [
+      "package test\n\np if {\n\t1 in [1]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:28"
+  },
+  {
+    "id": "L023-in.ex4",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple, object",
+    "modules": [
+      "package test\n\np if {\n\t1 in {\"foo\": 1}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:40"
+  },
+  {
+    "id": "L023-in.ex5",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member object with key",
+    "modules": [
+      "package test\n\np if {\n\t\"foo\", 1 in {\"foo\": 1}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:52"
+  },
+  {
+    "id": "L023-in.ex6",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member array with index",
+    "modules": [
+      "package test\n\np if {\n\t1, \"two\" in [\"one\", \"two\", \"three\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:64"
+  },
+  {
+    "id": "L023-in.ex7",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member array with index, nested",
+    "modules": [
+      "package test\n\np if {\n\t1, 2 in [2] in [false, true]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:76"
+  },
+  {
+    "id": "L023-in.ex8",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member array with index, nested, associativity without parens",
+    "modules": [
+      "package test\n\np if {\n\t(0, 2 in [2]) in [true]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:88"
+  },
+  {
+    "id": "L023-in.ex9",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member object with key, nested, associativity without parens",
+    "modules": [
+      "package test\n\np if {\n\t(\"foo\", 2 in {\"foo\": 2}) in [true]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:100"
+  },
+  {
+    "id": "L023-in.ex10",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member object with key, nested",
+    "modules": [
+      "package test\n\np if {\n\t\"foo\", (2 in {\"bar\": 2}) in {\"foo\": true}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:112"
+  },
+  {
+    "id": "L023-in.ex11",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple false, set",
+    "modules": [
+      "package test\n\np := x if {\n\tx := 1 in {2}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:124"
+  },
+  {
+    "id": "L023-in.ex12",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple false, array",
+    "modules": [
+      "package test\n\np := x if {\n\tx := 1 in [2]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:136"
+  },
+  {
+    "id": "L023-in.ex13",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member simple false, object",
+    "modules": [
+      "package test\n\np := x if {\n\tx := 1 in {\"foo\": 2}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:148"
+  },
+  {
+    "id": "L023-in.ex14",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member chained",
+    "modules": [
+      "package test\n\np if {\n\t{1, 2} in [{1, 2}] in [true]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:160"
+  },
+  {
+    "id": "L023-in.ex15",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member with vars",
+    "modules": [
+      "package test\n\np if {\n\tx := \"foo\"\n\txs := [\"foo\", \"bar\"]\n\tx in xs\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:172"
+  },
+  {
+    "id": "L023-in.ex16",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L021-not",
+      "L023-in"
+    ],
+    "note": "aggregates/member with not",
+    "modules": [
+      "package test\n\np if {\n\tnot \"foo\" in [\"fox\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:186"
+  },
+  {
+    "id": "L023-in.ex17",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list (set)",
+    "modules": [
+      "package test\n\np if {\n\tx := {1, 1 in [2]}\n\tx == {1, false}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:210"
+  },
+  {
+    "id": "L023-in.ex18",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list with parens (set)",
+    "modules": [
+      "package test\n\np if {\n\tx := {(1, 1 in [2])}\n\tx == {false}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:223"
+  },
+  {
+    "id": "L023-in.ex19",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list (array)",
+    "modules": [
+      "package test\n\np if {\n\tx := [1, 1 in [2]]\n\tx == [1, false]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:236"
+  },
+  {
+    "id": "L023-in.ex20",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list with parens (array)",
+    "modules": [
+      "package test\n\np if {\n\tx := [(1, 1 in [2])]\n\tx == [false]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:249"
+  },
+  {
+    "id": "L023-in.ex21",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list (fun args)",
+    "modules": [
+      "package test\n\np if {\n\tf(1, 1 in [2])\n}\n\nf(_, _) := true\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:262"
+  },
+  {
+    "id": "L023-in.ex22",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member operator precedence in list with parens (fun args)",
+    "modules": [
+      "package test\n\np if {\n\tf((1, 1 in [2]))\n}\n\nf(_) := true\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:276"
+  },
+  {
+    "id": "L023-in.ex23",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "aggregates/member composite containee",
+    "modules": [
+      "package test\n\np if {\n\t{\"foo\": {\"baz\": 2000}} in [{\"foo\": {\"baz\": 2000}}]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:290"
+  },
+  {
+    "id": "L023-in.ex24",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "aggregates/member non-collection string",
+    "modules": [
+      "package test\n\np := x if {\n\tx := 1 in \"foo\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:302"
+  },
+  {
+    "id": "L023-in.ex25",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "aggregates/member non-collection number",
+    "modules": [
+      "package test\n\np := x if {\n\tx := \"foo\" in 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:314"
+  },
+  {
+    "id": "L023-in.ex26",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "aggregates/member with key in non-collection (number)",
+    "modules": [
+      "package test\n\np := x if {\n\tx := (1, \"foo\" in 1)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:326"
+  },
+  {
+    "id": "L023-in.ex27",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "indexing on a reference reached by several values, with more constrained below",
+    "modules": [
+      "package indexing\n\np if {\n\t\"a\" in input.x\n\t\"b\" in input.x\n\t1 in input.y\n\t2 in input.y\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": [\"a\", \"b\"], \"y\": [1, 2]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/alternatives.yaml:3"
+  },
+  {
+    "id": "L023-in.ex28",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing on two references each reached by several composite values",
+    "modules": [
+      "package indexing\n\nq if {\n\tinput.k in [[1], [2]]\n\tinput.n in [[3], [4]]\n}\n"
+    ],
+    "query": "data.indexing.q = x",
+    "data": "{}",
+    "input": "{\"k\": [1], \"n\": [3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/alternatives.yaml:19"
+  },
+  {
+    "id": "L023-in.ex29",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing on a reference reached by several object values",
+    "modules": [
+      "package indexing\n\nr if {\n\tinput.k in [{\"a\": 1}, {\"b\": 2}]\n\tinput.n in [{\"c\": 3}, {\"d\": 4}]\n}\n"
+    ],
+    "query": "data.indexing.r = x",
+    "data": "{}",
+    "input": "{\"k\": {\"a\": 1}, \"n\": {\"c\": 3}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/alternatives.yaml:33"
+  },
+  {
+    "id": "L023-in.ex30",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "in over an object in data tests its values, not its keys",
+    "modules": [
+      "package indexing\n\nq contains \"by-key\" if input.subject in data.groups.devs.members\n\nq contains \"by-value\" if input.role in data.groups.devs.members\n"
+    ],
+    "query": "data.indexing.q = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":\"admin\"}}}}",
+    "input": "{\"subject\": \"alice\", \"role\": \"admin\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "by-value"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:42"
+  },
+  {
+    "id": "L023-in.ex31",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L023-in"
+    ],
+    "note": "membership in an array in data is not indexed but still evaluates",
+    "modules": [
+      "package indexing\n\ns := \"devs\" if input.subject in data.groups.devs.member_list\n\ns := \"admins\" if input.subject in data.groups.admins.member_list\n"
+    ],
+    "query": "data.indexing.s = x",
+    "data": "{\"groups\":{\"devs\":{\"member_list\":[\"alice\"]},\"admins\":{\"member_list\":[\"bob\"]}}}",
+    "input": "{\"subject\": \"bob\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "admins"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:60"
+  },
+  {
+    "id": "L023-in.ex32",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in set literal mixing constant and reference",
+    "modules": [
+      "package indexing\n\np if {\n\tinput.x in {\"a\", input.y}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\", \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:3"
+  },
+  {
+    "id": "L023-in.ex33",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in array literal mixing constant and local",
+    "modules": [
+      "package indexing\n\np if {\n\ty := input.y\n\tinput.x in [\"a\", y]\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\", \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:16"
+  },
+  {
+    "id": "L023-in.ex34",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in object values mixing constant and reference",
+    "modules": [
+      "package indexing\n\np if {\n\tinput.x in {\"k\": \"a\", \"j\": input.y}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\", \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:30"
+  },
+  {
+    "id": "L023-in.ex35",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in literal mixing constant and reference, constant matches",
+    "modules": [
+      "package indexing\n\np if {\n\tinput.x in {\"a\", input.y}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"a\", \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:43"
+  },
+  {
+    "id": "L023-in.ex36",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in literal mixing constant and reference, neither matches",
+    "modules": [
+      "package indexing\n\np if {\n\tinput.x in {\"a\", input.y}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\", \"y\": \"c\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:56"
+  },
+  {
+    "id": "L023-in.ex37",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in literal mixing constant and local bound to a constant",
+    "modules": [
+      "package indexing\n\np if {\n\ty := \"b\"\n\tinput.x in {\"a\", y}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:68"
+  },
+  {
+    "id": "L023-in.ex38",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in literal with a reference nested in a member",
+    "modules": [
+      "package indexing\n\np if {\n\tinput.x in {[\"a\"], [input.y]}\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": [\"b\"], \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:82"
+  },
+  {
+    "id": "L023-in.ex39",
+    "leaf": "L023-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L023-in"
+    ],
+    "note": "indexing/membership in local collection mixing constant and reference",
+    "modules": [
+      "package indexing\n\np if {\n\tl := {\"a\", input.y}\n\tinput.x in l\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"b\", \"y\": \"b\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/membership-var-member.yaml:95"
+  }
+]

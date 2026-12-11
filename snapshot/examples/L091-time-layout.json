@@ -1,0 +1,189 @@
+[
+  {
+    "id": "L091-time-layout.ex1",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L091-time-layout"
+    ],
+    "note": "time/parse_nanos",
+    "modules": [
+      "package generated\n\np[case_id] := ns if {\n\tcase := input.cases[case_id]\n\ttime.parse_ns(case.layout, case.value, ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"cases\":{\"1\":{\"layout\":\"2006-01-02T15:04:05Z07:00\",\"value\":\"2017-06-02T19:00:00-07:00\"},\"2\":{\"layout\":\"2006-01-02T15:04:05Z07:00\",\"value\":\"1677-09-21T00:12:43.145224192-00:00\"},\"3\":{\"layout\":\"2006-01-02T15:04:05Z07:00\",\"value\":\"2262-04-11T23:47:16.854775807-00:00\"},\"4\":{\"layout\":\"01/02 03:04:05PM '06 -0700\",\"value\":\"06/02 07:00:00PM '17 -0700\"},\"5\":{\"layout\":\"02 Jan 06 15:04 -0700\",\"value\":\"02 Jun 17 19:00 -0700\"},\"6\":{\"layout\":\"RFC822Z\",\"value\":\"02 Jun 17 19:00 -0700\"}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "1": 1496455200000000000,
+            "2": -9223372036854775808,
+            "3": 9223372036854775807,
+            "4": 1496455200000000000,
+            "5": 1496455200000000000,
+            "6": 1496455200000000000
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0948.yaml:3"
+  },
+  {
+    "id": "L091-time-layout.ex2",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L091-time-layout"
+    ],
+    "note": "time/parse_nanos_too_small",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.parse_ns(\"2006-01-02T15:04:05Z07:00\", \"1677-09-21T00:12:43.145224191-00:00\", ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0948.yaml:41"
+  },
+  {
+    "id": "L091-time-layout.ex3",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L091-time-layout"
+    ],
+    "note": "time/parse_nanos_too_large",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.parse_ns(\"2006-01-02T15:04:05Z07:00\", \"2262-04-11T23:47:16.854775808-00:00\", ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0948.yaml:53"
+  },
+  {
+    "id": "L091-time-layout.ex4",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L091-time-layout"
+    ],
+    "note": "time/format too big",
+    "modules": [
+      "package generated\n\np := time.format(1582977600 * 10e12)\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "timestamp too big"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0971.yaml:24"
+  },
+  {
+    "id": "L091-time-layout.ex5",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L090-time-rfc3339",
+      "L091-time-layout"
+    ],
+    "note": "time/parse_ns: nanosecond exactness and fraction widths",
+    "modules": [
+      "package test\n\np := {\n\t\"one_ns\": sprintf(\"%v\", [time.parse_rfc3339_ns(\"2024-01-01T00:00:00.000000001Z\")]),\n\t\"one_digit\": sprintf(\"%v\", [time.parse_rfc3339_ns(\"2024-01-01T00:00:00.1Z\")]),\n\t\"nine_digits_offset\": sprintf(\"%v\", [time.parse_rfc3339_ns(\"2024-01-01T00:00:00.123456789+01:00\")]),\n\t\"max_int64\": sprintf(\"%v\", [time.parse_rfc3339_ns(\"2262-04-11T23:47:16.854775807Z\")]),\n\t\"layout_nine_digits\": sprintf(\"%v\", [time.parse_ns(\"2006-01-02T15:04:05Z07:00\", \"2024-01-01T00:00:00.123456789Z\")]),\n\t\"fixed_fraction_ok\": sprintf(\"%v\", [time.parse_ns(\"2006-01-02T15:04:05.000Z07:00\", \"2024-01-01T00:00:00.123Z\")]),\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "one_ns": "1704067200000000001",
+            "one_digit": "1704067200100000000",
+            "nine_digits_offset": "1704063600123456789",
+            "max_int64": "9223372036854775807",
+            "layout_nine_digits": "1704067200123456789",
+            "fixed_fraction_ok": "1704067200123000000"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-parse-ns-exact.yaml:3"
+  },
+  {
+    "id": "L091-time-layout.ex6",
+    "leaf": "L091-time-layout",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L091-time-layout"
+    ],
+    "note": "time/parse_ns: fixed-width fraction layout rejects other widths",
+    "modules": [
+      "package test\n\np := time.parse_ns(\"2006-01-02T15:04:05.000Z07:00\", \"2024-01-01T00:00:00.1Z\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-parse-ns-exact.yaml:25"
+  }
+]

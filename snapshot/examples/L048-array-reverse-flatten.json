@@ -1,0 +1,311 @@
+[
+  {
+    "id": "L048-array-reverse-flatten.ex1",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten empty array",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:3"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex2",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten only arrays",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[[1,2],[3,4],[5]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:14"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex3",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten single item array in array",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[1,2,[3]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:25"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex4",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten has nesting depth 1",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[[[1],[2,3,[]]],[[4,5]]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1
+            ],
+            [
+              2,
+              3,
+              []
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:36"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex5",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten mixed types",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[[1,2],\"string\",[3,{\"a\":\"b\"}],4.5,[6,[7,8]]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            "string",
+            3,
+            {
+              "a": "b"
+            },
+            4.5,
+            6,
+            [
+              7,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:47"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex6",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/flatten type error",
+    "modules": [
+      "package test\n\np := array.flatten(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":42}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "array.flatten: operand 1 must be array but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/array/flatten.yaml:58"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex7",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/reverse_123",
+    "modules": [
+      "package test\n\np := array.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[1,2,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0052.yaml:3"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex8",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/reverse_empty",
+    "modules": [
+      "package test\n\np := array.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":[]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0052.yaml:20"
+  },
+  {
+    "id": "L048-array-reverse-flatten.ex9",
+    "leaf": "L048-array-reverse-flatten",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L048-array-reverse-flatten"
+    ],
+    "note": "array/reverse_object_error",
+    "modules": [
+      "package test\n\np := array.reverse(data.foo)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":{\"bar\":\"baz\",\"baz\":\"bar\"}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "array.reverse: operand 1 must be array but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/array/test-array-0052.yaml:31"
+  }
+]

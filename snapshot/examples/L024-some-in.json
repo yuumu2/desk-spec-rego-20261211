@@ -1,0 +1,689 @@
+[
+  {
+    "id": "L024-some-in.ex1",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some simple, array",
+    "modules": [
+      "package test\n\np contains x if {\n\tsome x in [1, 2, 3]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:338"
+  },
+  {
+    "id": "L024-some-in.ex2",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some ground value",
+    "modules": [
+      "package test\n\np if {\n\tsome \"foo\" in [\"foo\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:353"
+  },
+  {
+    "id": "L024-some-in.ex3",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some non-ground composite containee",
+    "modules": [
+      "package test\n\np := x if {\n\tsome {\"foo\": x} in [{\"foo\": 100}, {\"what\": \"ever\"}]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 100
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:377"
+  },
+  {
+    "id": "L024-some-in.ex4",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some non-ground composite containee, multiple bindings",
+    "modules": [
+      "package test\n\np := x if {\n\tsome {\"foo\": x, \"what\": y} in [{\"foo\": 100, \"what\": \"ever\"}]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 100
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:389"
+  },
+  {
+    "id": "L024-some-in.ex5",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some ground composite containee",
+    "modules": [
+      "package test\n\np if {\n\tsome {\"foo\": 100} in [{\"foo\": 100}]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:401"
+  },
+  {
+    "id": "L024-some-in.ex6",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some ground composite containee (false)",
+    "modules": [
+      "package test\n\np if {\n\tsome {\"foo\": 0} in [{\"foo\": 100}]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:413"
+  },
+  {
+    "id": "L024-some-in.ex7",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key non-ground value",
+    "modules": [
+      "package test\n\np := x if {\n\tsome \"foo\", x in {\"foo\": 100, \"what\": \"ever\"}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 100
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:424"
+  },
+  {
+    "id": "L024-some-in.ex8",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key non-ground key",
+    "modules": [
+      "package test\n\np := x if {\n\tsome x, \"ever\" in {\"foo\": 100, \"what\": \"ever\"}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "what"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:436"
+  },
+  {
+    "id": "L024-some-in.ex9",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key non-ground key+value",
+    "modules": [
+      "package test\n\np[k] := v if {\n\tsome k, v in {\"foo\": 100, \"what\": \"ever\"}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": 100,
+            "what": "ever"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:448"
+  },
+  {
+    "id": "L024-some-in.ex10",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key non-ground, composite key",
+    "modules": [
+      "package test\n\np := x if {\n\tsome {\"foo\": x}, \"ever\" in {{\"foo\": 100}: \"ever\"}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 100
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:462"
+  },
+  {
+    "id": "L024-some-in.ex11",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+ref",
+    "modules": [
+      "package test\n\np := x if {\n\tsome {\"a\": x} in data.array\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"array\":[{\"a\":1},{\"b\":2},{\"c\":3}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:474"
+  },
+  {
+    "id": "L024-some-in.ex12",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key+ref",
+    "modules": [
+      "package test\n\np := [x, y] if {\n\tsome y, {\"c\": x} in data.array\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"array\":[{\"a\":1},{\"b\":2},{\"c\":3}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:490"
+  },
+  {
+    "id": "L024-some-in.ex13",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L022-some",
+      "L024-some-in"
+    ],
+    "note": "aggregates/member+some+key+ref with other variable",
+    "modules": [
+      "package test\n\np := [x, y, i] if {\n\tsome i\n\tsome y, {\"c\": x} in data.object[i]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"object\":{\"array\":[{\"a\":1},{\"b\":2},{\"c\":3}]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            3,
+            2,
+            "array"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:508"
+  },
+  {
+    "id": "L024-some-in.ex14",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "a lookup keyed by an element of a collection in the input",
+    "modules": [
+      "package indexing\n\ne contains g if {\n\tsome g in {\"devs\", \"ops\"}\n\tdata.groups[g].members[input.subjects[_]]\n}\n"
+    ],
+    "query": "data.indexing.e = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}},\"ops\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subjects\": [\"carol\", \"bob\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "ops"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:191"
+  },
+  {
+    "id": "L024-some-in.ex15",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "a collection picked from a literal reaches the rule from any of them",
+    "modules": [
+      "package indexing\n\na contains g if {\n\tsome g in {\"devs\", \"ops\"}\n\tdata.groups[g].members[input.subject]\n}\n\na contains \"admins\" if data.groups.admins.members[input.subject]\n"
+    ],
+    "query": "data.indexing.a = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}},\"ops\":{\"members\":{\"bob\":true}},\"admins\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"bob\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "admins",
+            "ops"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/iterated-literal.yaml:3"
+  },
+  {
+    "id": "L024-some-in.ex16",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in"
+    ],
+    "note": "a value picked from a literal",
+    "modules": [
+      "package indexing\n\nb contains \"reader\" if {\n\tsome r in {\"viewer\", \"editor\"}\n\tinput.role == r\n}\n\nb contains \"writer\" if {\n\tsome r in [\"editor\", \"owner\"]\n\tinput.role == r\n}\n"
+    ],
+    "query": "data.indexing.b = x",
+    "input": "{\"role\": \"owner\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "writer"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/iterated-literal.yaml:31"
+  },
+  {
+    "id": "L024-some-in.ex17",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in"
+    ],
+    "note": "a local picked from a literal and read by two expressions",
+    "modules": [
+      "package indexing\n\nc contains k if {\n\tsome k in {\"a\", \"b\"}\n\tinput.role == k\n\tdata.policy[k].enabled == true\n}\n"
+    ],
+    "query": "data.indexing.c = x",
+    "data": "{\"policy\":{\"a\":{\"enabled\":false},\"b\":{\"enabled\":true}}}",
+    "input": "{\"role\": \"a\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/iterated-literal.yaml:50"
+  },
+  {
+    "id": "L024-some-in.ex18",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in"
+    ],
+    "note": "keys and values picked from a literal stay paired",
+    "modules": [
+      "package indexing\n\nd contains group if {\n\tsome group, perm in {\"users\": \"write\", \"admins\": \"read\"}\n\tdata.groups[group].perms[perm][input.subject]\n}\n"
+    ],
+    "query": "data.indexing.d = x",
+    "data": "{\"groups\":{\"users\":{\"perms\":{\"read\":{\"alice\":true},\"write\":{}}},\"admins\":{\"perms\":{\"read\":{\"bob\":true},\"write\":{\"alice\":true}}}}}",
+    "input": "{\"subject\": \"bob\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "admins"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/iterated-literal.yaml:70"
+  },
+  {
+    "id": "L024-some-in.ex19",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads",
+      "L019-virtual-docs",
+      "L024-some-in"
+    ],
+    "note": "refheads/multi-value",
+    "modules": [
+      "package test\n\na.b contains x if some x in [1, 2, 3]\n"
+    ],
+    "query": "data.test.a = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "b": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:106"
+  },
+  {
+    "id": "L024-some-in.ex20",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L014-collections",
+      "L018-ref-heads",
+      "L024-some-in"
+    ],
+    "note": "refheads/single-value: previously partial object",
+    "modules": [
+      "package test\n\na.b[x] := i if some i, x in [1, 2, 3]\n"
+    ],
+    "query": "data.test.a.b = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "1": 0,
+            "2": 1,
+            "3": 2
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:119"
+  },
+  {
+    "id": "L024-some-in.ex21",
+    "leaf": "L024-some-in",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L024-some-in"
+    ],
+    "note": "refheads/website-example/partial-set",
+    "modules": [
+      "package example\n\npublic_network contains net.id if {\n\tsome net in input.networks\n\tnet.public\n}\n"
+    ],
+    "query": "data.example.public_network = x",
+    "input": "{\"networks\":[{\"id\":\"n1\",\"public\":true},{\"id\":\"n2\",\"public\":false}]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "n1"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:302"
+  }
+]

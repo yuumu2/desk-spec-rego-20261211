@@ -1,0 +1,460 @@
+[
+  {
+    "id": "L039-rounding.ex1",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L038-arith",
+      "L039-rounding"
+    ],
+    "note": "arithmetic/divide+round",
+    "modules": [
+      "package test\n\np contains z if {\n\tdata.a[i] = x\n\ty = i / x\n\tround(y, z)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0813.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex2",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "arithmetic/abs",
+    "modules": [
+      "package generated\n\np if {\n\tabs(-10, x)\n\tx = 10\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0815.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex3",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "arithmetic/arity 1 ref dest",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[3]\n\tabs(-4, __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0819.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex4",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L021-not",
+      "L039-rounding"
+    ],
+    "note": "arithmetic/arity 1 ref dest (2)",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = data.a[3]\n\tnot abs(-5, __local0__)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0820.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex5",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "ceil rounds up",
+    "modules": [
+      "package generated\n\np := x if {\n\tceil(1.01, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0824.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex6",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "ceil rounds up (2)",
+    "modules": [
+      "package generated\n\np := x if {\n\tceil(1.5, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0824.yaml:15"
+  },
+  {
+    "id": "L039-rounding.ex7",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "ceil rounds up (3)",
+    "modules": [
+      "package generated\n\np := x if {\n\tceil(2222.2222222222, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 2223
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0824.yaml:27"
+  },
+  {
+    "id": "L039-rounding.ex8",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "ceil integer",
+    "modules": [
+      "package generated\n\np := x if {\n\tceil(1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0824.yaml:39"
+  },
+  {
+    "id": "L039-rounding.ex9",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "ceil negative",
+    "modules": [
+      "package generated\n\np := x if {\n\tceil(-1.99999, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0824.yaml:51"
+  },
+  {
+    "id": "L039-rounding.ex10",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "floor rounds down",
+    "modules": [
+      "package generated\n\np := x if {\n\tfloor(1.01, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0825.yaml:3"
+  },
+  {
+    "id": "L039-rounding.ex11",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "floor rounds down (2)",
+    "modules": [
+      "package generated\n\np := x if {\n\tfloor(1.5, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0825.yaml:15"
+  },
+  {
+    "id": "L039-rounding.ex12",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "floor rounds down (3)",
+    "modules": [
+      "package generated\n\np := x if {\n\tfloor(99.99999, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 99
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0825.yaml:27"
+  },
+  {
+    "id": "L039-rounding.ex13",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "floor integer",
+    "modules": [
+      "package generated\n\np := x if {\n\tfloor(1, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0825.yaml:39"
+  },
+  {
+    "id": "L039-rounding.ex14",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L039-rounding"
+    ],
+    "note": "floor negative",
+    "modules": [
+      "package generated\n\np := x if {\n\tfloor(-1.001, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -2
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-0825.yaml:51"
+  },
+  {
+    "id": "L039-rounding.ex15",
+    "leaf": "L039-rounding",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L025-every",
+      "L039-rounding"
+    ],
+    "note": "every/non-iter domain: built-in call",
+    "modules": [
+      "package test\n\ndefault p := 1\n\np := 2 if {\n\tevery v in floor(13.37) { v > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/non_iterable_domain.yaml:55"
+  }
+]

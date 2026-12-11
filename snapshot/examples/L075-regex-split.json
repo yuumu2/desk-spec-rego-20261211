@@ -1,0 +1,230 @@
+[
+  {
+    "id": "L075-regex-split.ex1",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: empty string",
+    "modules": [
+      "package test\np := regex.split(\"^[a-z]+\\\\[[0-9]+\\\\]$\", \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            ""
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0862.yaml:3"
+  },
+  {
+    "id": "L075-regex-split.ex2",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: anchored RE, start",
+    "modules": [
+      "package test\np := regex.split(\"^[a-z]+\", \"foobar baz\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "",
+            " baz"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0862.yaml:11"
+  },
+  {
+    "id": "L075-regex-split.ex3",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: anchored RE, end",
+    "modules": [
+      "package test\np := regex.split(\"[a-z]+$\", \"foobar baz\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "foobar ",
+            ""
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0862.yaml:19"
+  },
+  {
+    "id": "L075-regex-split.ex4",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: anchored RE, start+end",
+    "modules": [
+      "package test\np := regex.split(\"^[a-z]+$\", \"foobar baz\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "foobar baz"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0862.yaml:27"
+  },
+  {
+    "id": "L075-regex-split.ex5",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: anchored RE, start+end, match",
+    "modules": [
+      "package test\np := regex.split(\"^[a-z ]+$\", \"foobar baz\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0862.yaml:35"
+  },
+  {
+    "id": "L075-regex-split.ex6",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: non-repeat pattern",
+    "modules": [
+      "package generated\n\np := [v, w, x, y] if {\n\tregex.split(\"a\", \"banana\", [v, w, x, y])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b",
+            "n",
+            "n",
+            ""
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0863.yaml:3"
+  },
+  {
+    "id": "L075-regex-split.ex7",
+    "leaf": "L075-regex-split",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L075-regex-split"
+    ],
+    "note": "regexsplit/regex.split: repeat pattern",
+    "modules": [
+      "package generated\n\np := [v, w] if {\n\tregex.split(\"z+\", \"pizza\", [v, w])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "pi",
+            "a"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/regexsplit/test-regexsplit-0864.yaml:3"
+  }
+]

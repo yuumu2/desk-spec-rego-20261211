@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "L079-glob.ex1",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*.github.com\", [\".\"], \"api.github.com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0133.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex2",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/super glob match with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"api.**.com\", [\".\"], \"api.github.com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0134.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex3",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/super glob match with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"api.**.com\", [\".\"], \"api.cdn.github.com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0135.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex4",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with : delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*:github:com\", [\":\"], \"api:github:com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0136.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex5",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*.github.com\", [\".\"], \"api.not-github.com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0137.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex6",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with character-list matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[abc]at\", [], \"cat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0138.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex7",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with character-list matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[abc]at\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0139.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex8",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with negated character-list matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[!abc]at\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0140.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex9",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with negated character-list matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[!abc]at\", [], \"cat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0141.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex10",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with character-range matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[a-c]at\", [], \"bat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0142.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex11",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with character-range matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[a-c]at\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0143.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex12",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with character-range matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[!a-c]at\", [], \"bat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0144.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex13",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with character-range matchers",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"[!a-c]at\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0145.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex14",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with single wild-card",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"?at\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0146.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex15",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with single wild-card",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"?at\", [], \"at\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0147.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex16",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with single wild-card and delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"?at\", [\"f\"], \"bat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0148.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex17",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with single wild-card and delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"?at\", [\"f\"], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0149.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex18",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with pattern-alternatives list (cat)",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"{cat,bat,[fr]at}\", [], \"cat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0150.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex19",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with pattern-alternatives list (bat)",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"{cat,bat,[fr]at}\", [], \"bat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0151.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex20",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with pattern-alternatives list (fat)",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"{cat,bat,[fr]at}\", [], \"fat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0152.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex21",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match with pattern-alternatives list (rat)",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"{cat,bat,[fr]at}\", [], \"rat\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0153.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex22",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match with pattern-alternatives list",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"{cat,bat,[fr]at}\", [], \"at\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0154.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex23",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match single with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*\", [\".\"], \"foo\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0155.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex24",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match single with default delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*\", [], \"foo\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0156.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex25",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match single with . delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*\", [\".\"], \"foo.bar\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0157.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex26",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob no match single with default delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*\", [], \"foo.bar\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0158.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex27",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match single without default delimiter",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"*\", null, \"foo.bar\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0159.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex28",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/glob match single without default delimiter, glob non-empty",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.match(\"foo*\", null, \"foo.bar\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-0159.yaml:17"
+  },
+  {
+    "id": "L079-glob.ex29",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/no deadlocks for glob match",
+    "modules": [
+      "package test\n\np contains x if {\n\tglob.match(\"*.github.com\", [\".\"], \"api.github.com\", x)\n\tglob.match(\"*.github.com\", [\".\"], \"api.github.com\", x)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-issue-5273.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex30",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/captured negative results, variable",
+    "modules": [
+      "package test\n\np := x if {\n\tx := glob.match(\"*.github.com\", [\".\"], input)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "\"api.example.com\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-issue-5283.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex31",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/captured negative result, constant",
+    "modules": [
+      "package test\n\np if {\n\tglob.match(\"*.github.com\", [\".\"], input, false)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "\"api.example.com\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-issue-5283.yaml:15"
+  },
+  {
+    "id": "L079-glob.ex32",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/single wildcard requires exactly one character",
+    "modules": [
+      "package test\n\np := glob.match(\"?\", null, \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:3"
+  },
+  {
+    "id": "L079-glob.ex33",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/negated character-list requires exactly one character",
+    "modules": [
+      "package test\n\np := glob.match(\"[!0-9]\", null, \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:12"
+  },
+  {
+    "id": "L079-glob.ex34",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/wildcard does not consume a literal of the pattern",
+    "modules": [
+      "package test\n\np := glob.match(\"a/*/b\", null, \"a/b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:21"
+  },
+  {
+    "id": "L079-glob.ex35",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/wildcard between literals",
+    "modules": [
+      "package test\n\np := glob.match(\"a/*/b\", null, \"a/x/b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:30"
+  },
+  {
+    "id": "L079-glob.ex36",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/super wildcard does not consume a literal of the pattern",
+    "modules": [
+      "package test\n\np := glob.match(\"a/**/b\", null, \"a/b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:39"
+  },
+  {
+    "id": "L079-glob.ex37",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/super wildcard matches the empty string between literals",
+    "modules": [
+      "package test\n\np := glob.match(\"a/**/b\", null, \"a//b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:48"
+  },
+  {
+    "id": "L079-glob.ex38",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/super wildcard is not a globstar",
+    "modules": [
+      "package test\n\np := glob.match(\"**/x\", null, \"x\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:57"
+  },
+  {
+    "id": "L079-glob.ex39",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/empty pattern alternative",
+    "modules": [
+      "package test\n\np := glob.match(\"{**/,}x\", null, \"x\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:66"
+  },
+  {
+    "id": "L079-glob.ex40",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/a run of wildcards matches the empty string",
+    "modules": [
+      "package test\n\np := glob.match(\"***\", [\".\"], \"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:75"
+  },
+  {
+    "id": "L079-glob.ex41",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/wildcards do not cross any of multiple delimiters",
+    "modules": [
+      "package test\n\np := glob.match(\"*?*\", [\".\", \"/\"], \"api.github.com\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:84"
+  },
+  {
+    "id": "L079-glob.ex42",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/wildcards with multiple delimiters",
+    "modules": [
+      "package test\n\np := glob.match(\"*?*\", [\".\", \"/\"], \"abc\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:93"
+  },
+  {
+    "id": "L079-glob.ex43",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L079-glob"
+    ],
+    "note": "globmatch/wildcard does not cross the second delimiter",
+    "modules": [
+      "package test\n\np := glob.match(\"*\", [\".\", \"/\"], \"a/b\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:102"
+  },
+  {
+    "id": "L079-glob.ex44",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/escaped meta character is a literal",
+    "modules": [
+      "package test\n\np := glob.match(\"\\\\*\", null, \"*\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:111"
+  },
+  {
+    "id": "L079-glob.ex45",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globmatch/escaped meta character does not match another character",
+    "modules": [
+      "package test\n\np := glob.match(\"\\\\*\", null, \"a\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/globmatch/test-globmatch-wildcards.yaml:120"
+  },
+  {
+    "id": "L079-glob.ex46",
+    "leaf": "L079-glob",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L079-glob"
+    ],
+    "note": "globquotemeta/glob quote meta",
+    "modules": [
+      "package generated\n\np contains x if {\n\tglob.quote_meta(\"*.github.com\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "\\*.github.com"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/globquotemeta/test-globquotemeta-0159.yaml:3"
+  }
+]

@@ -1,0 +1,365 @@
+[
+  {
+    "id": "L027-set-compr.ex1",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set simple",
+    "modules": [
+      "package generated\n\np := y if {\n\ty = {x | x = data.a[_]; x > 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0797.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex2",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L015-compare",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set nested",
+    "modules": [
+      "package generated\n\np contains i if {\n\tys = {y | x = {z | z = data.a[_]}; y = x[_]}\n\t__local0__ = ys[i]\n\t__local0__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0798.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex3",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set embedded array",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = {x | x = data.a[_]}\n\txs = [__local0__]\n\t__local1__ = xs[0][i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0799.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex4",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set embedded object",
+    "modules": [
+      "package generated\n\np contains i if {\n\t__local0__ = {x | x = data.a[_]}\n\txs = {\"a\": __local0__}\n\t__local1__ = xs.a[i]\n\t__local1__ > 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0800.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex5",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set embedded set",
+    "modules": [
+      "package generated\n\np := xs if {\n\t__local0__ = {x | x = data.a[_]}\n\txs = {__local0__}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0801.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex6",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set closure",
+    "modules": [
+      "package generated\n\np contains x if {\n\ty = 1\n\tx = {y | y = 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0802.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex7",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L027-set-compr"
+    ],
+    "note": "comprehensions/set dereference embedded",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q.a = x\n}\n\nq[k] := v if {\n\tk = \"a\"\n\tv = {y | i = {z | z = data.a[_]}; i[_] = _; i = y}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0803.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex8",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L027-set-compr"
+    ],
+    "note": "defaultkeyword/set comprehension",
+    "modules": [
+      "package generated\n\np := 1 if {\n\tfalse\n}\n\ndefault p := {x | data.a[_] = x}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[\"1\",\"2\",\"3\",\"4\"]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0809.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex9",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L019-virtual-docs",
+      "L027-set-compr"
+    ],
+    "note": "ir/call_dynamic in comprehension",
+    "modules": [
+      "package test\n\np := x if {\n\tb := input\n\tx := {y | y := data.a[b][_]}\n}\n",
+      "package a\n\nb := {\"foo\", \"bar\"}\n",
+      "package a\n\nc := {\"x\", \"y\"}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "\"b\"",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "bar",
+            "foo"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/planner-ir/test-call-dynamic.yaml:3"
+  },
+  {
+    "id": "L027-set-compr.ex10",
+    "leaf": "L027-set-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L027-set-compr"
+    ],
+    "note": "virtualdocs/undefined: in set coprehension body",
+    "modules": [
+      "package test\n\np := {1 | input}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-undefined.yaml:25"
+  }
+]

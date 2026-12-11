@@ -1,0 +1,399 @@
+[
+  {
+    "id": "L093-time-arith.ex1",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date year month day",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.add_date(1585852421593912000, 3, 9, 12, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1705257221593912000
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0968.yaml:3"
+  },
+  {
+    "id": "L093-time-arith.ex2",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date too large result",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.add_date(0, 2262, 1, 1, ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0968.yaml:15"
+  },
+  {
+    "id": "L093-time-arith.ex3",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date negative values",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.add_date(1585852421593912000, -1, -1, -1, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1551465221593912000
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0969.yaml:3"
+  },
+  {
+    "id": "L093-time-arith.ex4",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date too small result",
+    "modules": [
+      "package generated\n\np := ns if {\n\ttime.add_date(-9223372036854775808, 0, 0, -1, ns)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "time outside of valid range"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0969.yaml:15"
+  },
+  {
+    "id": "L093-time-arith.ex5",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L090-time-rfc3339",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date: month and day overflow roll over like Go's AddDate",
+    "modules": [
+      "package test\n\njan31 := time.parse_rfc3339_ns(\"2023-01-31T10:20:30.123456789Z\")\n\nfeb29 := time.parse_rfc3339_ns(\"2024-02-29T10:20:30.123456789Z\")\n\nmay31 := time.parse_rfc3339_ns(\"2023-05-31T10:20:30.123456789Z\")\n\np := {\n\t\"jan31_plus_month\": sprintf(\"%v\", [time.add_date(jan31, 0, 1, 0)]),\n\t\"jan31_plus_month_and_day\": sprintf(\"%v\", [time.add_date(jan31, 0, 1, 1)]),\n\t\"feb29_plus_year\": sprintf(\"%v\", [time.add_date(feb29, 1, 0, 0)]),\n\t\"feb29_minus_year\": sprintf(\"%v\", [time.add_date(feb29, -1, 0, 0)]),\n\t\"mixed_signs\": sprintf(\"%v\", [time.add_date(may31, 1, -3, -45)]),\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "jan31_plus_month": "1677838830123456789",
+            "jan31_plus_month_and_day": "1677925230123456789",
+            "feb29_plus_year": "1740824430123456789",
+            "feb29_minus_year": "1677666030123456789",
+            "mixed_signs": "1705486830123456789"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-add-date-go-semantics.yaml:5"
+  },
+  {
+    "id": "L093-time-arith.ex6",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date: whole-valued float counts are accepted",
+    "modules": [
+      "package test\n\np := sprintf(\"%v\", [time.add_date(0, 1.0, 0, 0)])\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "31536000000000000"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-add-date-go-semantics.yaml:31"
+  },
+  {
+    "id": "L093-time-arith.ex7",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date: fractional years are an error",
+    "modules": [
+      "package test\n\np := time.add_date(0, 1.5, 0, 0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 2 must be integer number but got floating-point number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-add-date-go-semantics.yaml:40"
+  },
+  {
+    "id": "L093-time-arith.ex8",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date: fractional days are an error",
+    "modules": [
+      "package test\n\np := time.add_date(0, 0, 0, 0.5)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "operand 4 must be integer number but got floating-point number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-add-date-go-semantics.yaml:50"
+  },
+  {
+    "id": "L093-time-arith.ex9",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L026-array-compr",
+      "L090-time-rfc3339",
+      "L092-time-parts",
+      "L093-time-arith"
+    ],
+    "note": "time/add_date: month overflow is normalised like Go",
+    "modules": [
+      "package test\n\np := [time.date(time.add_date(time.parse_rfc3339_ns(t), y, m, 0)) |\n\t[t, y, m] := [\n\t\t[\"2023-05-31T00:00:00Z\", 0, 1],\n\t\t[\"2024-01-31T00:00:00Z\", 0, 1],\n\t\t[\"2024-02-29T00:00:00Z\", 1, 0],\n\t][_]\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              2023,
+              7,
+              1
+            ],
+            [
+              2024,
+              3,
+              2
+            ],
+            [
+              2025,
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-add-date-normalise.yaml:3"
+  },
+  {
+    "id": "L093-time-arith.ex10",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/diff: equal timestamps at the epoch",
+    "modules": [
+      "package test\n\np := time.diff(0, 0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:66"
+  },
+  {
+    "id": "L093-time-arith.ex11",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/diff: the epoch against one day later",
+    "modules": [
+      "package test\n\np := time.diff(0, 86400000000000)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:75"
+  },
+  {
+    "id": "L093-time-arith.ex12",
+    "leaf": "L093-time-arith",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L093-time-arith"
+    ],
+    "note": "time/diff: one second after the epoch against the epoch",
+    "modules": [
+      "package test\n\np := time.diff(1000000000, 0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:84"
+  }
+]

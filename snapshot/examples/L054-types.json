@@ -1,0 +1,882 @@
+[
+  {
+    "id": "L054-types.ex1",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops",
+      "L043-count",
+      "L054-types"
+    ],
+    "note": "logic_op/and/short-circuit: guarded type access",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# RHS would error if evaluated\np if {\n  is_array(input.x) and count(input.x) > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":\"not an array\"}",
+    "strict": true,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_short_circuit.yaml:35"
+  },
+  {
+    "id": "L054-types.ex2",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_number",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tis_number(-42.0, x)\n\tis_number(0, y)\n\tis_number(100.1, z)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0828.yaml:3"
+  },
+  {
+    "id": "L054-types.ex3",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_number",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_number(null, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0829.yaml:3"
+  },
+  {
+    "id": "L054-types.ex4",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_number",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_number(false, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0830.yaml:3"
+  },
+  {
+    "id": "L054-types.ex5",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_number",
+    "modules": [
+      "package generated\n\np contains x if {\n\tarr = [true, 1]\n\tarr[_] = x\n\tis_number(x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0831.yaml:3"
+  },
+  {
+    "id": "L054-types.ex6",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_string",
+    "modules": [
+      "package generated\n\np := [x, y, z] if {\n\tis_string(\"Hello\", x)\n\tis_string(\"There\", y)\n\tis_string(\"OPA\", z)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0832.yaml:3"
+  },
+  {
+    "id": "L054-types.ex7",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_string",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_string(null, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0833.yaml:3"
+  },
+  {
+    "id": "L054-types.ex8",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_string",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_string(false, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0834.yaml:3"
+  },
+  {
+    "id": "L054-types.ex9",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_string",
+    "modules": [
+      "package generated\n\np contains x if {\n\tarr = [true, 1, \"Hey\"]\n\tarr[_] = x\n\tis_string(x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "Hey"
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0835.yaml:3"
+  },
+  {
+    "id": "L054-types.ex10",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_boolean",
+    "modules": [
+      "package generated\n\np := [x, y] if {\n\tis_boolean(true, x)\n\tis_boolean(false, y)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0836.yaml:3"
+  },
+  {
+    "id": "L054-types.ex11",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_boolean",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_boolean(null, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0837.yaml:3"
+  },
+  {
+    "id": "L054-types.ex12",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_boolean",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_boolean(\"Hello\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0838.yaml:3"
+  },
+  {
+    "id": "L054-types.ex13",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_boolean",
+    "modules": [
+      "package generated\n\np contains x if {\n\tarr = [false, 1, \"Hey\"]\n\tarr[_] = x\n\tis_boolean(x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            false
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0839.yaml:3"
+  },
+  {
+    "id": "L054-types.ex14",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_array",
+    "modules": [
+      "package generated\n\np := [x, y] if {\n\tis_array([1, 2, 3], x)\n\tis_array([\"a\", \"b\"], y)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0840.yaml:3"
+  },
+  {
+    "id": "L054-types.ex15",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_array",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_array({1, 2, 3}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0841.yaml:3"
+  },
+  {
+    "id": "L054-types.ex16",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_set",
+    "modules": [
+      "package generated\n\np := [x, y] if {\n\tis_set({1, 2, 3}, x)\n\tis_set({\"a\", \"b\"}, y)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0842.yaml:3"
+  },
+  {
+    "id": "L054-types.ex17",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_set",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_set([1, 2, 3], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0843.yaml:3"
+  },
+  {
+    "id": "L054-types.ex18",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L028-object-compr",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_object",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = {\"foo\": yy | yy = 1}\n\tis_object(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0844.yaml:3"
+  },
+  {
+    "id": "L054-types.ex19",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_object",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_object(\"foo\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0845.yaml:3"
+  },
+  {
+    "id": "L054-types.ex20",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_null",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_null(null, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0846.yaml:3"
+  },
+  {
+    "id": "L054-types.ex21",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typebuiltin/is_null",
+    "modules": [
+      "package generated\n\np := x if {\n\tis_null(true, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typebuiltin/test-typebuiltin-0847.yaml:3"
+  },
+  {
+    "id": "L054-types.ex22",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name(null, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "null"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0848.yaml:3"
+  },
+  {
+    "id": "L054-types.ex23",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name(true, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "boolean"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0849.yaml:3"
+  },
+  {
+    "id": "L054-types.ex24",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name(100, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "number"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0850.yaml:3"
+  },
+  {
+    "id": "L054-types.ex25",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name(\"Hello\", x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "string"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0851.yaml:3"
+  },
+  {
+    "id": "L054-types.ex26",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name([1, 2, 3], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "array"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0852.yaml:3"
+  },
+  {
+    "id": "L054-types.ex27",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\ttype_name({1, 2, 3}, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "set"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0853.yaml:3"
+  },
+  {
+    "id": "L054-types.ex28",
+    "leaf": "L054-types",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L028-object-compr",
+      "L054-types"
+    ],
+    "note": "typenamebuiltin/type_name",
+    "modules": [
+      "package generated\n\np := x if {\n\t__local0__ = {\"foo\": yy | yy = 1}\n\ttype_name(__local0__, x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "object"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/typenamebuiltin/test-typenamebuiltin-0854.yaml:3"
+  }
+]

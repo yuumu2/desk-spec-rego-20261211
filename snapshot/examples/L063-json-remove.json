@@ -1,0 +1,806 @@
+[
+  {
+    "id": "L063-json-remove.ex1",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/base",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "d": 8
+              }
+            },
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0230.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex2",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/multiple roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {\"a/b/c\", \"e\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0231.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex3",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/multiple roots array",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, [\"a/b/c\", \"e\"], __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0232.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex4",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/shared roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8}, \"e\": 9}}, {\"a/b/c\", \"a/e\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0233.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex5",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/conflict",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": 7}, \"c\": 1}, {\"a\", \"a/b\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "c": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0234.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex6",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/empty list",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": 7}, set(), __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 7
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0235.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex7",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/empty object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({}, {\"a/b\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0236.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex8",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/delete all",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": 7}, \"c\": 1}, {\"a\", \"c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0237.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex9",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/delete last in object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": 7}, \"c\": 1}, {\"a/b\", \"c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {}
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0238.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex10",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/arrays",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": [{\"b\": 7, \"c\": 8}, {\"d\": 9}]}, {\"a/0/b\", \"a/1\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              {
+                "c": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0239.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex11",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/object with number keys",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": [{\"1\": [\"b\", \"c\", \"d\"]}, {\"x\": \"y\"}]}, {\"a/0/1/2\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              {
+                "1": [
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "x": "y"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0240.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex12",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/arrays of roots",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8}}, \"e\": 9}, {[\"a\", \"b\", \"c\"], [\"e\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "d": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0241.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex13",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/mixed root types",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tjson.remove({\"a\": {\"b\": {\"c\": 7, \"d\": 8, \"x\": 0}}, \"e\": 9}, {\"a/b/d\", [\"a\", \"b\", \"c\"]}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": {
+              "b": {
+                "x": 0
+              }
+            },
+            "e": 9
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0242.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex14",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid target type string input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove(__local2__, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 1 must be object but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0243.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex15",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid target type number input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove(__local2__, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": 22}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 1 must be object but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0244.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex16",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid target type boolean input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove(__local2__, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": true}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 1 must be object but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0245.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex17",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid target type array input",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove(__local2__, {\"a/b/c\"}, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": [\"a\", \"b\", \"c\"]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 1 must be object but got array"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0246.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex18",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type string",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": \"foo\"}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} but got string"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0247.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex19",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type number",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": 22}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0248.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex20",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type boolean",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": true}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} but got boolean"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0249.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex21",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type object",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": {\"y\": 123}}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0250.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex22",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type array with numbers",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "input": "{\"x\": [\"a\", 1, 2, 3]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} containing string paths or array of path segments but got number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0253.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex23",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremove/error invalid paths type array with objects",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local2__ = input.x\n\tjson.remove({\"a\": {\"b\": {\"c\": 123}}}, __local2__, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "input": "{\"x\": [\"a\", {\"x\": 1}, {\"y\": 2}]}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "json.remove: operand 2 must be one of {set, array} containing string paths or array of path segments but got object"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremove/test-jsonremove-0254.yaml:3"
+  },
+  {
+    "id": "L063-json-remove.ex24",
+    "leaf": "L063-json-remove",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L063-json-remove"
+    ],
+    "note": "jsonremoveidempotent/TestBuiltinJSONRemoveIdempotent",
+    "modules": [
+      "package generated\n\np if {\n\t__local0__ = {\"a\": {\"b\": 2, \"c\": 3}}\n\tjson.remove(__local0__, {\"a\"}, __local1__)\n\t__local1__ = {}\n\tjson.remove(__local0__, {\"a/b\"}, __local2__)\n\t__local2__ = {\"a\": {\"c\": 3}}\n\tjson.remove(__local0__, {\"a/c\"}, __local3__)\n\t__local3__ = {\"a\": {\"b\": 2}}\n\t__local0__ = {\"a\": {\"b\": 2, \"c\": 3}}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/jsonremoveidempotent/test-jsonremoveidempotent-0255.yaml:3"
+  }
+]

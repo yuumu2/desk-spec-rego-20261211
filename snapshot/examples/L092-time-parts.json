@@ -1,0 +1,642 @@
+[
+  {
+    "id": "L092-time-parts.ex1",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/date",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1517814000 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\ttime.date(__local5__, __local6__)\n\t[__local0__, __local1__, __local2__] = __local6__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2018,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0951.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex2",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/date with empty tz",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1517832000 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\ttime.date([__local5__, \"\"], __local6__)\n\t[__local0__, __local1__, __local2__] = __local6__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2018,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0953.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex3",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/date leap day",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1582977600 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\ttime.date(__local5__, __local6__)\n\t[__local0__, __local1__, __local2__] = __local6__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2020,
+            2,
+            29
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0954.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex4",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/date too big",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1582977600 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\t__local6__ = __local5__ * 1000\n\ttime.date(__local6__, __local7__)\n\t[__local0__, __local1__, __local2__] = __local7__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "timestamp too big"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0955.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex5",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/clock",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1517832000 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\ttime.clock(__local5__, __local6__)\n\t[__local0__, __local1__, __local2__] = __local6__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0956.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex6",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/clock leap day",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1582977600 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\ttime.clock(__local5__, __local6__)\n\t[__local0__, __local1__, __local2__] = __local6__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0958.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex7",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/clock too big",
+    "modules": [
+      "package generated\n\np := [__local0__, __local1__, __local2__] if {\n\t__local3__ = 1582977600 * 1000\n\t__local4__ = __local3__ * 1000\n\t__local5__ = __local4__ * 1000\n\t__local6__ = __local5__ * 1000\n\ttime.clock(__local6__, __local7__)\n\t[__local0__, __local1__, __local2__] = __local7__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "timestamp too big"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0959.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex8",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1517832000000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Monday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0960.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex9",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1517918400000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Tuesday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0961.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex10",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1518004800000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Wednesday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0962.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex11",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1518091200000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Thursday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0963.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex12",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1518177600000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Friday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0964.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex13",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1518264000000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Saturday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0965.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex14",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\ttime.weekday(1518350400000000000, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Sunday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0966.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex15",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L038-arith",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday too big",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\t__local1__ = 1582977600 * 1000\n\t__local2__ = __local1__ * 1000\n\t__local3__ = __local2__ * 1000\n\t__local4__ = __local3__ * 1000\n\ttime.weekday(__local4__, __local5__)\n\t__local0__ = __local5__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "timestamp too big"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-0967.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex16",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/date: the epoch",
+    "modules": [
+      "package test\n\np := time.date(0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1970,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:3"
+  },
+  {
+    "id": "L092-time-parts.ex17",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/date: one second after the epoch",
+    "modules": [
+      "package test\n\np := time.date(1000000000)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1970,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:12"
+  },
+  {
+    "id": "L092-time-parts.ex18",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/clock: the epoch",
+    "modules": [
+      "package test\n\np := time.clock(0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:30"
+  },
+  {
+    "id": "L092-time-parts.ex19",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/clock: one second after the epoch",
+    "modules": [
+      "package test\n\np := time.clock(1000000000)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:39"
+  },
+  {
+    "id": "L092-time-parts.ex20",
+    "leaf": "L092-time-parts",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L092-time-parts"
+    ],
+    "note": "time/weekday: the epoch",
+    "modules": [
+      "package test\n\np := time.weekday(0)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "Thursday"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/time/test-time-epoch.yaml:57"
+  }
+]

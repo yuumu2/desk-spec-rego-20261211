@@ -1,0 +1,4615 @@
+[
+  {
+    "id": "L080-units.ex1",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L019-virtual-docs",
+      "L080-units"
+    ],
+    "note": "functionerrors/undefined builtin result",
+    "modules": [
+      "package test\n\nfoo := units.parse_bytes(\"1KB\")\n\nbar := units.parse_bytes(\"foo\") # undefined\n"
+    ],
+    "query": "data.test = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "foo": 1000
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-functionerrors-undefined-builtin-result.yaml:3"
+  },
+  {
+    "id": "L080-units.ex2",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/exact comparison - regression case 1",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"500m\") == 0.5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-issue-4856.yaml:3"
+  },
+  {
+    "id": "L080-units.ex3",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/exact comparison - regression case 2",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"0.0005K\") == 0.5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-issue-4856.yaml:14"
+  },
+  {
+    "id": "L080-units.ex4",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/exact comparison - regression case 3",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"0.0000005M\") == 0.5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-issue-4856.yaml:25"
+  },
+  {
+    "id": "L080-units.ex5",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"8kb\") > units.parse_bytes(\"7kb\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:3"
+  },
+  {
+    "id": "L080-units.ex6",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"8gb\") > units.parse_bytes(\"8mb\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:14"
+  },
+  {
+    "id": "L080-units.ex7",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1234kb\") < units.parse_bytes(\"1gb\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:25"
+  },
+  {
+    "id": "L080-units.ex8",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1024\") == units.parse_bytes(\"1KiB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:36"
+  },
+  {
+    "id": "L080-units.ex9",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"2MiB\") == units.parse_bytes(\"2097152\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:47"
+  },
+  {
+    "id": "L080-units.ex10",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"3MiB\") > units.parse_bytes(\"3MB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:58"
+  },
+  {
+    "id": "L080-units.ex11",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"2MiB\") == units.parse_bytes(\"2Mi\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:69"
+  },
+  {
+    "id": "L080-units.ex12",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"4Mi\") > units.parse_bytes(\"4M\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:80"
+  },
+  {
+    "id": "L080-units.ex13",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"4.1Mi\") > units.parse_bytes(\"4Mi\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:91"
+  },
+  {
+    "id": "L080-units.ex14",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"128Gi\") == units.parse_bytes(\"137438953472\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-comparisons.yaml:102"
+  },
+  {
+    "id": "L080-units.ex15",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: no byte amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:3"
+  },
+  {
+    "id": "L080-units.ex16",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"GB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: no byte amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:15"
+  },
+  {
+    "id": "L080-units.ex17",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"foo\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: no byte amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:27"
+  },
+  {
+    "id": "L080-units.ex18",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"0.0.0\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: could not parse byte amount to a number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:39"
+  },
+  {
+    "id": "L080-units.ex19",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\".5.2\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: could not parse byte amount to a number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:51"
+  },
+  {
+    "id": "L080-units.ex20",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100 kb\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: spaces not allowed in resource strings"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:63"
+  },
+  {
+    "id": "L080-units.ex21",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\" 327MiB \")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: spaces not allowed in resource strings"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:75"
+  },
+  {
+    "id": "L080-units.ex22",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10e10000000EiB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:87"
+  },
+  {
+    "id": "L080-units.ex23",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large expanded mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e999999\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:99"
+  },
+  {
+    "id": "L080-units.ex24",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large negative expanded mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e-999999\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:111"
+  },
+  {
+    "id": "L080-units.ex25",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large long mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(sprintf(\"1%040000d\", [0]))\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:123"
+  },
+  {
+    "id": "L080-units.ex26",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e999999KB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:135"
+  },
+  {
+    "id": "L080-units.ex27",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/exponent too large negative with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e-999999KB\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse_bytes: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes-errors.yaml:147"
+  },
+  {
+    "id": "L080-units.ex28",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/removes quotes and lowercases string",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"\\\"100TIB\\\"\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:3"
+  },
+  {
+    "id": "L080-units.ex29",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/zero",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:14"
+  },
+  {
+    "id": "L080-units.ex30",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/zero float",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"0.0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:25"
+  },
+  {
+    "id": "L080-units.ex31",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/zero bare float",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\".0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:36"
+  },
+  {
+    "id": "L080-units.ex32",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/raw number",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"12345\") == 12345\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:47"
+  },
+  {
+    "id": "L080-units.ex33",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 kilobytes uppercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10KB\") == 10000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:58"
+  },
+  {
+    "id": "L080-units.ex34",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 KiB uppercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10KIB\") == 10240\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:69"
+  },
+  {
+    "id": "L080-units.ex35",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 KB lowercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10kb\") == 10000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:80"
+  },
+  {
+    "id": "L080-units.ex36",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 KiB mixed case",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10Kib\") == 10240\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:91"
+  },
+  {
+    "id": "L080-units.ex37",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/200 megabytes as mb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"200mb\") == 200000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:102"
+  },
+  {
+    "id": "L080-units.ex38",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/300 GiB",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"300GiB\") == 322122547200\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:113"
+  },
+  {
+    "id": "L080-units.ex39",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/1.1 KB floating point",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1.1KB\") == 1100\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:124"
+  },
+  {
+    "id": "L080-units.ex40",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/1.1 KiB floating point rounded",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1.1KiB\") == 1126\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:135"
+  },
+  {
+    "id": "L080-units.ex41",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/.5 KB bare floating point",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\".5KB\") == 500\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:146"
+  },
+  {
+    "id": "L080-units.ex42",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 kilobytes as k",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100k\") == 100000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:157"
+  },
+  {
+    "id": "L080-units.ex43",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 kilobytes as kb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100kb\") == 100000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:168"
+  },
+  {
+    "id": "L080-units.ex44",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 kibibytes as ki",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100ki\") == 102400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:179"
+  },
+  {
+    "id": "L080-units.ex45",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 kibibytes as kib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100kib\") == 102400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:190"
+  },
+  {
+    "id": "L080-units.ex46",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 megabytes as m",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100m\") == 100000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:201"
+  },
+  {
+    "id": "L080-units.ex47",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 megabytes as mb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100mb\") == 100000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:212"
+  },
+  {
+    "id": "L080-units.ex48",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 mebibytes as mi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100mi\") == 104857600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:223"
+  },
+  {
+    "id": "L080-units.ex49",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 mebibytes as mib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100mib\") == 104857600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:234"
+  },
+  {
+    "id": "L080-units.ex50",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 gigabytes as g",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100g\") == 100000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:245"
+  },
+  {
+    "id": "L080-units.ex51",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 gigabytes as gb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100gb\") == 100000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:256"
+  },
+  {
+    "id": "L080-units.ex52",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 gibibytes as gi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100gi\") == 107374182400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:267"
+  },
+  {
+    "id": "L080-units.ex53",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 gibibytes as gib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100gib\") == 107374182400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:278"
+  },
+  {
+    "id": "L080-units.ex54",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 terabytes as t",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100t\") == 100000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:289"
+  },
+  {
+    "id": "L080-units.ex55",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 terabytes as tb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100tb\") == 100000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:300"
+  },
+  {
+    "id": "L080-units.ex56",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 tebibytes as ti",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100ti\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:311"
+  },
+  {
+    "id": "L080-units.ex57",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 tebibytes as tib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100tib\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:322"
+  },
+  {
+    "id": "L080-units.ex58",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 petabytes as p",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100p\") == 100000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:333"
+  },
+  {
+    "id": "L080-units.ex59",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 petabytes as pb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100pb\") == 100000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:344"
+  },
+  {
+    "id": "L080-units.ex60",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 pebibytes as pi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100pi\") == 112589990684262400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:355"
+  },
+  {
+    "id": "L080-units.ex61",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/100 pebibytes as pib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"100pib\") == 112589990684262400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:366"
+  },
+  {
+    "id": "L080-units.ex62",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 etabytes as e",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10e\") == 10000000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:377"
+  },
+  {
+    "id": "L080-units.ex63",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 etabytes as eb",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10eb\") == 10000000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:388"
+  },
+  {
+    "id": "L080-units.ex64",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 ebibytes as ei",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10ei\") == 11529215046068469760\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:399"
+  },
+  {
+    "id": "L080-units.ex65",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/10 ebibytes as eib",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"10eib\") == 11529215046068469760\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:410"
+  },
+  {
+    "id": "L080-units.ex66",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/scientific notation with KB",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e3KB\") == 1000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:421"
+  },
+  {
+    "id": "L080-units.ex67",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/uppercase scientific notation with MiB",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"3.2E2MiB\") == 335544320\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:432"
+  },
+  {
+    "id": "L080-units.ex68",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/mixed case scientific notation with GiB",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"4.5e1GiB\") == 48318382080\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:443"
+  },
+  {
+    "id": "L080-units.ex69",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/scientific notation without unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"5e6\") == 5000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:454"
+  },
+  {
+    "id": "L080-units.ex70",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/scientific notation with negative exponent and KB",
+    "modules": [
+      "package test\n\np if {\n  units.parse_bytes(\"1e-2KB\") == 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:465"
+  },
+  {
+    "id": "L080-units.ex71",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/uppercase scientific notation with GB",
+    "modules": [
+      "package test\n\np if {\n  units.parse_bytes(\"6.4E1GB\") == 64000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:476"
+  },
+  {
+    "id": "L080-units.ex72",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/mixed case scientific notation with TiB",
+    "modules": [
+      "package test\n\np if {\n  units.parse_bytes(\"7.5e1TiB\") == 82463372083200\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:487"
+  },
+  {
+    "id": "L080-units.ex73",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/scientific notation with lowercase MiB",
+    "modules": [
+      "package test\n\np if {\n  units.parse_bytes(\"5e2MiB\") == 524288000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:498"
+  },
+  {
+    "id": "L080-units.ex74",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L021-not",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/invalid format with only E or e",
+    "modules": [
+      "package test\n\np if {\n  not units.parse_bytes(\"5E\") == 5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:509"
+  },
+  {
+    "id": "L080-units.ex75",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/scientific notation with lowercase scientific notation and GiB",
+    "modules": [
+      "package test\n\np if {\n  units.parse_bytes(\"2e2GiB\") == 214748364800\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:520"
+  },
+  {
+    "id": "L080-units.ex76",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/large exponent within bound",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e30000\") > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:531"
+  },
+  {
+    "id": "L080-units.ex77",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/tiny value with long zero prefix accepted",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e-30000\") >= 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:542"
+  },
+  {
+    "id": "L080-units.ex78",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L061-sprintf",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/long low-exponent mantissa accepted",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(sprintf(\"1.%040000d\", [0])) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:553"
+  },
+  {
+    "id": "L080-units.ex79",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse_bytes/large exponent within bound with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse_bytes(\"1e30000KB\") > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-bytes.yaml:564"
+  },
+  {
+    "id": "L080-units.ex80",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"8k\") > units.parse(\"7k\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:3"
+  },
+  {
+    "id": "L080-units.ex81",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"8g\") > units.parse(\"8m\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:14"
+  },
+  {
+    "id": "L080-units.ex82",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1234k\") < units.parse(\"1g\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:25"
+  },
+  {
+    "id": "L080-units.ex83",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1024\") == units.parse(\"1Ki\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:36"
+  },
+  {
+    "id": "L080-units.ex84",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"2Mi\") == units.parse(\"2097152\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:47"
+  },
+  {
+    "id": "L080-units.ex85",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"3Mi\") > units.parse(\"3M\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:58"
+  },
+  {
+    "id": "L080-units.ex86",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"2Mi\") == units.parse(\"2Mi\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:69"
+  },
+  {
+    "id": "L080-units.ex87",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"4Mi\") > units.parse(\"4M\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:80"
+  },
+  {
+    "id": "L080-units.ex88",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"4.1Mi\") > units.parse(\"4Mi\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:91"
+  },
+  {
+    "id": "L080-units.ex89",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/comparison",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"128Gi\") == units.parse(\"137438953472\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-comparisons.yaml:102"
+  },
+  {
+    "id": "L080-units.ex90",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: no amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:3"
+  },
+  {
+    "id": "L080-units.ex91",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"G\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: no amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:15"
+  },
+  {
+    "id": "L080-units.ex92",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"foo\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: no amount provided"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:27"
+  },
+  {
+    "id": "L080-units.ex93",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"0.0.0\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: could not parse amount to a number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:39"
+  },
+  {
+    "id": "L080-units.ex94",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\".5.2\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: could not parse amount to a number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:51"
+  },
+  {
+    "id": "L080-units.ex95",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100 k\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: spaces not allowed in resource strings"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:63"
+  },
+  {
+    "id": "L080-units.ex96",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/failure",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\" 327Mi \")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: spaces not allowed in resource strings"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:75"
+  },
+  {
+    "id": "L080-units.ex97",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10e10000000Ei\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:87"
+  },
+  {
+    "id": "L080-units.ex98",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large expanded mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e999999\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:99"
+  },
+  {
+    "id": "L080-units.ex99",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large negative expanded mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e-999999\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:111"
+  },
+  {
+    "id": "L080-units.ex100",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large long mantissa",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(sprintf(\"1%040000d\", [0]))\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:123"
+  },
+  {
+    "id": "L080-units.ex101",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e999999K\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:135"
+  },
+  {
+    "id": "L080-units.ex102",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L080-units"
+    ],
+    "note": "units_parse/exponent too large negative with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e-999999K\")\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "units.parse: exponent too large"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units-errors.yaml:147"
+  },
+  {
+    "id": "L080-units.ex103",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/removes quotes and lowercases string",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"\\\"100TI\\\"\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:3"
+  },
+  {
+    "id": "L080-units.ex104",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/zero",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:14"
+  },
+  {
+    "id": "L080-units.ex105",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/zero float",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"0.0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:25"
+  },
+  {
+    "id": "L080-units.ex106",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/zero bare float",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\".0\") == 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:36"
+  },
+  {
+    "id": "L080-units.ex107",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/raw number",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"12345\") == 12345\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:47"
+  },
+  {
+    "id": "L080-units.ex108",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 kilo uppercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10K\") == 10000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:58"
+  },
+  {
+    "id": "L080-units.ex109",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 Ki uppercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10KI\") == 10240\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:69"
+  },
+  {
+    "id": "L080-units.ex110",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 K lowercase",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10k\") == 10000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:80"
+  },
+  {
+    "id": "L080-units.ex111",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 Ki mixed case",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10Ki\") == 10240\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:91"
+  },
+  {
+    "id": "L080-units.ex112",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/200 mega",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"200M\") == 200000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:102"
+  },
+  {
+    "id": "L080-units.ex113",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/300 Gi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"300Gi\") == 322122547200\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:113"
+  },
+  {
+    "id": "L080-units.ex114",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/1.1 K floating point",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1.1K\") == 1100\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:124"
+  },
+  {
+    "id": "L080-units.ex115",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/1.1 Ki floating point, not rounded",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1.1Ki\") == 1126.4\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:135"
+  },
+  {
+    "id": "L080-units.ex116",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/.5 K bare floating point",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\".5K\") == 500\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:146"
+  },
+  {
+    "id": "L080-units.ex117",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 kilo as k",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100k\") == 100000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:157"
+  },
+  {
+    "id": "L080-units.ex118",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 kilo as K",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100K\") == 100000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:168"
+  },
+  {
+    "id": "L080-units.ex119",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 kibi as ki",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100ki\") == 102400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:179"
+  },
+  {
+    "id": "L080-units.ex120",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 kibi as Ki",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100Ki\") == 102400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:190"
+  },
+  {
+    "id": "L080-units.ex121",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L038-arith",
+      "L039-rounding",
+      "L080-units"
+    ],
+    "note": "units_parse/100 milli as m",
+    "modules": [
+      "package test\n\np if {\n\tround(units.parse(\"100m\") * 1000) == 100\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:201"
+  },
+  {
+    "id": "L080-units.ex122",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 mega as M",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100M\") == 100000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:212"
+  },
+  {
+    "id": "L080-units.ex123",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 mebi as mi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100mi\") == 104857600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:223"
+  },
+  {
+    "id": "L080-units.ex124",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 mebi as Mi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100Mi\") == 104857600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:234"
+  },
+  {
+    "id": "L080-units.ex125",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 giga as g",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100g\") == 100000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:245"
+  },
+  {
+    "id": "L080-units.ex126",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 gibi as gi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100gi\") == 107374182400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:256"
+  },
+  {
+    "id": "L080-units.ex127",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 tera as t",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100t\") == 100000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:267"
+  },
+  {
+    "id": "L080-units.ex128",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 tera as T",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100T\") == 100000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:278"
+  },
+  {
+    "id": "L080-units.ex129",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 tebi as ti",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100ti\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:289"
+  },
+  {
+    "id": "L080-units.ex130",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 tebi as Ti",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100Ti\") == 109951162777600\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:300"
+  },
+  {
+    "id": "L080-units.ex131",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 peta as p",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100p\") == 100000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:311"
+  },
+  {
+    "id": "L080-units.ex132",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 peta as P",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100P\") == 100000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:322"
+  },
+  {
+    "id": "L080-units.ex133",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 pebi as pi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100pi\") == 112589990684262400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:333"
+  },
+  {
+    "id": "L080-units.ex134",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/100 pebi as Pi",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"100Pi\") == 112589990684262400\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:344"
+  },
+  {
+    "id": "L080-units.ex135",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 eta as e",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10e\") == 10000000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:355"
+  },
+  {
+    "id": "L080-units.ex136",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 eta as E",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10E\") == 10000000000000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:366"
+  },
+  {
+    "id": "L080-units.ex137",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 ebi as ei",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10ei\") == 11529215046068469760\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:377"
+  },
+  {
+    "id": "L080-units.ex138",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/10 ebi as Ei",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"10Ei\") == 11529215046068469760\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:388"
+  },
+  {
+    "id": "L080-units.ex139",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/1e10 lowercase scientific notation without unit",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"1e10\") == 10000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:399"
+  },
+  {
+    "id": "L080-units.ex140",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/3.2E4 uppercase scientific notation without unit",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"3.2E4\") == 32000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:410"
+  },
+  {
+    "id": "L080-units.ex141",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/2.5e3 mixed case scientific notation with K",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"2.5e3K\") == 2500000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:421"
+  },
+  {
+    "id": "L080-units.ex142",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/1e3M lowercase scientific notation with M",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"1e3M\") == 1000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:432"
+  },
+  {
+    "id": "L080-units.ex143",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/4E2G uppercase scientific notation with G",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"4E2G\") == 400000000000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:443"
+  },
+  {
+    "id": "L080-units.ex144",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/5e1Gi mixed case scientific notation with Gi",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"5e1Gi\") == 53687091200\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:454"
+  },
+  {
+    "id": "L080-units.ex145",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/1e-2 lowercase scientific notation with negative exponent",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"1e-2\") == 0.01\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:465"
+  },
+  {
+    "id": "L080-units.ex146",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/7.8E-1 uppercase scientific notation with negative exponent",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"7.8E-1\") == 0.78\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:476"
+  },
+  {
+    "id": "L080-units.ex147",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/6e3Mi mixed case scientific notation with binary Mi",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"6e3Mi\") == 6291456000\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:487"
+  },
+  {
+    "id": "L080-units.ex148",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L021-not",
+      "L080-units"
+    ],
+    "note": "units_parse/invalid notation with single E",
+    "modules": [
+      "package test\n\np if {\n  not units.parse(\"5E\") == 5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:498"
+  },
+  {
+    "id": "L080-units.ex149",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/number without exponent or unit",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"42\") == 42\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:509"
+  },
+  {
+    "id": "L080-units.ex150",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/negative number in scientific notation with unit",
+    "modules": [
+      "package test\n\np if {\n  units.parse(\"-3.5E2m\") == -0.35\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:520"
+  },
+  {
+    "id": "L080-units.ex151",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/large exponent within bound",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e30000\") > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:531"
+  },
+  {
+    "id": "L080-units.ex152",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/tiny value with long zero prefix accepted",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e-30000\") >= 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:542"
+  },
+  {
+    "id": "L080-units.ex153",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L061-sprintf",
+      "L080-units"
+    ],
+    "note": "units_parse/long low-exponent mantissa accepted",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(sprintf(\"1.%040000d\", [0])) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:553"
+  },
+  {
+    "id": "L080-units.ex154",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L080-units"
+    ],
+    "note": "units_parse/large exponent within bound with unit",
+    "modules": [
+      "package test\n\np if {\n\tunits.parse(\"1e30000K\") > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-parse-units.yaml:564"
+  },
+  {
+    "id": "L080-units.ex155",
+    "leaf": "L080-units",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L065-json-marshal",
+      "L080-units"
+    ],
+    "note": "units_parse/no decimal places for integers",
+    "modules": [
+      "package test\n\np if {\n\tjson.marshal(units.parse(\"1G\")) == json.marshal(1000000000)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/units/test-units-precision.yaml:3"
+  }
+]

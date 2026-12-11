@@ -1,0 +1,18 @@
+name: rego-verify
+
+on:
+  push:
+    branches: [verify-lane]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Full public-suite sweep over snapshot/
+        run: bash verify.sh

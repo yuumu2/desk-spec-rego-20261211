@@ -1,0 +1,737 @@
+[
+  {
+    "id": "L040-numbers-range.ex1",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L024-some-in",
+      "L040-numbers-range"
+    ],
+    "note": "aggregates/member+some containee is call",
+    "modules": [
+      "package test\n\np if {\n\tsome numbers.range(1, 1) in [[1]]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-membership.yaml:365"
+  },
+  {
+    "id": "L040-numbers-range.ex2",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L025-every",
+      "L040-numbers-range"
+    ],
+    "note": "every/domain is call",
+    "modules": [
+      "package test\n\np if {\n\tevery x in numbers.range(1, 10) { x >= 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/every/every.yaml:71"
+  },
+  {
+    "id": "L040-numbers-range.ex3",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/one",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnumbers.range(0, 0, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0256.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex4",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/ascending",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnumbers.range(-2, 3, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0257.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex5",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/descending",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnumbers.range(2, -3, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            1,
+            0,
+            -1,
+            -2,
+            -3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0258.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex6",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/descending (cheap optimization)",
+    "modules": [
+      "package generated\n\np := __local0__ if {\n\tnumbers.range(5, 2, __local1__)\n\t__local0__ = __local1__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            5,
+            4,
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0258.yaml:22"
+  },
+  {
+    "id": "L040-numbers-range.ex7",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/precision",
+    "modules": [
+      "package generated\n\np if {\n\tnumbers.range(49649733057, 49649733060, [49649733057, 49649733058, 49649733059, 49649733060])\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0259.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex8",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/error: floating-point number pos 1",
+    "modules": [
+      "package generated\n\np if {\n\tnumbers.range(3.14, 4)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "numbers.range: operand 1 must be integer number but got floating-point number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0260.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex9",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/error: floating-point number pos 2",
+    "modules": [
+      "package generated\n\np if {\n\tnumbers.range(3, 3.14)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_type_error",
+        "contains": "numbers.range: operand 2 must be integer number but got floating-point number"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-0261.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex10",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrange/issue 7269",
+    "modules": [
+      "package test\n\np if numbers.range(0, 1)\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrange/test-numbersrange-issue-7269.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex11",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/ascending",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(0, 10, 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:3"
+  },
+  {
+    "id": "L040-numbers-range.ex12",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/descending",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(0, -10, 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0,
+            -2,
+            -4,
+            -6,
+            -8,
+            -10
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:20"
+  },
+  {
+    "id": "L040-numbers-range.ex13",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/descending (cheap optimization)",
+    "modules": [
+      "package test\n\np = num if {\n  num := numbers.range_step(10, 3, 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            10,
+            8,
+            6,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:37"
+  },
+  {
+    "id": "L040-numbers-range.ex14",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/negative",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(0, 10, -2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "numbers.range_step: step must be a positive integer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:52"
+  },
+  {
+    "id": "L040-numbers-range.ex15",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/memoryexample",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(1024, 4096, 1024)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1024,
+            2048,
+            3072,
+            4096
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:64"
+  },
+  {
+    "id": "L040-numbers-range.ex16",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/equal",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(2, 2, 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:79"
+  },
+  {
+    "id": "L040-numbers-range.ex17",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/notinrange",
+    "modules": [
+      "package test\n\np := num if {\n\tnum := numbers.range_step(2, 5, 2)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:91"
+  },
+  {
+    "id": "L040-numbers-range.ex18",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L040-numbers-range"
+    ],
+    "note": "numbersrangestep/big int step",
+    "modules": [
+      "package test\n\np := num if {\n  num := numbers.range_step(0, 10, 99999999999999999999)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            0
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/numbersrangestep/test-numbersrangestep.yaml:104"
+  },
+  {
+    "id": "L040-numbers-range.ex19",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L018-ref-heads",
+      "L019-virtual-docs",
+      "L024-some-in",
+      "L040-numbers-range"
+    ],
+    "note": "refheads/mixed example, multiple rules",
+    "modules": [
+      "package test\n\na.b.c := \"d\"\n\na.b.e := \"f\"\n\na.b.g contains x if some x in numbers.range(1, 3)\n\na.b.h[x] := 1 if x := \"one\"\n"
+    ],
+    "query": "data.test.a.b = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "c": "d",
+            "e": "f",
+            "g": [
+              1,
+              2,
+              3
+            ],
+            "h": {
+              "one": 1
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:183"
+  },
+  {
+    "id": "L040-numbers-range.ex20",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L013-unify",
+      "L015-compare",
+      "L018-ref-heads",
+      "L024-some-in",
+      "L038-arith",
+      "L040-numbers-range"
+    ],
+    "note": "refheads/many-vars",
+    "modules": [
+      "package test\n\np[a][b][c][d][e] if {\n\tsome a in numbers.range(1, 5)\n\tsome b in numbers.range(1, 5)\n\tsome c in numbers.range(1, 5)\n\tsome d in numbers.range(1, 5)\n\tsome e in numbers.range(1, 5)\n\t(((a + b) + c) + d) + e == 24\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "4": {
+              "5": {
+                "5": {
+                  "5": {
+                    "5": true
+                  }
+                }
+              }
+            },
+            "5": {
+              "4": {
+                "5": {
+                  "5": {
+                    "5": true
+                  }
+                }
+              },
+              "5": {
+                "4": {
+                  "5": {
+                    "5": true
+                  }
+                },
+                "5": {
+                  "4": {
+                    "5": true
+                  },
+                  "5": {
+                    "4": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:321"
+  },
+  {
+    "id": "L040-numbers-range.ex21",
+    "leaf": "L040-numbers-range",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare",
+      "L024-some-in",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L040-numbers-range"
+    ],
+    "note": "withkeyword/function: indirect call, arity 1, replacement is local variable via scan",
+    "modules": [
+      "package test\nf(1) = 2\np if {\n  some v in numbers.range(1, 10)\n  q with f as v\n}\nq if r\nr if f(1) == 10\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-function-mock.yaml:179"
+  }
+]

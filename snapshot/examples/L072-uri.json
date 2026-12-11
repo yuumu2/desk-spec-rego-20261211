@@ -1,0 +1,751 @@
+[
+  {
+    "id": "L072-uri.ex1",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse full url",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com:8080/api?q=1#top\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "port": "8080",
+            "path": "/api",
+            "raw_path": "/api",
+            "raw_query": "q=1",
+            "fragment": "top"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:3"
+  },
+  {
+    "id": "L072-uri.ex2",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse without port",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com/path\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/path",
+            "raw_path": "/path"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:20"
+  },
+  {
+    "id": "L072-uri.ex3",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse without query or fragment",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com:443/path\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "port": "443",
+            "path": "/path",
+            "raw_path": "/path"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:34"
+  },
+  {
+    "id": "L072-uri.ex4",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse without path",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com?q=1#frag\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "raw_query": "q=1",
+            "fragment": "frag"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:49"
+  },
+  {
+    "id": "L072-uri.ex5",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse ipv6 hostname",
+    "modules": [
+      "package test\n\np := uri.parse(\"http://[::1]:8080/path\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "http",
+            "hostname": "::1",
+            "port": "8080",
+            "path": "/path",
+            "raw_path": "/path"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:63"
+  },
+  {
+    "id": "L072-uri.ex6",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse percent-encoded path",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com/path%2Fwith%2Fslashes\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/path/with/slashes",
+            "raw_path": "/path%2Fwith%2Fslashes"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:78"
+  },
+  {
+    "id": "L072-uri.ex7",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse plain path raw_path matches path",
+    "modules": [
+      "package test\n\np := uri.parse(\"https://example.com/plain/path\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/plain/path",
+            "raw_path": "/plain/path"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:92"
+  },
+  {
+    "id": "L072-uri.ex8",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse empty string",
+    "modules": [
+      "package test\n\np := uri.parse(\"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {}
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:106"
+  },
+  {
+    "id": "L072-uri.ex9",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse mailto uri",
+    "modules": [
+      "package test\n\np := uri.parse(\"mailto:user@example.com\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "mailto"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0001.yaml:116"
+  },
+  {
+    "id": "L072-uri.ex10",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid true",
+    "modules": [
+      "package test\n\np := uri.is_valid(\"https://example.com/path?q=1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0002.yaml:3"
+  },
+  {
+    "id": "L072-uri.ex11",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid empty string",
+    "modules": [
+      "package test\n\np := uri.is_valid(\"\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0002.yaml:13"
+  },
+  {
+    "id": "L072-uri.ex12",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid invalid",
+    "modules": [
+      "package test\n\np := uri.is_valid(\"http://[invalid\")\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0002.yaml:23"
+  },
+  {
+    "id": "L072-uri.ex13",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid percent-encoded ascii in host",
+    "modules": [],
+    "query": "uri.is_valid(\"http://exa%6dple.com/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:8"
+  },
+  {
+    "id": "L072-uri.ex14",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse percent-encoded ascii in host",
+    "modules": [],
+    "query": "uri.parse(\"http://exa%6dple.com/\", x)",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "uri.parse: parse \"http://exa%6dple.com/\": invalid URL escape \"%6d\""
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:12"
+  },
+  {
+    "id": "L072-uri.ex15",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid invalid userinfo",
+    "modules": [],
+    "query": "uri.is_valid(\"http://a<b@example.com/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:19"
+  },
+  {
+    "id": "L072-uri.ex16",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid space in userinfo",
+    "modules": [],
+    "query": "uri.is_valid(\"http://user name@example.com/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:23"
+  },
+  {
+    "id": "L072-uri.ex17",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse invalid userinfo",
+    "modules": [],
+    "query": "uri.parse(\"http://a<b@example.com/\", x)",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "uri.parse: parse \"http://a<b@example.com/\": net/url: invalid userinfo"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:27"
+  },
+  {
+    "id": "L072-uri.ex18",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid non-ascii digits in port",
+    "modules": [],
+    "query": "uri.is_valid(\"http://example.com:٣٤/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:37"
+  },
+  {
+    "id": "L072-uri.ex19",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse non-ascii digits in port",
+    "modules": [],
+    "query": "uri.parse(\"http://example.com:٣٤/\", x)",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "uri.parse: parse \"http://example.com:٣٤/\": invalid port \":٣٤\" after host"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:41"
+  },
+  {
+    "id": "L072-uri.ex20",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/is_valid unmatched bracket in reg-name host",
+    "modules": [],
+    "query": "uri.is_valid(\"http://foo]bar/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:50"
+  },
+  {
+    "id": "L072-uri.ex21",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse unmatched bracket in reg-name host",
+    "modules": [],
+    "query": "uri.parse(\"http://foo]bar/\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "http",
+            "hostname": "foo]bar",
+            "path": "/",
+            "raw_path": "/"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:54"
+  },
+  {
+    "id": "L072-uri.ex22",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse escaped exclamation in path",
+    "modules": [],
+    "query": "uri.parse(\"https://example.com/a%21b\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/a!b",
+            "raw_path": "/a!b"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:69"
+  },
+  {
+    "id": "L072-uri.ex23",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse escaped apostrophe in path",
+    "modules": [],
+    "query": "uri.parse(\"https://example.com/a%27b\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/a'b",
+            "raw_path": "/a'b"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:77"
+  },
+  {
+    "id": "L072-uri.ex24",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse escaped asterisk in path",
+    "modules": [],
+    "query": "uri.parse(\"https://example.com/a%2Ab\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/a*b",
+            "raw_path": "/a*b"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:85"
+  },
+  {
+    "id": "L072-uri.ex25",
+    "leaf": "L072-uri",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L072-uri"
+    ],
+    "note": "uribuiltins/parse escaped parentheses in path",
+    "modules": [],
+    "query": "uri.parse(\"https://example.com/a%28b%29\", x)",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "scheme": "https",
+            "hostname": "example.com",
+            "path": "/a(b)",
+            "raw_path": "/a(b)"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/uribuiltins/test-uribuiltins-0003.yaml:93"
+  }
+]

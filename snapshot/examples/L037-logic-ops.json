@@ -1,0 +1,4608 @@
+[
+  {
+    "id": "L037-logic-ops.ex1",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "lookups in an or reach the rule from any of the collections",
+    "modules": [
+      "package indexing\n\nimport future.keywords.or\n\na contains \"dev-or-ops\" if {\n\t{data.groups.devs.members[input.subject]} or {data.groups.ops.members[input.subject]}\n}\n\na contains \"admins\" if data.groups.admins.members[input.subject]\n"
+    ],
+    "query": "data.indexing.a = x",
+    "data": "{\"groups\":{\"devs\":{\"members\":{\"alice\":true}},\"ops\":{\"members\":{\"bob\":true}},\"admins\":{\"members\":{\"bob\":true}}}}",
+    "input": "{\"subject\": \"bob\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "admins",
+            "dev-or-ops"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/data-collection-membership.yaml:162"
+  },
+  {
+    "id": "L037-logic-ops.ex2",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: both operands true",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  true and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex3",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: lhs false",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  false and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:15"
+  },
+  {
+    "id": "L037-logic-ops.ex4",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: rhs false",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  true and false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:26"
+  },
+  {
+    "id": "L037-logic-ops.ex5",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: both false",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  false and false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:37"
+  },
+  {
+    "id": "L037-logic-ops.ex6",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: both succeed via input",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.x > 0 and input.y > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:48"
+  },
+  {
+    "id": "L037-logic-ops.ex7",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: lhs undefined ref",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.missing and input.y > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:63"
+  },
+  {
+    "id": "L037-logic-ops.ex8",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: rhs undefined ref",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.x > 0 and input.missing\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:76"
+  },
+  {
+    "id": "L037-logic-ops.ex9",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: virtual rule refs on both sides",
+    "modules": [
+      "package test\nimport future.keywords.and\n\nq if input.x > 0\nr if input.y > 0\n\np if {\n  data.test.q and data.test.r\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:89"
+  },
+  {
+    "id": "L037-logic-ops.ex10",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: virtual rule ref, rhs fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\nq if input.x > 0\nr if input.y > 0\n\np if {\n  data.test.q and data.test.r\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:107"
+  },
+  {
+    "id": "L037-logic-ops.ex11",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: dotted data refs both defined",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  data.cfg.foo and data.cfg.bar\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"cfg\":{\"foo\":true,\"bar\":true}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:124"
+  },
+  {
+    "id": "L037-logic-ops.ex12",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/basic: indexed data refs",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  data.cfg.flags[\"a\"] and data.cfg.flags[\"b\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"cfg\":{\"flags\":{\"a\":true,\"b\":true}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_basic.yaml:140"
+  },
+  {
+    "id": "L037-logic-ops.ex13",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: explicit lhs, implicit rhs",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := 1; a > 0 } and input.y == 2\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex14",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: implicit lhs, explicit rhs",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.y == 2 and { a := 1; a > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:17"
+  },
+  {
+    "id": "L037-logic-ops.ex15",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: both explicit",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := 1; a > 0 } and { b := 2; b > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:31"
+  },
+  {
+    "id": "L037-logic-ops.ex16",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: multi-expr operand body",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := input.a; a > 0; a < 10 } and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:43"
+  },
+  {
+    "id": "L037-logic-ops.ex17",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: multi-expr operand body fails on second expr",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := input.a; a > 0; a < 10 } and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":100}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:57"
+  },
+  {
+    "id": "L037-logic-ops.ex18",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: each operand has its own scope",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a = 1; a > 0 } and { a = -1; a < 0 }\n  { b := 1; b > 0 } and { b := -1; b < 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:70"
+  },
+  {
+    "id": "L037-logic-ops.ex19",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/and/explicit-body: some-binding inside operand body",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { some n in input.xs; n > 0 } and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,0,5]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/and_explicit_body.yaml:83"
+  },
+  {
+    "id": "L037-logic-ops.ex20",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a and b and c, all true",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.a and input.b and input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":true,\"c\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex21",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a and b and c, middle false",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.a and input.b and input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":true}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:19"
+  },
+  {
+    "id": "L037-logic-ops.ex22",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a or b or c, only middle true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.a or input.b or input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:34"
+  },
+  {
+    "id": "L037-logic-ops.ex23",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a or b or c, all false",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.a or input.b or input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":false,\"c\":false}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:50"
+  },
+  {
+    "id": "L037-logic-ops.ex24",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a and b or c and d, right side wins",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  # parses as (a and b) or (c and d)\n  input.a and input.b or input.c and input.d\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":true,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:65"
+  },
+  {
+    "id": "L037-logic-ops.ex25",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: a or b and c or d, b-and-c is the only true conjunct",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  # parses as: a or (b and c) or d\n  input.a or input.b and input.c or input.d\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":true,\"d\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:84"
+  },
+  {
+    "id": "L037-logic-ops.ex26",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: deeply nested explicit bodies",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  { input.a and { input.b or input.c } } and { input.d or { input.e and input.f } }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":true,\"d\":false,\"e\":true,\"f\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:103"
+  },
+  {
+    "id": "L037-logic-ops.ex27",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: explicit bodies with locals at both ends of and-chain",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := input.a; a > 0 } and input.b and { c := input.c; c > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":1,\"b\":true,\"c\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:123"
+  },
+  {
+    "id": "L037-logic-ops.ex28",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/chained: explicit bodies with locals at both ends of or-chain",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := input.a; a > 0 } or input.b or { c := input.c; c > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":0,\"b\":false,\"c\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/chained.yaml:139"
+  },
+  {
+    "id": "L037-logic-ops.ex29",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/comprehension: array, and as filter",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# One entry per x where both operands succeed.\np := [x |\n  x := input.xs[_]\n  x > 0 and x < 10\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,5,12,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            5,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex30",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/comprehension: array, or as filter",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [x |\n  x := input.xs[_]\n  x < 0 or x > 10\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,5,12,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            -1,
+            12
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:19"
+  },
+  {
+    "id": "L037-logic-ops.ex31",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L027-set-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/comprehension: set with and (dedup)",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# Set semantics dedupe even if multiple iterations match.\np := {x |\n  x := input.xs[_]\n  x > 0 and x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,1,2,2,3,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:34"
+  },
+  {
+    "id": "L037-logic-ops.ex32",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L028-object-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/comprehension: object with or",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := {k: v |\n  v := input[k]\n  v > 0 or v < -10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":5,\"b\":0,\"c\":-20,\"d\":-1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": 5,
+            "c": -20
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:51"
+  },
+  {
+    "id": "L037-logic-ops.ex33",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/comprehension: nested comprehension with and",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := [r |\n  xs := input.matrix[_]\n  r := [n |\n    n := xs[_]\n    n > 0 and n < 10\n  ]\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"matrix\":[[1,-2,5],[12,3,-4]]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            [
+              1,
+              5
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/comprehension.yaml:71"
+  },
+  {
+    "id": "L037-logic-ops.ex34",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/default: default returns when or body fails",
+    "modules": [
+      "package test\nimport future.keywords.or\n\ndefault p := false\n\np if input.x > 0 or input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex35",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/default: default skipped when or body succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\ndefault p := false\n\np if input.x > 0 or input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:18"
+  },
+  {
+    "id": "L037-logic-ops.ex36",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/default: default returns when and body fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\ndefault p := \"fallback\"\n\np := \"ok\" if input.x > 0 and input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "fallback"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:33"
+  },
+  {
+    "id": "L037-logic-ops.ex37",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L017-else",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/else: else fires when and body fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := \"ok\" if input.x > 0 and input.y > 0\n  else := \"fallback\"\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "fallback"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:48"
+  },
+  {
+    "id": "L037-logic-ops.ex38",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L017-else",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/else: else skipped when or body succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := \"ok\" if input.x > 0 or input.y > 0\n  else := \"fallback\"\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "ok"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:62"
+  },
+  {
+    "id": "L037-logic-ops.ex39",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L017-else",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/else: chained else with or in primary branch",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := \"primary\" if input.role == \"admin\" or input.role == \"superuser\"\n  else := \"secondary\"\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"role\":\"guest\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "secondary"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/default_and_else.yaml:76"
+  },
+  {
+    "id": "L037-logic-ops.ex40",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: and inside every body, all succeed",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  every n in input.xs {\n    n > 0 and n < 10\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex41",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: and inside every body, one fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  every n in input.xs {\n    n > 0 and n < 10\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,100]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:19"
+  },
+  {
+    "id": "L037-logic-ops.ex42",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: or inside every body, all match at least one branch",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  every n in input.xs {\n    n < 0 or n > 0\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-3,1,5]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:34"
+  },
+  {
+    "id": "L037-logic-ops.ex43",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: or inside every body, one matches neither branch",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  every n in input.xs {\n    n < 0 or n > 0\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-3,0,5]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:50"
+  },
+  {
+    "id": "L037-logic-ops.ex44",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: not (or) inside every body",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  every n in input.xs {\n    not { n < 0 or n > 10 }\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[0,5,9]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:65"
+  },
+  {
+    "id": "L037-logic-ops.ex45",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L025-every",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/every: scoped local var inside operand body",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  every n in input.xs {\n    { m := n; m > 0 } and n < 10\n  }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/every.yaml:82"
+  },
+  {
+    "id": "L037-logic-ops.ex46",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: a and (b or c) short-circuits when a is false",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.a and (input.b or input.c)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":false,\"c\":true}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex47",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: no parens, a and b or c",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.a and input.b or input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:19"
+  },
+  {
+    "id": "L037-logic-ops.ex48",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: a and (b or c)",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.a and (input.b or input.c)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":true,\"c\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:36"
+  },
+  {
+    "id": "L037-logic-ops.ex49",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a or b) and c",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  (input.a or input.b) and input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:54"
+  },
+  {
+    "id": "L037-logic-ops.ex50",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a or b) and c, short-circuit",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  (input.a or input.b) and input.c\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":true,\"c\":false}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:71"
+  },
+  {
+    "id": "L037-logic-ops.ex51",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a or b) and (c or d) parity with braces",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  (input.a or input.b) and (input.c or input.d)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":false,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:88"
+  },
+  {
+    "id": "L037-logic-ops.ex52",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: { a or b } and { c or d } parity with parens",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  { input.a or input.b } and { input.c or input.d }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":false,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:106"
+  },
+  {
+    "id": "L037-logic-ops.ex53",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a and (b or c)) and d",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  (input.a and (input.b or input.c)) and input.d\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":true,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:125"
+  },
+  {
+    "id": "L037-logic-ops.ex54",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: redundant parens (((a or b)))",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  (((input.a or input.b)))\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:144"
+  },
+  {
+    "id": "L037-logic-ops.ex55",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: not (a or b), neither true",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not (input.a or input.b)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:160"
+  },
+  {
+    "id": "L037-logic-ops.ex56",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: not (a or b), one true",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not (input.a or input.b)\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:176"
+  },
+  {
+    "id": "L037-logic-ops.ex57",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a with ...) and b, with scoped to operand",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  (input.x < 2 with input.x as 1) and input.x == 5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:192"
+  },
+  {
+    "id": "L037-logic-ops.ex58",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/grouping: (a or b with ...) binds with to whole group",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  (input.x > 0 or input.y > 0 with input as {\"x\": 0, \"y\": 1})\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/grouping.yaml:207"
+  },
+  {
+    "id": "L037-logic-ops.ex59",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: and",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { some n in [1, 2, 3]; n > 0 } and true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:4"
+  },
+  {
+    "id": "L037-logic-ops.ex60",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: and lhs would yield multiple successes, comprehension emits once",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := [1 |\n  { some n in [1, 2, 3]; n > 0 } and true\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:16"
+  },
+  {
+    "id": "L037-logic-ops.ex61",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: and rhs would yield multiple successes, comprehension emits once",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := [1 |\n  true and { some n in [1, 2, 3]; n > 0 }\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:28"
+  },
+  {
+    "id": "L037-logic-ops.ex62",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: and lhs+rhs would yield multiple successes, comprehension emits once",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := [1 |\n  { some n in [1, 2, 3]; n > 0 } and { some n in [4, 5, 6]; n > 0 }\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:40"
+  },
+  {
+    "id": "L037-logic-ops.ex63",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: or lhs would yield multiple successes, comprehension emits once",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [1 |\n  { some n in [1, 2, 3]; n > 0 } or false\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:52"
+  },
+  {
+    "id": "L037-logic-ops.ex64",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: or rhs would yield multiple successes, comprehension emits once",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [1 |\n  false or { some n in [1, 2, 3]; n > 0 }\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:64"
+  },
+  {
+    "id": "L037-logic-ops.ex65",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: enumeration inside operand body, no fail-and-retry",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# Only one needs to succeed\np := [1 |\n  { some n in [-1, 2, 3, 4]; n == 2 } and true\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:76"
+  },
+  {
+    "id": "L037-logic-ops.ex66",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: enumeration inside operand body, all fail",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# All fail\np := [1 |\n  { some n in [-1, 2, 3, 4]; n == 42 } and true\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": []
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:89"
+  },
+  {
+    "id": "L037-logic-ops.ex67",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: not around or with iteration",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\n# not body iterates xs; succeeds iff NO element satisfies either branch\np if {\n  not { some n in input.xs; n < 0 or n > 100 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[0,5,99]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:102"
+  },
+  {
+    "id": "L037-logic-ops.ex68",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: not around or with iteration, one element matches",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not { some n in input.xs; n < 0 or n > 100 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[0,5,200]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:118"
+  },
+  {
+    "id": "L037-logic-ops.ex69",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: not around and with iteration",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.not\n\n# Succeeds iff no n in xs is both >0 and <10\np if {\n  not { some n in input.xs; n > 0 and n < 10 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,0,20]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:132"
+  },
+  {
+    "id": "L037-logic-ops.ex70",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/iteration: not around and with iteration, one element matches",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.not\n\np if {\n  not { some n in input.xs; n > 0 and n < 10 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,0,5]}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/iteration.yaml:148"
+  },
+  {
+    "id": "L037-logic-ops.ex71",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/local_collision: same name in both and-operand bodies",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { a := 1; a > 0 } and { a := 2; a > 1 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/local_collision.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex72",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/local_collision: same name in both or-operand bodies",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := 0; a > 0 } or { a := 5; a > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/local_collision.yaml:15"
+  },
+  {
+    "id": "L037-logic-ops.ex73",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/local_collision: same name across and-body and outer scope",
+    "modules": [
+      "package test\nimport future.keywords.and\n\n# outer `a` must not leak into the operand body and vice-versa.\np if {\n  a := -100\n  { a := 1; a > 0 } and { a := 2; a > 1 }\n  a == -100\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/local_collision.yaml:27"
+  },
+  {
+    "id": "L037-logic-ops.ex74",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/local_collision: same `some` iter name in both operand bodies",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { some n in [1, 2, 3]; n > 2 } and { some n in [10, 20, 30]; n > 20 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/local_collision.yaml:42"
+  },
+  {
+    "id": "L037-logic-ops.ex75",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/local_collision: nested explicit body re-uses same name",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  { a := 1; a > 0 } and { { a := 2; a > 1 } or { a := 3; a > 5 } }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/local_collision.yaml:54"
+  },
+  {
+    "id": "L037-logic-ops.ex76",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {x and y}, de Morgan equivalent",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.not\n\np if {\n  not { input.x and input.y }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex77",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {x and y}, both true",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.not\n\np if {\n  not { input.x and input.y }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":true}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:19"
+  },
+  {
+    "id": "L037-logic-ops.ex78",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {x or y}, neither true",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not { input.x or input.y }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":false,\"y\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:34"
+  },
+  {
+    "id": "L037-logic-ops.ex79",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {x or y}, one true",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not { input.x or input.y }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":false,\"y\":true}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:50"
+  },
+  {
+    "id": "L037-logic-ops.ex80",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not x and not y, inner negation",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  not input.x and not input.y\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":false,\"y\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:65"
+  },
+  {
+    "id": "L037-logic-ops.ex81",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not x or not y, inner negation",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  not input.x or not input.y\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":false,\"y\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:80"
+  },
+  {
+    "id": "L037-logic-ops.ex82",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {not x or not y}, double negation",
+    "modules": [
+      "package test\nimport future.keywords.or\nimport future.keywords.not\n\np if {\n  not {not input.x or not input.y}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:95"
+  },
+  {
+    "id": "L037-logic-ops.ex83",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/negation: not {x and not y}, mixed",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.not\n\np if {\n  not {input.x and not input.y}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/negation.yaml:111"
+  },
+  {
+    "id": "L037-logic-ops.ex84",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/nesting: explicit {a or b} and {c or d}, all true",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  { input.a or input.b } and { input.c or input.d }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":false,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/nesting.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex85",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/nesting: explicit {a or b} and {c or d}, one branch fails",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  { input.a or input.b } and { input.c or input.d }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":false,\"c\":true,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/nesting.yaml:21"
+  },
+  {
+    "id": "L037-logic-ops.ex86",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/nesting: a or {b and {c or d}}, three-deep",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.a or { input.b and { input.c or input.d } }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true,\"c\":false,\"d\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/nesting.yaml:38"
+  },
+  {
+    "id": "L037-logic-ops.ex87",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/nesting: a or {b and {c or d}}, top-level lhs short-circuits",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.a or { input.b and { input.c or input.d } }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false,\"c\":false,\"d\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/nesting.yaml:56"
+  },
+  {
+    "id": "L037-logic-ops.ex88",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/nesting: x and {y or {z and w}}, mixed",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\np if {\n  input.x and { input.y or { input.z and input.w } }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":false,\"z\":true,\"w\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/nesting.yaml:74"
+  },
+  {
+    "id": "L037-logic-ops.ex89",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: lhs true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  true or false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex90",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: rhs true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  false or true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:15"
+  },
+  {
+    "id": "L037-logic-ops.ex91",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: both true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  true or true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:27"
+  },
+  {
+    "id": "L037-logic-ops.ex92",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: both false",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  false or false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:39"
+  },
+  {
+    "id": "L037-logic-ops.ex93",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: lhs succeeds via input",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.role == \"admin\" or input.role == \"user\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"role\":\"admin\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:50"
+  },
+  {
+    "id": "L037-logic-ops.ex94",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: rhs succeeds via input",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.role == \"admin\" or input.role == \"user\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"role\":\"user\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:64"
+  },
+  {
+    "id": "L037-logic-ops.ex95",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: neither side succeeds via input",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.role == \"admin\" or input.role == \"user\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"role\":\"guest\"}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:78"
+  },
+  {
+    "id": "L037-logic-ops.ex96",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: lhs undefined ref, rhs true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.missing or true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:91"
+  },
+  {
+    "id": "L037-logic-ops.ex97",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: virtual rule refs, lhs succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\nq if input.x > 0\nr if input.y > 0\n\np if {\n  data.test.q or data.test.r\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:103"
+  },
+  {
+    "id": "L037-logic-ops.ex98",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: virtual rule refs, rhs succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\nq if input.x > 0\nr if input.y > 0\n\np if {\n  data.test.q or data.test.r\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":1}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:121"
+  },
+  {
+    "id": "L037-logic-ops.ex99",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: virtual rule refs, neither succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\nq if input.x > 0\nr if input.y > 0\n\np if {\n  data.test.q or data.test.r\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:139"
+  },
+  {
+    "id": "L037-logic-ops.ex100",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: dotted data refs, only one defined",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  data.cfg.foo or data.cfg.bar\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"cfg\":{\"bar\":true}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:156"
+  },
+  {
+    "id": "L037-logic-ops.ex101",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/basic: indexed data refs",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  data.cfg.flags[\"a\"] or data.cfg.flags[\"b\"]\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"cfg\":{\"flags\":{\"a\":false,\"b\":true}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_basic.yaml:171"
+  },
+  {
+    "id": "L037-logic-ops.ex102",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: explicit lhs, implicit rhs",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := 0; a > 0 } or input.y == 2\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex103",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: implicit lhs, explicit rhs",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.y == 2 or { a := 1; a > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:17"
+  },
+  {
+    "id": "L037-logic-ops.ex104",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: both explicit, lhs succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := 1; a > 0 } or { b := 0; b > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:31"
+  },
+  {
+    "id": "L037-logic-ops.ex105",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: both explicit, rhs succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := 0; a > 0 } or { b := 1; b > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:43"
+  },
+  {
+    "id": "L037-logic-ops.ex106",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: both explicit, both fail",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := 0; a > 0 } or { b := 0; b > 0 }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:55"
+  },
+  {
+    "id": "L037-logic-ops.ex107",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: multi-expr operand body",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { a := input.a; a > 0; a < 10 } or true\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:66"
+  },
+  {
+    "id": "L037-logic-ops.ex108",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/explicit-body: some-binding inside operand body",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  { some n in input.xs; n > 0 } or false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[-1,0,5]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_explicit_body.yaml:78"
+  },
+  {
+    "id": "L037-logic-ops.ex109",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/short-circuit: lhs fails, rhs evaluates and succeeds",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.x > 0 or input.y > 0\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":1}",
+    "strict": true,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_short_circuit.yaml:36"
+  },
+  {
+    "id": "L037-logic-ops.ex110",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/single-result: both operands succeed contributes one element",
+    "modules": [
+      "package test\nimport future.keywords.or\n\n# Comprehension makes cardinality observable: a broken `or` that ran\n# both operands and emitted two outer successes would yield [1, 1].\np := [1 |\n  true or true\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_single_result.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex111",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/single-result: nested or, all branches succeed contributes one element",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [1 |\n  { true or true } or { true or true }\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_single_result.yaml:17"
+  },
+  {
+    "id": "L037-logic-ops.ex112",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L026-array-compr",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/or/single-result: inside iterating comprehension, one entry per outer binding",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := [i |\n  i := input.xs[_]\n  i > 0 or i != 0 # if lhs/rhs both contributed a result, we'd get duplicates in the array\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"xs\":[1,2,3]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/or_single_result.yaml:29"
+  },
+  {
+    "id": "L037-logic-ops.ex113",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/precedence: `not x or y` parses as `(not x) or y`",
+    "modules": [
+      "package test\nimport future.keywords.or\n\n# x=true, y=true:\n# `(not x) or y` = false or true = true -> p=true\n# `not (x or y)` = not true = false -> undefined\np if {\n  not input.x or input.y\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/precedence.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex114",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/precedence: `x or y and z` parses as `x or (y and z)`",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\n# x=true, y=false, z=false:\n# `x or (y and z)` = true or _ = true -> p=true (short-circuit)\n# `(x or y) and z` = (true or false) and false = false -> undefined\np if {\n  input.x or input.y and input.z\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":false,\"z\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/precedence.yaml:21"
+  },
+  {
+    "id": "L037-logic-ops.ex115",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/precedence: `x and y or z and w` parses as `(x and y) or (z and w)`",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\n# x=false, y=true, z=true, w=true:\n# `(x and y) or (z and w)` = false or true = true -> p=true\n# `x and (y or z) and w`   = false and ... = false -> undefined\np if {\n  input.x and input.y or input.z and input.w\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":false,\"y\":true,\"z\":true,\"w\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/precedence.yaml:41"
+  },
+  {
+    "id": "L037-logic-ops.ex116",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/precedence: `not x and not y or z` parses as `((not x) and (not y)) or z`",
+    "modules": [
+      "package test\nimport future.keywords.and\nimport future.keywords.or\n\n# x=true, y=true, z=true:\n# `((not x) and (not y)) or z` = (false and false) or true = true -> p=true\n# `not x and not (y or z)`     = false and not true = false -> undefined\np if {\n  not input.x and not input.y or input.z\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":true,\"y\":true,\"z\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/precedence.yaml:62"
+  },
+  {
+    "id": "L037-logic-ops.ex117",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: and, both operands true",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  input.a and input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex118",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: and, rhs false",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  input.a and input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:18"
+  },
+  {
+    "id": "L037-logic-ops.ex119",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: or, rhs true",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  input.a or input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:32"
+  },
+  {
+    "id": "L037-logic-ops.ex120",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: or, both false",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  input.a or input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:47"
+  },
+  {
+    "id": "L037-logic-ops.ex121",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: not {x and y}",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  not { input.a and input.b }\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:61"
+  },
+  {
+    "id": "L037-logic-ops.ex122",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: rego.v1 also imported",
+    "modules": [
+      "package test\nimport rego.v1\nimport rego.v2\n\np if {\n  input.a or input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":false,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:76"
+  },
+  {
+    "id": "L037-logic-ops.ex123",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: future.keywords.and also imported",
+    "modules": [
+      "package test\nimport rego.v2\nimport future.keywords.and\n\np if {\n  input.a and input.b\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"a\":true,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:92"
+  },
+  {
+    "id": "L037-logic-ops.ex124",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L016-imports",
+      "L019-virtual-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rego_v2_import: import is per module",
+    "modules": [
+      "package test\nimport rego.v2\n\np if {\n  input.a or input.b\n}\n",
+      "package test\n\nq := or if {\n  or := 1\n}\n"
+    ],
+    "query": "data.test = x",
+    "input": "{\"a\":false,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "p": true,
+            "q": 1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rego_v2_import.yaml:108"
+  },
+  {
+    "id": "L037-logic-ops.ex125",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: and under if-head, both true",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if input.x > 0 and input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex126",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: and under if-head, lhs false",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if input.x > 0 and input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:16"
+  },
+  {
+    "id": "L037-logic-ops.ex127",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: or under if-head, lhs true",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if input.x > 0 or input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:28"
+  },
+  {
+    "id": "L037-logic-ops.ex128",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: or under if-head, both false",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if input.x > 0 or input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":0}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:41"
+  },
+  {
+    "id": "L037-logic-ops.ex129",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: and under assignment head",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np := 1 if input.x > 0 and input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":1,\"y\":2}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:53"
+  },
+  {
+    "id": "L037-logic-ops.ex130",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: or under assignment head",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np := \"matched\" if input.x > 0 or input.y > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":0,\"y\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "matched"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:66"
+  },
+  {
+    "id": "L037-logic-ops.ex131",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: and in function body",
+    "modules": [
+      "package test\nimport future.keywords.and\n\nin_range(n) if n > 0 and n < 10\n\np if in_range(5)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:79"
+  },
+  {
+    "id": "L037-logic-ops.ex132",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: and in function body, fails",
+    "modules": [
+      "package test\nimport future.keywords.and\n\nin_range(n) if n > 0 and n < 10\n\np if in_range(42)\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:91"
+  },
+  {
+    "id": "L037-logic-ops.ex133",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/rule_head: or in function body",
+    "modules": [
+      "package test\nimport future.keywords.or\n\nboundary(n) if n < 1 or n > 99\n\np if boundary(input.n)\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"n\":100}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/rule_head.yaml:102"
+  },
+  {
+    "id": "L037-logic-ops.ex134",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/with: outer with on and propagates to both operand bodies",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  input.x > 0 and input.y > 0 with input as {\"x\": 1, \"y\": 2}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/with_modifier.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex135",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/with: with on lhs only, scoped to lhs",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { input.x < 2 with input.x as 1 } and input.x == 5\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/with_modifier.yaml:15"
+  },
+  {
+    "id": "L037-logic-ops.ex136",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/with: with on lhs only, scoped to lhs, but falls through to called scope",
+    "modules": [
+      "package test\nimport future.keywords.and\n\np if {\n  { q with input.x as 1 } and input.x == 5\n}\n\nq if {\n  input.x < 2\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{\"x\":5}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/with_modifier.yaml:29"
+  },
+  {
+    "id": "L037-logic-ops.ex137",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L029-with-docs",
+      "L037-logic-ops"
+    ],
+    "note": "logic_op/with: outer with on or, both operands see modified input",
+    "modules": [
+      "package test\nimport future.keywords.or\n\np if {\n  input.x > 0 or input.y > 0 with input as {\"x\": 0, \"y\": 1}\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/logic_operators/with_modifier.yaml:47"
+  },
+  {
+    "id": "L037-logic-ops.ex138",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/rego_v2_import: not body, one expression false",
+    "modules": [
+      "package negation\n\nimport rego.v2\n\ndefault p := false\n\np if {\n    not { input.a; input.b }\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"a\":true,\"b\":false}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body-rego-v2.yaml:3"
+  },
+  {
+    "id": "L037-logic-ops.ex139",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/rego_v2_import: not body, all expressions true",
+    "modules": [
+      "package negation\n\nimport rego.v2\n\ndefault p := false\n\np if {\n    not { input.a; input.b }\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "input": "{\"a\":true,\"b\":true}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body-rego-v2.yaml:21"
+  },
+  {
+    "id": "L037-logic-ops.ex140",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/not-body: explicit body",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if not {\n  false\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:202"
+  },
+  {
+    "id": "L037-logic-ops.ex141",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare",
+      "L016-imports",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/not-body: explicit body, local var assignment override",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  a = 2\n  not {\n    a := 1\n    a == 3\n  }\n  a == 2\n}\n"
+    ],
+    "query": "data.negation.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:215"
+  },
+  {
+    "id": "L037-logic-ops.ex142",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L016-imports",
+      "L019-virtual-docs",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/not-body: explicit body, nested negation",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\na if {\n  not { # 2 so this succeeds\n    not { # 1. this fails\n      true\n    }\n  }\n}\n\nb if {\n  not { # 2. so this fails\n    not { # 1. this succeeds\n      false\n    }\n  }\n}\n\nc if {\n  not { # 3. therefore this succeeds\n    not { # 2. so this fails\n      not { # 1. this succeeds\n        false\n      }\n    }\n  }\n}\n"
+    ],
+    "query": "data.negation = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": true,
+            "c": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:233"
+  },
+  {
+    "id": "L037-logic-ops.ex143",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L019-virtual-docs",
+      "L021-not",
+      "L037-logic-ops"
+    ],
+    "note": "negation/not-body: explicit body, enumeration",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  not {\n    l = [\"a\", \"b\", \"c\"]\n    x = l[_]\n    x == \"b\"\n  }\n}\n\nq if {\n  not {\n    l = [\"a\", \"b\", \"c\"]\n    x = l[_]\n    x == \"d\"\n  }\n}\n"
+    ],
+    "query": "data.negation = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "q": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:270"
+  },
+  {
+    "id": "L037-logic-ops.ex144",
+    "leaf": "L037-logic-ops",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L016-imports",
+      "L019-virtual-docs",
+      "L021-not",
+      "L024-some-in",
+      "L037-logic-ops"
+    ],
+    "note": "negation/not-body: explicit body, enumeration (some .. in)",
+    "modules": [
+      "package negation\n\nimport future.keywords.not\n\np if {\n  not {\n    some x in [\"a\", \"b\", \"c\"]\n    x == \"b\"\n  }\n}\n\nq if {\n  not {\n    some x in [\"a\", \"b\", \"c\"]\n    x == \"d\"\n  }\n}\n"
+    ],
+    "query": "data.negation = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "q": true
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/negation/test-not-body.yaml:296"
+  }
+]

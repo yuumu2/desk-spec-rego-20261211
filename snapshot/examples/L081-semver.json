@@ -1,0 +1,700 @@
+[
+  {
+    "id": "L081-semver.ex1",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/a < b",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.compare(\"1.0.0\", \"2.0.0\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-0344.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex2",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/a > b",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.compare(\"2.0.0\", \"1.0.0\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-0345.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex3",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/a == b",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.compare(\"1.0.0\", \"1.0.0\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-0346.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex4",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/invalid version a",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.compare(\"1\", \"1.0.0\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "semver.compare: operand 1: string \"1\" is not a valid SemVer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-0347.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex5",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/invalid version b",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.compare(\"1.0.0\", \"1\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "semver.compare: operand 2: string \"1\" is not a valid SemVer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-0348.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex6",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/leading zero in operand 1",
+    "modules": [
+      "package test\n\np := semver.compare(\"1.02.3\", \"1.2.3\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "semver.compare: operand 1: string \"1.02.3\" is not a valid SemVer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-strict.yaml:6"
+  },
+  {
+    "id": "L081-semver.ex7",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/leading zero in a numeric pre-release identifier of operand 2",
+    "modules": [
+      "package test\n\np := semver.compare(\"1.2.3\", \"1.2.3-01\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "semver.compare: operand 2: string \"1.2.3-01\" is not a valid SemVer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-strict.yaml:16"
+  },
+  {
+    "id": "L081-semver.ex8",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/empty pre-release section in operand 1",
+    "modules": [
+      "package test\n\np := semver.compare(\"1.2.3-\", \"1.2.3\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": true,
+    "expect": {
+      "error": {
+        "code": "eval_builtin_error",
+        "contains": "semver.compare: operand 1: string \"1.2.3-\" is not a valid SemVer"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-strict.yaml:26"
+  },
+  {
+    "id": "L081-semver.ex9",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/single zero pre-release identifier",
+    "modules": [
+      "package test\n\np := semver.compare(\"1.2.3-0\", \"1.2.3-1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": -1
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-strict.yaml:36"
+  },
+  {
+    "id": "L081-semver.ex10",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semvercompare/build metadata is ignored",
+    "modules": [
+      "package test\n\np := semver.compare(\"1.2.3+01\", \"1.2.3+2\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 0
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semvercompare/test-semvercompare-strict.yaml:45"
+  },
+  {
+    "id": "L081-semver.ex11",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/valid",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.is_valid(\"1.0.0\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-0349.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex12",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/invalid version",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.is_valid(\"1\", __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-0350.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex13",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/invalid type",
+    "modules": [
+      "package generated\n\np := x if {\n\tsemver.is_valid(1, __local0__)\n\tx = __local0__\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-0351.yaml:3"
+  },
+  {
+    "id": "L081-semver.ex14",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/leading zero in major version",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"01.2.3\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:7"
+  },
+  {
+    "id": "L081-semver.ex15",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/leading zero in minor version",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.02.3\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:16"
+  },
+  {
+    "id": "L081-semver.ex16",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/leading zero in patch version",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.03\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:25"
+  },
+  {
+    "id": "L081-semver.ex17",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/leading zero in numeric pre-release identifier",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3-01\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:34"
+  },
+  {
+    "id": "L081-semver.ex18",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/leading zero in trailing numeric pre-release identifier",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3-alpha.01\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:43"
+  },
+  {
+    "id": "L081-semver.ex19",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/empty pre-release section",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3-\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:52"
+  },
+  {
+    "id": "L081-semver.ex20",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/empty build metadata section",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3+\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:61"
+  },
+  {
+    "id": "L081-semver.ex21",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/zero major, minor and patch version",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"0.0.0\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:70"
+  },
+  {
+    "id": "L081-semver.ex22",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/single zero is a valid numeric pre-release identifier",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3-0\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:79"
+  },
+  {
+    "id": "L081-semver.ex23",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/alphanumeric pre-release identifier may start with zero",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3-0a\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:88"
+  },
+  {
+    "id": "L081-semver.ex24",
+    "leaf": "L081-semver",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L081-semver"
+    ],
+    "note": "semverisvalid/build metadata may have a leading zero",
+    "modules": [
+      "package test\n\np := semver.is_valid(\"1.2.3+01\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/semverisvalid/test-semverisvalid-strict.yaml:97"
+  }
+]

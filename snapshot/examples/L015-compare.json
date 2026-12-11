@@ -1,0 +1,2802 @@
+[
+  {
+    "id": "L015-compare.ex1",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "arithmetic/big_int",
+    "modules": [
+      "package test\n\np if {\n\t28857836529306024611913 != 28857836529306024611912\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-big-int-0001.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex2",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/noteq",
+    "modules": [
+      "package generated\n\np if {\n\t0 != 1\n\tdata.a[i] = x\n\tx != 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0609.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex3",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/gt",
+    "modules": [
+      "package generated\n\np if {\n\t1 > 0\n\tdata.a[i] = x\n\tx > 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0610.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex4",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/gteq",
+    "modules": [
+      "package generated\n\np if {\n\t1 >= 1\n\tdata.a[i] = x\n\tx >= 4\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0611.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex5",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/lt",
+    "modules": [
+      "package generated\n\np if {\n\t-1 < 0\n\tdata.a[i] = x\n\tx < 5\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0612.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex6",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/lteq",
+    "modules": [
+      "package generated\n\np if {\n\t-1 <= 0\n\tdata.a[i] = x\n\tx <= 1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0613.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex7",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/undefined: noteq",
+    "modules": [
+      "package generated\n\np if {\n\t0 != 0\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0615.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex8",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/undefined: gt",
+    "modules": [
+      "package generated\n\np if {\n\t1 > 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0616.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex9",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/undefined: gteq",
+    "modules": [
+      "package generated\n\np if {\n\t1 >= 2\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0617.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex10",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/undefined: lt",
+    "modules": [
+      "package generated\n\np if {\n\t1 < -1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0618.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex11",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/undefined: lteq",
+    "modules": [
+      "package generated\n\np if {\n\t1 <= -1\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": []
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0619.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex12",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/numbers: int and float comparison",
+    "modules": [
+      "package comparison\n\np if {\n\t1 == 1.0\n}\n"
+    ],
+    "query": "data.comparison.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0620.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex13",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/numbers: int and float array comparison",
+    "modules": [
+      "package comparison\n\np if {\n\t[1] == [1.0]\n}\n"
+    ],
+    "query": "data.comparison.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0620.yaml:14"
+  },
+  {
+    "id": "L015-compare.ex14",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/numbers: int and float object comparison",
+    "modules": [
+      "package comparison\n\np if {\n\t{1: 1} == {1: 1.0}\n}\n"
+    ],
+    "query": "data.comparison.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0620.yaml:25"
+  },
+  {
+    "id": "L015-compare.ex15",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/numbers: int and float nested object comparison",
+    "modules": [
+      "package comparison\n\np if {\n\t{\"x\": [1, 2, {\"b\": 3.0}]} == {\"x\": [1, 2, {\"b\": 3}]}\n}\n"
+    ],
+    "query": "data.comparison.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-0620.yaml:36"
+  },
+  {
+    "id": "L015-compare.ex16",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: null is less than a boolean",
+    "modules": [
+      "package test\n\np := null < false\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex17",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a boolean is less than a number",
+    "modules": [
+      "package test\n\np := true < 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:12"
+  },
+  {
+    "id": "L015-compare.ex18",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a number is less than a string",
+    "modules": [
+      "package test\n\np := 0 < \"a\"\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:21"
+  },
+  {
+    "id": "L015-compare.ex19",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a string is less than an array",
+    "modules": [
+      "package test\n\np := \"a\" < []\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:30"
+  },
+  {
+    "id": "L015-compare.ex20",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an array is less than an object",
+    "modules": [
+      "package test\n\np := [1] < {\"a\": 1}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:39"
+  },
+  {
+    "id": "L015-compare.ex21",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an object is less than a set",
+    "modules": [
+      "package test\n\np := {\"a\": 1} < {1}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:48"
+  },
+  {
+    "id": "L015-compare.ex22",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an array is greater than a number",
+    "modules": [
+      "package test\n\np := [] > 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:57"
+  },
+  {
+    "id": "L015-compare.ex23",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an array is greater than or equal to a number",
+    "modules": [
+      "package test\n\np := [] >= 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:66"
+  },
+  {
+    "id": "L015-compare.ex24",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an array is not less than a number",
+    "modules": [
+      "package test\n\np := [] < 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:75"
+  },
+  {
+    "id": "L015-compare.ex25",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: an array is not less than or equal to a number",
+    "modules": [
+      "package test\n\np := [] <= 0\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": false
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:84"
+  },
+  {
+    "id": "L015-compare.ex26",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a string is greater than null",
+    "modules": [
+      "package test\n\np := \"a\" > null\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:93"
+  },
+  {
+    "id": "L015-compare.ex27",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a string is greater than a boolean",
+    "modules": [
+      "package test\n\np := \"a\" > true\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:102"
+  },
+  {
+    "id": "L015-compare.ex28",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a string is less than an object",
+    "modules": [
+      "package test\n\np := \"a\" < {\"a\": 1}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex29",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "comparisonexpr/type order: a string is less than a set",
+    "modules": [
+      "package test\n\np := \"a\" < {1}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-type-order.yaml:120"
+  },
+  {
+    "id": "L015-compare.ex30",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "defaultkeyword/function with var arg, ref head query",
+    "modules": [
+      "package test\n\ndefault p.q.r.f(x) := 100\n\np.q.r.f(x) := x if {\n\tx == 2\n}\n\nfoo if {\n\tp.q.r.f(3) == 100\n}\n"
+    ],
+    "query": "data.test.foo = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-default-functions.yaml:24"
+  },
+  {
+    "id": "L015-compare.ex31",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "disjunction/nested function with conflict",
+    "modules": [
+      "package test\n\np if {\n\tx := data.test.q(1)\n\tx == true\n}\n\nq(_) := true\n\nq(_) := false\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test.q produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/disjunction/test-disjunction-0775.yaml:41"
+  },
+  {
+    "id": "L015-compare.ex32",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "eqexpr/indexing: input is 1.0",
+    "modules": [
+      "package test\n\np if input == 1.0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "1.0",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0599.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex33",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "eqexpr/indexing: input is 1",
+    "modules": [
+      "package test\n\np if input == 1.0\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "1",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/eqexpr/test-eqexpr-0599.yaml:13"
+  },
+  {
+    "id": "L015-compare.ex34",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "functionerrors/conflict: plain false and true result, first round",
+    "modules": [
+      "package test\n\no := [\"1\", \"2\"]\n\nf(x) := o[_] == x\n\np if f(\"1\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test.f produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-conflicts.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex35",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "functionerrors/conflict: plain false and true result, second round",
+    "modules": [
+      "package test\n\no := [\"1\", \"2\"]\n\nf(x) := o[_] == x\n\np if f(\"2\")\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "function data.test.f produced conflicting values for the same inputs"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/functionerrors/test-conflicts.yaml:16"
+  },
+  {
+    "id": "L015-compare.ex36",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "functions/default",
+    "modules": [
+      "package test\n\ndefault f(x) := 1\n\nf(x) := x if {\n\tx > 0\n}\n\np if {\n\tf(-1) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-default.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex37",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "functions/non default",
+    "modules": [
+      "package test\n\ndefault f(x) := 1\n\nf(x) := x if {\n\tx > 0\n}\n\np if {\n\tf(2) == 2\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-default.yaml:20"
+  },
+  {
+    "id": "L015-compare.ex38",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "functions/only default",
+    "modules": [
+      "package test\n\ndefault f(x) := 1\n\np if {\n\tf(2) == 1\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-default.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex39",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "functions/wildcard args",
+    "modules": [
+      "package test\n\ndefault f(_, _) := 1\n\nf(x, y) := x if {\n\tx == y\n}\n\np if {\n\tf(2, 2) == 2\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/functions/test-functions-default.yaml:50"
+  },
+  {
+    "id": "L015-compare.ex40",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "helloworld/test_case",
+    "modules": [
+      "package test\n\np := 7 if {\n\tdata.foo == q\n}\n\nq := input.baz\n"
+    ],
+    "query": "data.test.p = x",
+    "data": "{\"foo\":\"bar\"}",
+    "input": "{\"baz\":\"bar\"}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": 7
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/helloworld/test-helloworld-1.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex41",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "a local bound to a string in a data reference",
+    "modules": [
+      "package indexing\n\np contains \"a\" if {\n\tk := \"a\"\n\tdata.flags[k].on == true\n}\n\np contains \"b\" if {\n\tk := \"b\"\n\tdata.flags[k].on == true\n}\n"
+    ],
+    "query": "data.indexing.p = x",
+    "data": "{\"flags\":{\"a\":{\"on\":false},\"b\":{\"on\":true}}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "b"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/indexing/constant-in-ref.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex42",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/as keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  as.foo == 1\n  foo.as == 2\n}\n\nas.foo := 1\n\nfoo.as := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex43",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/as keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  as.foo == \"a\"\n  as.bar.one == \"a\"\n  as.bar.three == \"c\"\n  foo.as == \"a\"\n  bar.baz.as == \"a\"\n}\n\nas.foo := \"a\"\n\nas.foo := \"b\" if {\n  false\n}\n\nas.foo := \"c\" if {\n  false\n}\n\nas.bar.one := \"a\"\n\nas.bar.two := \"b\" if {\n  false\n}\n\nas.bar.three := \"c\" if {\n  true\n}\n\nfoo.as := \"a\"\n\nfoo.as := \"b\" if {\n  false\n}\n\nfoo.as := \"c\" if {\n  false\n}\n\nbar.baz.as := \"a\"\n\nbar.baz.as := \"b\" if {\n  false\n}\n\nbar.baz.as := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex44",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/as keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  as.foo(1) == 1\n  as.foo(11) == 42\n  foo.as(1) == 1\n  foo.as(11) == 42\n  bar.as.baz(1) == 1\n  bar.as.baz(11) == 42\n}\n\ndefault as.foo(_) := 42\n\nas.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.as(_) := 42\n\nfoo.as(x) := x if {\n  x < 10\n}\n\ndefault bar.as.baz(_) := 42\n\nbar.as.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-as.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex45",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/contains keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  contains.foo == 1\n  foo.contains == 2\n}\n\ncontains.foo := 1\n\nfoo.contains := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex46",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/contains keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  contains.foo == \"a\"\n  contains.bar.one == \"a\"\n  contains.bar.three == \"c\"\n  foo.contains == \"a\"\n  bar.baz.contains == \"a\"\n}\n\ncontains.foo := \"a\"\n\ncontains.foo := \"b\" if {\n  false\n}\n\ncontains.foo := \"c\" if {\n  false\n}\n\ncontains.bar.one := \"a\"\n\ncontains.bar.two := \"b\" if {\n  false\n}\n\ncontains.bar.three := \"c\" if {\n  true\n}\n\nfoo.contains := \"a\"\n\nfoo.contains := \"b\" if {\n  false\n}\n\nfoo.contains := \"c\" if {\n  false\n}\n\nbar.baz.contains := \"a\"\n\nbar.baz.contains := \"b\" if {\n  false\n}\n\nbar.baz.contains := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex47",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/contains keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  contains.foo(1) == 1\n  contains.foo(11) == 42\n  foo.contains(1) == 1\n  foo.contains(11) == 42\n  bar.contains.baz(1) == 1\n  bar.contains.baz(11) == 42\n}\n\ndefault contains.foo(_) := 42\n\ncontains.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.contains(_) := 42\n\nfoo.contains(x) := x if {\n  x < 10\n}\n\ndefault bar.contains.baz(_) := 42\n\nbar.contains.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-contains.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex48",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/default keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  default.foo == 1\n  foo.default == 2\n}\n\ndefault.foo := 1\n\nfoo.default := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex49",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/default keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  default.foo == \"a\"\n  default.bar.one == \"a\"\n  default.bar.three == \"c\"\n  foo.default == \"a\"\n  bar.baz.default == \"a\"\n}\n\ndefault.foo := \"a\"\n\ndefault.foo := \"b\" if {\n  false\n}\n\ndefault.foo := \"c\" if {\n  false\n}\n\ndefault.bar.one := \"a\"\n\ndefault.bar.two := \"b\" if {\n  false\n}\n\ndefault.bar.three := \"c\" if {\n  true\n}\n\nfoo.default := \"a\"\n\nfoo.default := \"b\" if {\n  false\n}\n\nfoo.default := \"c\" if {\n  false\n}\n\nbar.baz.default := \"a\"\n\nbar.baz.default := \"b\" if {\n  false\n}\n\nbar.baz.default := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex50",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/default keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  default.foo(1) == 1\n  default.foo(11) == 42\n  foo.default(1) == 1\n  foo.default(11) == 42\n  bar.default.baz(1) == 1\n  bar.default.baz(11) == 42\n}\n\ndefault default.foo(_) := 42\n\ndefault.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.default(_) := 42\n\nfoo.default(x) := x if {\n  x < 10\n}\n\ndefault bar.default.baz(_) := 42\n\nbar.default.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-default.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex51",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/else keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  else.foo == 1\n  foo.else == 2\n}\n\nelse.foo := 1\n\nfoo.else := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex52",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/else keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  else.foo == \"a\"\n  else.bar.one == \"a\"\n  else.bar.three == \"c\"\n  foo.else == \"a\"\n  bar.baz.else == \"a\"\n}\n\nelse.foo := \"a\"\n\nelse.foo := \"b\" if {\n  false\n}\n\nelse.foo := \"c\" if {\n  false\n}\n\nelse.bar.one := \"a\"\n\nelse.bar.two := \"b\" if {\n  false\n}\n\nelse.bar.three := \"c\" if {\n  true\n}\n\nfoo.else := \"a\"\n\nfoo.else := \"b\" if {\n  false\n}\n\nfoo.else := \"c\" if {\n  false\n}\n\nbar.baz.else := \"a\"\n\nbar.baz.else := \"b\" if {\n  false\n}\n\nbar.baz.else := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex53",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/else keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  else.foo(1) == 1\n  else.foo(11) == 42\n  foo.else(1) == 1\n  foo.else(11) == 42\n  bar.else.baz(1) == 1\n  bar.else.baz(11) == 42\n}\n\ndefault else.foo(_) := 42\n\nelse.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.else(_) := 42\n\nfoo.else(x) := x if {\n  x < 10\n}\n\ndefault bar.else.baz(_) := 42\n\nbar.else.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-else.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex54",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/every keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  every.foo == 1\n  foo.every == 2\n}\n\nevery.foo := 1\n\nfoo.every := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex55",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/every keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  every.foo == \"a\"\n  every.bar.one == \"a\"\n  every.bar.three == \"c\"\n  foo.every == \"a\"\n  bar.baz.every == \"a\"\n}\n\nevery.foo := \"a\"\n\nevery.foo := \"b\" if {\n  false\n}\n\nevery.foo := \"c\" if {\n  false\n}\n\nevery.bar.one := \"a\"\n\nevery.bar.two := \"b\" if {\n  false\n}\n\nevery.bar.three := \"c\" if {\n  true\n}\n\nfoo.every := \"a\"\n\nfoo.every := \"b\" if {\n  false\n}\n\nfoo.every := \"c\" if {\n  false\n}\n\nbar.baz.every := \"a\"\n\nbar.baz.every := \"b\" if {\n  false\n}\n\nbar.baz.every := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex56",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/every keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  every.foo(1) == 1\n  every.foo(11) == 42\n  foo.every(1) == 1\n  foo.every(11) == 42\n  bar.every.baz(1) == 1\n  bar.every.baz(11) == 42\n}\n\ndefault every.foo(_) := 42\n\nevery.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.every(_) := 42\n\nfoo.every(x) := x if {\n  x < 10\n}\n\ndefault bar.every.baz(_) := 42\n\nbar.every.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-every.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex57",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/false keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  false.foo == 1\n  foo.false == 2\n}\n\nfalse.foo := 1\n\nfoo.false := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex58",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/false keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  false.foo == \"a\"\n  false.bar.one == \"a\"\n  false.bar.three == \"c\"\n  foo.false == \"a\"\n  bar.baz.false == \"a\"\n}\n\nfalse.foo := \"a\"\n\nfalse.foo := \"b\" if {\n  false\n}\n\nfalse.foo := \"c\" if {\n  false\n}\n\nfalse.bar.one := \"a\"\n\nfalse.bar.two := \"b\" if {\n  false\n}\n\nfalse.bar.three := \"c\" if {\n  true\n}\n\nfoo.false := \"a\"\n\nfoo.false := \"b\" if {\n  false\n}\n\nfoo.false := \"c\" if {\n  false\n}\n\nbar.baz.false := \"a\"\n\nbar.baz.false := \"b\" if {\n  false\n}\n\nbar.baz.false := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex59",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/false keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  false.foo(1) == 1\n  false.foo(11) == 42\n  foo.false(1) == 1\n  foo.false(11) == 42\n  bar.false.baz(1) == 1\n  bar.false.baz(11) == 42\n}\n\ndefault false.foo(_) := 42\n\nfalse.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.false(_) := 42\n\nfoo.false(x) := x if {\n  x < 10\n}\n\ndefault bar.false.baz(_) := 42\n\nbar.false.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-false.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex60",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/if keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  if.foo == 1\n  foo.if == 2\n}\n\nif.foo := 1\n\nfoo.if := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex61",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/if keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  if.foo == \"a\"\n  if.bar.one == \"a\"\n  if.bar.three == \"c\"\n  foo.if == \"a\"\n  bar.baz.if == \"a\"\n}\n\nif.foo := \"a\"\n\nif.foo := \"b\" if {\n  false\n}\n\nif.foo := \"c\" if {\n  false\n}\n\nif.bar.one := \"a\"\n\nif.bar.two := \"b\" if {\n  false\n}\n\nif.bar.three := \"c\" if {\n  true\n}\n\nfoo.if := \"a\"\n\nfoo.if := \"b\" if {\n  false\n}\n\nfoo.if := \"c\" if {\n  false\n}\n\nbar.baz.if := \"a\"\n\nbar.baz.if := \"b\" if {\n  false\n}\n\nbar.baz.if := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex62",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/if keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  if.foo(1) == 1\n  if.foo(11) == 42\n  foo.if(1) == 1\n  foo.if(11) == 42\n  bar.if.baz(1) == 1\n  bar.if.baz(11) == 42\n}\n\ndefault if.foo(_) := 42\n\nif.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.if(_) := 42\n\nfoo.if(x) := x if {\n  x < 10\n}\n\ndefault bar.if.baz(_) := 42\n\nbar.if.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-if.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex63",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/import keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  import.foo == 1\n  foo.import == 2\n}\n\nimport.foo := 1\n\nfoo.import := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex64",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/import keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  import.foo == \"a\"\n  import.bar.one == \"a\"\n  import.bar.three == \"c\"\n  foo.import == \"a\"\n  bar.baz.import == \"a\"\n}\n\nimport.foo := \"a\"\n\nimport.foo := \"b\" if {\n  false\n}\n\nimport.foo := \"c\" if {\n  false\n}\n\nimport.bar.one := \"a\"\n\nimport.bar.two := \"b\" if {\n  false\n}\n\nimport.bar.three := \"c\" if {\n  true\n}\n\nfoo.import := \"a\"\n\nfoo.import := \"b\" if {\n  false\n}\n\nfoo.import := \"c\" if {\n  false\n}\n\nbar.baz.import := \"a\"\n\nbar.baz.import := \"b\" if {\n  false\n}\n\nbar.baz.import := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex65",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/import keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  import.foo(1) == 1\n  import.foo(11) == 42\n  foo.import(1) == 1\n  foo.import(11) == 42\n  bar.import.baz(1) == 1\n  bar.import.baz(11) == 42\n}\n\ndefault import.foo(_) := 42\n\nimport.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.import(_) := 42\n\nfoo.import(x) := x if {\n  x < 10\n}\n\ndefault bar.import.baz(_) := 42\n\nbar.import.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-import.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex66",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/in keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  in.foo == 1\n  foo.in == 2\n}\n\nin.foo := 1\n\nfoo.in := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex67",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/in keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  in.foo == \"a\"\n  in.bar.one == \"a\"\n  in.bar.three == \"c\"\n  foo.in == \"a\"\n  bar.baz.in == \"a\"\n}\n\nin.foo := \"a\"\n\nin.foo := \"b\" if {\n  false\n}\n\nin.foo := \"c\" if {\n  false\n}\n\nin.bar.one := \"a\"\n\nin.bar.two := \"b\" if {\n  false\n}\n\nin.bar.three := \"c\" if {\n  true\n}\n\nfoo.in := \"a\"\n\nfoo.in := \"b\" if {\n  false\n}\n\nfoo.in := \"c\" if {\n  false\n}\n\nbar.baz.in := \"a\"\n\nbar.baz.in := \"b\" if {\n  false\n}\n\nbar.baz.in := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex68",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/in keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  in.foo(1) == 1\n  in.foo(11) == 42\n  foo.in(1) == 1\n  foo.in(11) == 42\n  bar.in.baz(1) == 1\n  bar.in.baz(11) == 42\n}\n\ndefault in.foo(_) := 42\n\nin.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.in(_) := 42\n\nfoo.in(x) := x if {\n  x < 10\n}\n\ndefault bar.in.baz(_) := 42\n\nbar.in.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-in.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex69",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/not keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  not.foo == 1\n  foo.not == 2\n}\n\nnot.foo := 1\n\nfoo.not := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex70",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/not keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  not.foo == \"a\"\n  not.bar.one == \"a\"\n  not.bar.three == \"c\"\n  foo.not == \"a\"\n  bar.baz.not == \"a\"\n}\n\nnot.foo := \"a\"\n\nnot.foo := \"b\" if {\n  false\n}\n\nnot.foo := \"c\" if {\n  false\n}\n\nnot.bar.one := \"a\"\n\nnot.bar.two := \"b\" if {\n  false\n}\n\nnot.bar.three := \"c\" if {\n  true\n}\n\nfoo.not := \"a\"\n\nfoo.not := \"b\" if {\n  false\n}\n\nfoo.not := \"c\" if {\n  false\n}\n\nbar.baz.not := \"a\"\n\nbar.baz.not := \"b\" if {\n  false\n}\n\nbar.baz.not := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex71",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/not keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  not.foo(1) == 1\n  not.foo(11) == 42\n  foo.not(1) == 1\n  foo.not(11) == 42\n  bar.not.baz(1) == 1\n  bar.not.baz(11) == 42\n}\n\ndefault not.foo(_) := 42\n\nnot.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.not(_) := 42\n\nfoo.not(x) := x if {\n  x < 10\n}\n\ndefault bar.not.baz(_) := 42\n\nbar.not.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-not.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex72",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/null keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  null.foo == 1\n  foo.null == 2\n}\n\nnull.foo := 1\n\nfoo.null := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex73",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/null keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  null.foo == \"a\"\n  null.bar.one == \"a\"\n  null.bar.three == \"c\"\n  foo.null == \"a\"\n  bar.baz.null == \"a\"\n}\n\nnull.foo := \"a\"\n\nnull.foo := \"b\" if {\n  false\n}\n\nnull.foo := \"c\" if {\n  false\n}\n\nnull.bar.one := \"a\"\n\nnull.bar.two := \"b\" if {\n  false\n}\n\nnull.bar.three := \"c\" if {\n  true\n}\n\nfoo.null := \"a\"\n\nfoo.null := \"b\" if {\n  false\n}\n\nfoo.null := \"c\" if {\n  false\n}\n\nbar.baz.null := \"a\"\n\nbar.baz.null := \"b\" if {\n  false\n}\n\nbar.baz.null := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex74",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/null keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  null.foo(1) == 1\n  null.foo(11) == 42\n  foo.null(1) == 1\n  foo.null(11) == 42\n  bar.null.baz(1) == 1\n  bar.null.baz(11) == 42\n}\n\ndefault null.foo(_) := 42\n\nnull.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.null(_) := 42\n\nfoo.null(x) := x if {\n  x < 10\n}\n\ndefault bar.null.baz(_) := 42\n\nbar.null.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-null.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex75",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/package keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  package.foo == 1\n  foo.package == 2\n}\n\npackage.foo := 1\n\nfoo.package := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex76",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/package keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  package.foo == \"a\"\n  package.bar.one == \"a\"\n  package.bar.three == \"c\"\n  foo.package == \"a\"\n  bar.baz.package == \"a\"\n}\n\npackage.foo := \"a\"\n\npackage.foo := \"b\" if {\n  false\n}\n\npackage.foo := \"c\" if {\n  false\n}\n\npackage.bar.one := \"a\"\n\npackage.bar.two := \"b\" if {\n  false\n}\n\npackage.bar.three := \"c\" if {\n  true\n}\n\nfoo.package := \"a\"\n\nfoo.package := \"b\" if {\n  false\n}\n\nfoo.package := \"c\" if {\n  false\n}\n\nbar.baz.package := \"a\"\n\nbar.baz.package := \"b\" if {\n  false\n}\n\nbar.baz.package := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex77",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/package keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  package.foo(1) == 1\n  package.foo(11) == 42\n  foo.package(1) == 1\n  foo.package(11) == 42\n  bar.package.baz(1) == 1\n  bar.package.baz(11) == 42\n}\n\ndefault package.foo(_) := 42\n\npackage.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.package(_) := 42\n\nfoo.package(x) := x if {\n  x < 10\n}\n\ndefault bar.package.baz(_) := 42\n\nbar.package.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-package.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex78",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/some keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  some.foo == 1\n  foo.some == 2\n}\n\nsome.foo := 1\n\nfoo.some := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex79",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/some keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  some.foo == \"a\"\n  some.bar.one == \"a\"\n  some.bar.three == \"c\"\n  foo.some == \"a\"\n  bar.baz.some == \"a\"\n}\n\nsome.foo := \"a\"\n\nsome.foo := \"b\" if {\n  false\n}\n\nsome.foo := \"c\" if {\n  false\n}\n\nsome.bar.one := \"a\"\n\nsome.bar.two := \"b\" if {\n  false\n}\n\nsome.bar.three := \"c\" if {\n  true\n}\n\nfoo.some := \"a\"\n\nfoo.some := \"b\" if {\n  false\n}\n\nfoo.some := \"c\" if {\n  false\n}\n\nbar.baz.some := \"a\"\n\nbar.baz.some := \"b\" if {\n  false\n}\n\nbar.baz.some := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex80",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/some keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  some.foo(1) == 1\n  some.foo(11) == 42\n  foo.some(1) == 1\n  foo.some(11) == 42\n  bar.some.baz(1) == 1\n  bar.some.baz(11) == 42\n}\n\ndefault some.foo(_) := 42\n\nsome.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.some(_) := 42\n\nfoo.some(x) := x if {\n  x < 10\n}\n\ndefault bar.some.baz(_) := 42\n\nbar.some.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-some.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex81",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/true keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  true.foo == 1\n  foo.true == 2\n}\n\ntrue.foo := 1\n\nfoo.true := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex82",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/true keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  true.foo == \"a\"\n  true.bar.one == \"a\"\n  true.bar.three == \"c\"\n  foo.true == \"a\"\n  bar.baz.true == \"a\"\n}\n\ntrue.foo := \"a\"\n\ntrue.foo := \"b\" if {\n  false\n}\n\ntrue.foo := \"c\" if {\n  false\n}\n\ntrue.bar.one := \"a\"\n\ntrue.bar.two := \"b\" if {\n  false\n}\n\ntrue.bar.three := \"c\" if {\n  true\n}\n\nfoo.true := \"a\"\n\nfoo.true := \"b\" if {\n  false\n}\n\nfoo.true := \"c\" if {\n  false\n}\n\nbar.baz.true := \"a\"\n\nbar.baz.true := \"b\" if {\n  false\n}\n\nbar.baz.true := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex83",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/true keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  true.foo(1) == 1\n  true.foo(11) == 42\n  foo.true(1) == 1\n  foo.true(11) == 42\n  bar.true.baz(1) == 1\n  bar.true.baz(11) == 42\n}\n\ndefault true.foo(_) := 42\n\ntrue.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.true(_) := 42\n\nfoo.true(x) := x if {\n  x < 10\n}\n\ndefault bar.true.baz(_) := 42\n\nbar.true.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-true.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex84",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/with keyword rule refhead",
+    "modules": [
+      "package test\n\np if {\n  with.foo == 1\n  foo.with == 2\n}\n\nwith.foo := 1\n\nfoo.with := 2\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:37"
+  },
+  {
+    "id": "L015-compare.ex85",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/with keyword rule refhead, partial object",
+    "modules": [
+      "package test\n\np if {\n  with.foo == \"a\"\n  with.bar.one == \"a\"\n  with.bar.three == \"c\"\n  foo.with == \"a\"\n  bar.baz.with == \"a\"\n}\n\nwith.foo := \"a\"\n\nwith.foo := \"b\" if {\n  false\n}\n\nwith.foo := \"c\" if {\n  false\n}\n\nwith.bar.one := \"a\"\n\nwith.bar.two := \"b\" if {\n  false\n}\n\nwith.bar.three := \"c\" if {\n  true\n}\n\nfoo.with := \"a\"\n\nfoo.with := \"b\" if {\n  false\n}\n\nfoo.with := \"c\" if {\n  false\n}\n\nbar.baz.with := \"a\"\n\nbar.baz.with := \"b\" if {\n  false\n}\n\nbar.baz.with := \"c\" if {\n  false\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:111"
+  },
+  {
+    "id": "L015-compare.ex86",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L011-functions",
+      "L012-assign",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "keywordrefs/with keyword function refhead",
+    "modules": [
+      "package test\n\np if {\n  with.foo(1) == 1\n  with.foo(11) == 42\n  foo.with(1) == 1\n  foo.with(11) == 42\n  bar.with.baz(1) == 1\n  bar.with.baz(11) == 42\n}\n\ndefault with.foo(_) := 42\n\nwith.foo(x) := x if {\n  x < 10\n}\n\ndefault foo.with(_) := 42\n\nfoo.with(x) := x if {\n  x < 10\n}\n\ndefault bar.with.baz(_) := 42\n\nbar.with.baz(x) := x if {\n  x < 10\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/keywordrefs/test-keyword-with.yaml:166"
+  },
+  {
+    "id": "L015-compare.ex87",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "partialobjectdoc/composite value",
+    "modules": [
+      "package generated\n\np[k] := [v1, {\"v2\": v2}] if {\n\tdata.g[k] = x\n\tx[v1] = v2\n\tv2 != 0\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"g\":{\"a\":[1,0,0,0],\"b\":[0,2,0,0],\"c\":[0,0,0,4]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "a": [
+              0,
+              {
+                "v2": 1
+              }
+            ],
+            "b": [
+              1,
+              {
+                "v2": 2
+              }
+            ],
+            "c": [
+              3,
+              {
+                "v2": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-partialobjectdoc-0522.yaml:3"
+  },
+  {
+    "id": "L015-compare.ex88",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "wasm/composites",
+    "modules": [
+      "package x\n\np[x] := [y] if {\n\tx = \"a\"\n\ty = 1\n}\n\np[x] := [y] if {\n\tx = \"b\"\n\ty = 2\n}\n\nq if p == {\"a\": [1], \"b\": [2]}\n"
+    ],
+    "query": "data.x.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/partialobjectdoc/test-wasm-cases.yaml:75"
+  },
+  {
+    "id": "L015-compare.ex89",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "refheads/complete+mixed",
+    "modules": [
+      "package test\n\na.b.c.p := 1\n\nq := 0\n\na.b.d := 3\n\np if {\n\tq == 0\n\ta.b.c.p == 1\n\ta.b.d == 3\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-refs-as-rule-heads.yaml:73"
+  },
+  {
+    "id": "L015-compare.ex90",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "regression/full extent with non-string last term, comparison",
+    "modules": [
+      "package test\n\np[0] := 1\n\nq if p[0] == 1\n"
+    ],
+    "query": "data.test.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:130"
+  },
+  {
+    "id": "L015-compare.ex91",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "regression/full extent with non-string last term, comparison",
+    "modules": [
+      "package test\n\np[true] := false\n\nq if p[true] == false\n"
+    ],
+    "query": "data.test.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/refheads/test-regressions.yaml:152"
+  },
+  {
+    "id": "L015-compare.ex92",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare"
+    ],
+    "note": "regression/partial-object override, different key type, referenced in other rule",
+    "modules": [
+      "package test\n\np[k] := v if {\n\tv := [\"a\", \"b\", \"c\"][k]\n}\n\np[\"foo\"] := \"bar\"\n\nq contains x if {\n\tx := p[_]\n\tx == \"bar\"\n}\n"
+    ],
+    "query": "data.test.q = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "bar"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/type/test-regressions.yaml:16"
+  },
+  {
+    "id": "L015-compare.ex93",
+    "leaf": "L015-compare",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L015-compare"
+    ],
+    "note": "virtualdocs/output: object non-string key",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q[x] = 1\n}\n\nq[k] := 1 if {\n\tdata.a[_] = k\n\tk < 3\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/virtualdocs/test-virtualdocs-0650.yaml:3"
+  }
+]

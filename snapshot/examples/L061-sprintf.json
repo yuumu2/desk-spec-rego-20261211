@@ -1,0 +1,948 @@
+[
+  {
+    "id": "L061-sprintf.ex1",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L044-sum-product",
+      "L061-sprintf"
+    ],
+    "note": "aggregates/bignum exact (>64-bit integers through sum and product)",
+    "modules": [
+      "package generated\n\np := result if {\n\tresult := {\n\t\t\"sum_array\": sprintf(\"%v\", [sum([18446744073709551617, 1])]),\n\t\t\"sum_set\": sprintf(\"%v\", [sum({18446744073709551617, 1})]),\n\t\t\"product_array\": sprintf(\"%v\", [product([18446744073709551617, 2])]),\n\t\t\"sum_small\": sprintf(\"%v\", [sum([1, 2, 3])]),\n\t\t\"product_small\": sprintf(\"%v\", [product([2, 3, 4])]),\n\t\t\"sum_float\": sprintf(\"%v\", [sum([1.5, 2.5])]),\n\t\t\"sum_mixed\": sprintf(\"%v\", [sum([1, 2.5])]),\n\t\t\"product_float\": sprintf(\"%v\", [product([1.5, 2])]),\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "sum_array": "18446744073709551618",
+            "sum_set": "18446744073709551618",
+            "product_array": "36893488147419103234",
+            "sum_small": "6",
+            "product_small": "24",
+            "sum_float": "4",
+            "sum_mixed": "3.5",
+            "product_float": "3"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-bignum.yaml:6"
+  },
+  {
+    "id": "L061-sprintf.ex2",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L044-sum-product",
+      "L061-sprintf"
+    ],
+    "note": "aggregates/sum integer fast-path overflow (elements fit int64, sum does not)",
+    "modules": [
+      "package generated\n\np := result if {\n\tresult := {\n\t\t\"sum_array\": sprintf(\"%v\", [sum([9223372036854775807, 1])]),\n\t\t\"sum_set\": sprintf(\"%v\", [sum({9223372036854775807, 1, 2})]),\n\t\t\"sum_negative\": sprintf(\"%v\", [sum([-9223372036854775808, -1])]),\n\t\t\"sum_at_limit\": sprintf(\"%v\", [sum([9223372036854775806, 1])]),\n\t\t\"plus_control\": sprintf(\"%v\", [9223372036854775807 + 1]),\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "sum_array": "9223372036854775808",
+            "sum_set": "9223372036854775810",
+            "sum_negative": "-9223372036854775809",
+            "sum_at_limit": "9223372036854775807",
+            "plus_control": "9223372036854775808"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/aggregates/test-aggregates-bignum.yaml:37"
+  },
+  {
+    "id": "L061-sprintf.ex3",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/bignum exact (>64-bit integers through plus, minus, multiply)",
+    "modules": [
+      "package generated\n\np := result if {\n\tresult := {\n\t\t\"add\": sprintf(\"%v\", [18446744073709551617 + 1]),\n\t\t\"sub\": sprintf(\"%v\", [18446744073709551617 - 1]),\n\t\t\"mul\": sprintf(\"%v\", [18446744073709551617 * 2]),\n\t\t\"big_add\": sprintf(\"%v\", [123456789012345678901234567890 + 1]),\n\t\t\"neg_sub\": sprintf(\"%v\", [-18446744073709551617 - 1]),\n\t\t\"small_add\": sprintf(\"%v\", [2 + 3]),\n\t\t\"float_add\": sprintf(\"%v\", [1.5 + 2.5]),\n\t\t\"mixed_add\": sprintf(\"%v\", [1 + 2.5]),\n\t\t\"float_mul\": sprintf(\"%v\", [2.5 * 2]),\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "add": "18446744073709551618",
+            "sub": "18446744073709551616",
+            "mul": "36893488147419103234",
+            "big_add": "123456789012345678901234567891",
+            "neg_sub": "-18446744073709551618",
+            "small_add": "5",
+            "float_add": "4",
+            "mixed_add": "3.5",
+            "float_mul": "5"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-bignum.yaml:6"
+  },
+  {
+    "id": "L061-sprintf.ex4",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/bignum modulo (divisor a nonzero multiple of 2^64)",
+    "modules": [
+      "package generated\n\np := result if {\n\tresult := {\n\t\t\"pow64\": sprintf(\"%v\", [10 % 18446744073709551616]),\n\t\t\"pow64_multiple\": sprintf(\"%v\", [5 % 55340232221128654848]),\n\t\t\"pow128\": sprintf(\"%v\", [7 % 340282366920938463463374607431768211456]),\n\t\t\"neg_pow64\": sprintf(\"%v\", [100 % -18446744073709551616]),\n\t\t\"big_dividend\": sprintf(\"%v\", [18446744073709551617 % 18446744073709551616]),\n\t\t\"nonzero_control\": sprintf(\"%v\", [10 % 18446744073709551617]),\n\t}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "pow64": "10",
+            "pow64_multiple": "5",
+            "pow128": "7",
+            "neg_pow64": "100",
+            "big_dividend": "1",
+            "nonzero_control": "10"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-bignum.yaml:37"
+  },
+  {
+    "id": "L061-sprintf.ex5",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L039-rounding",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/ceil of fractions and integers around zero",
+    "modules": [
+      "package test\n\np := {\n\t\"neg_half\": ceil(-0.5),\n\t\"neg_tenth\": ceil(-0.1),\n\t\"neg_fraction\": ceil(-1.5),\n\t\"pos_half\": ceil(0.5),\n\t\"pos_fraction\": ceil(1.5),\n\t\"neg_integer\": ceil(-2),\n\t\"neg_integer_float\": ceil(-2.0),\n\t\"zero\": ceil(0),\n\t\"neg_beyond_int64\": sprintf(\"%v\", [ceil(-9223372036854775809)]),\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "neg_half": 0,
+            "neg_tenth": 0,
+            "neg_fraction": -1,
+            "pos_half": 1,
+            "pos_fraction": 2,
+            "neg_integer": -2,
+            "neg_integer_float": -2,
+            "zero": 0,
+            "neg_beyond_int64": "-9223372036854775809"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-ceil-floor-negative.yaml:5"
+  },
+  {
+    "id": "L061-sprintf.ex6",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L039-rounding",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/floor of fractions and integers around zero",
+    "modules": [
+      "package test\n\np := {\n\t\"neg_half\": floor(-0.5),\n\t\"neg_seven_tenths\": floor(-0.7),\n\t\"neg_fraction\": floor(-1.5),\n\t\"pos_half\": floor(0.5),\n\t\"pos_fraction\": floor(1.5),\n\t\"neg_integer\": floor(-2),\n\t\"neg_integer_float\": floor(-2.0),\n\t\"zero\": floor(0),\n\t\"neg_beyond_int64\": sprintf(\"%v\", [floor(-9223372036854775809)]),\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "neg_half": -1,
+            "neg_seven_tenths": -1,
+            "neg_fraction": -2,
+            "pos_half": 0,
+            "pos_fraction": 1,
+            "neg_integer": -2,
+            "neg_integer_float": -2,
+            "zero": 0,
+            "neg_beyond_int64": "-9223372036854775809"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-ceil-floor-negative.yaml:33"
+  },
+  {
+    "id": "L061-sprintf.ex7",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/int32 window edges (results crossing into wider integers)",
+    "modules": [
+      "package generated\n\np := {\n\t\"plus_max\": sprintf(\"%v\", [2147483647 + 1]),\n\t\"minus_min\": sprintf(\"%v\", [-2147483648 - 1]),\n\t\"mul_max\": sprintf(\"%v\", [2147483647 * 2147483647]),\n\t\"mul_min\": sprintf(\"%v\", [-2147483648 * -2147483648]),\n\t\"just_outside\": sprintf(\"%v\", [2147483648 + 1]),\n\t\"int64_edge\": sprintf(\"%v\", [9223372036854775807 + 1]),\n\t\"exponent_form\": sprintf(\"%v\", [1e30 + 1]),\n\t\"trailing_zeros\": sprintf(\"%v\", [10.00 + 5]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "plus_max": "2147483648",
+            "minus_min": "-2147483649",
+            "mul_max": "4611686014132420609",
+            "mul_min": "4611686018427387904",
+            "just_outside": "2147483649",
+            "int64_edge": "9223372036854775808",
+            "exponent_form": "1000000000000000000000000000001",
+            "trailing_zeros": "15"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:6"
+  },
+  {
+    "id": "L061-sprintf.ex8",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L039-rounding",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/abs, round, ceil and floor on integers and at the window edges",
+    "modules": [
+      "package generated\n\np := {\n\t\"abs_negative\": sprintf(\"%v\", [abs(-5)]),\n\t\"abs_window_min\": sprintf(\"%v\", [abs(-2147483648)]),\n\t\"abs_int64_min\": sprintf(\"%v\", [abs(-9223372036854775808)]),\n\t\"abs_float\": sprintf(\"%v\", [abs(-2.5)]),\n\t\"round_half_up\": sprintf(\"%v\", [round(2.5)]),\n\t\"round_half_away_negative\": sprintf(\"%v\", [round(-2.5)]),\n\t\"round_down\": sprintf(\"%v\", [round(2.4)]),\n\t\"round_integer\": sprintf(\"%v\", [round(-5)]),\n\t\"round_trailing_zeros\": sprintf(\"%v\", [round(10.00)]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "abs_negative": "5",
+            "abs_window_min": "2147483648",
+            "abs_int64_min": "9223372036854775808",
+            "abs_float": "2.5",
+            "round_half_up": "3",
+            "round_half_away_negative": "-3",
+            "round_down": "2",
+            "round_integer": "-5",
+            "round_trailing_zeros": "10"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:33"
+  },
+  {
+    "id": "L061-sprintf.ex9",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/division is exact on ints only when the divisor divides the dividend",
+    "modules": [
+      "package generated\n\np := {\n\t\"exact\": sprintf(\"%v\", [6 / 3]),\n\t\"exact_negative\": sprintf(\"%v\", [-6 / 3]),\n\t\"fraction\": sprintf(\"%v\", [1 / 4]),\n\t\"zero_dividend\": sprintf(\"%v\", [0 / 5]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "exact": "2",
+            "exact_negative": "-2",
+            "fraction": "0.25",
+            "zero_dividend": "0"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:62"
+  },
+  {
+    "id": "L061-sprintf.ex10",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L038-arith",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/remainder takes the sign of the dividend, and accepts integral floats",
+    "modules": [
+      "package generated\n\np := {\n\t\"negative_dividend\": sprintf(\"%v\", [-17 % 5]),\n\t\"negative_divisor\": sprintf(\"%v\", [17 % -5]),\n\t\"integral_float\": sprintf(\"%v\", [4.0 % 3]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "negative_dividend": "-2",
+            "negative_divisor": "2",
+            "integral_float": "1"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:92"
+  },
+  {
+    "id": "L061-sprintf.ex11",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L039-rounding",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/abs beyond int64 and ceil and floor at the int32 edges",
+    "modules": [
+      "package generated\n\np := {\n\t\"abs_beyond_int64\": sprintf(\"%v\", [abs(-9223372036854775809)]),\n\t\"ceil_int32_edge\": sprintf(\"%v\", [ceil(2147483647.5)]),\n\t\"floor_int32_edge\": sprintf(\"%v\", [floor(-2147483648.5)]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "abs_beyond_int64": "9223372036854775809",
+            "ceil_int32_edge": "2147483648",
+            "floor_int32_edge": "-2147483649"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:109"
+  },
+  {
+    "id": "L061-sprintf.ex12",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L039-rounding",
+      "L061-sprintf"
+    ],
+    "note": "arithmetic/ceil, floor and round of 1e20",
+    "modules": [
+      "package generated\n\np := {\n\t\"ceil_big\": sprintf(\"%v\", [ceil(1e20)]),\n\t\"floor_big\": sprintf(\"%v\", [floor(-1e20)]),\n\t\"round_big\": sprintf(\"%v\", [round(1e20)]),\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "ceil_big": "100000000000000000000",
+            "floor_big": "-100000000000000000000",
+            "round_big": "100000000000000000000"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/arithmetic/test-arithmetic-edges.yaml:125"
+  },
+  {
+    "id": "L061-sprintf.ex13",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/%x precision counts bytes of a multibyte string",
+    "modules": [
+      "package test\n\np := [\n\tsprintf(\"%x\", [\"日\"]),\n\tsprintf(\"%.1x\", [\"日\"]),\n\tsprintf(\"%.2x\", [\"é日\"]),\n\tsprintf(\"%.2X\", [\"éa\"]),\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "e697a5",
+            "e6",
+            "c3a9",
+            "C3A9"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf-multibyte.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex14",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/%s precision and width count code points",
+    "modules": [
+      "package test\n\np := [\n\tsprintf(\"%.3s\", [\"日本語日\"]),\n\tsprintf(\"%5.1s|\", [\"日本\"]),\n\tsprintf(\"%3s|\", [\"日\"]),\n]\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            "日本語",
+            "    日|",
+            "  日|"
+          ]
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf-multibyte.yaml:17"
+  },
+  {
+    "id": "L061-sprintf.ex15",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/big_int",
+    "modules": [
+      "package test\n\np := x if {\n\tx = sprintf(\"%s\", [123456789123456789123])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "123456789123456789123"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex16",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/big_int/max_cert_serial_number",
+    "modules": [
+      "package test\n\np := x if {\n\tx = sprintf(\"%s\", [1208925819614629174706175])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "1208925819614629174706175"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf.yaml:14"
+  },
+  {
+    "id": "L061-sprintf.ex17",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/float/zero_fraction",
+    "modules": [
+      "package test\n\np := x if {\n\tx = sprintf(\"%f, %3.1f, %.3f\", [0.0, 100.0, .0])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "0.000000, 100.0, 0.000"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf.yaml:25"
+  },
+  {
+    "id": "L061-sprintf.ex18",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "sprintf/float/exponent",
+    "modules": [
+      "package test\n\np := x if {\n\tx = sprintf(\"%f\", [1e2])\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "100.000000"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/sprintf/test-sprintf.yaml:36"
+  },
+  {
+    "id": "L061-sprintf.ex19",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: none",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi\", [], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0916.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex20",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: string",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %s\", [\"there\"], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi there"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0917.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex21",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: int",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %02d\", [5], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi 05"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0918.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex22",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: hex",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %02X.%02X\", [127, 1], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi 7F.01"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0919.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex23",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: float",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %.2f\", [3.1415], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi 3.14"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0920.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex24",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: float too big",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %v\", [2e308], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi 2e308"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0921.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex25",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: bool",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %s\", [true], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi true"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0922.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex26",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L014-collections",
+      "L061-sprintf"
+    ],
+    "note": "strings/sprintf: composite",
+    "modules": [
+      "package generated\n\np := x if {\n\tsprintf(\"hi %v\", [[\"there\", 5, 3.14]], x)\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": "hi [\"there\", 5, 3.14]"
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/strings/test-strings-0923.yaml:3"
+  },
+  {
+    "id": "L061-sprintf.ex27",
+    "leaf": "L061-sprintf",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L029-with-docs",
+      "L030-with-functions",
+      "L043-count",
+      "L061-sprintf"
+    ],
+    "note": "withkeyword/builtin: indirect call, arity 1, multiple, nested replacements",
+    "modules": [
+      "package test\np if {\n\tv := 3\n\tm with count as v\n}\nm if {\n\tv := \"300\"\n\tsprintf(\"x\", []) == \"x\" # unreplaced\n\tn with sprintf as v\n}\nn if {\n\tcount(input) == 3\n\tsprintf(\"\", input) == \"300\"\n}\n"
+    ],
+    "query": "data.test.p = x",
+    "input": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": true
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/withkeyword/test-with-builtin-mock.yaml:514"
+  }
+]

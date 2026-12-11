@@ -1,0 +1,340 @@
+[
+  {
+    "id": "L028-object-compr.ex1",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L011-functions",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in",
+      "L028-object-compr"
+    ],
+    "note": "comparisonexpr/decimals order like the numbers they denote",
+    "modules": [
+      "package generated\n\ncases := {\n\t\"int, fraction\": [3, 3.5],\n\t\"fraction, fraction\": [3.25, 3.5],\n\t\"trailing zero\": [3.50, 3.5],\n\t\"exponent\": [1e2, 100],\n\t\"exponent, fraction\": [1E+2, 100.0],\n\t\"negative exponent\": [1e-1, 0.10],\n\t\"close\": [0.1, 0.10000000000001],\n\t\"signs\": [-2.5, 2.5],\n\t\"negatives\": [-2.5, -2.25],\n\t\"negative zero\": [-0, 0],\n\t\"zero, fraction\": [0.0, 0.001],\n\t\"negative fraction, zero\": [-0.001, 0],\n\t\"leading zeros after the point\": [0.000000000000001, 0.000000000000002],\n\t\"fewer leading zeros\": [0.01, 0.001],\n\t\"fewer leading zeros, negative\": [-0.5, -0.05],\n\t\"zero, negative\": [0, -0.001],\n\t\"negative zero, negative\": [-0, -2.5],\n\t\"15 digits\": [123456789012345, 123456789012345.5],\n\t\"15 digits, exponent\": [999999999999999, 1e15],\n\t\"magnitudes\": [1e299, 1e-299],\n\t\"negative magnitudes\": [-1e299, 1e-299],\n\t\"beyond float64 exponent\": [1e400, 1e399],\n\t\"tiny\": [1e-400, 0],\n\t\"more than 15 digits\": [0.1234567890123456789, 0.1234567890123456788],\n\t\"integers beyond int64\": [1234567890123456789012, 1234567890123456789013],\n}\n\np := {label: order(pair[0], pair[1]) | some label, pair in cases}\n\norder(a, b) := -1 if lt(a, b)\n\norder(a, b) := 1 if gt(a, b)\n\norder(a, b) := 0 if equal(a, b)\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "int, fraction": -1,
+            "fraction, fraction": -1,
+            "trailing zero": 0,
+            "exponent": 0,
+            "exponent, fraction": 0,
+            "negative exponent": 0,
+            "close": -1,
+            "signs": -1,
+            "negatives": -1,
+            "negative zero": 0,
+            "zero, fraction": -1,
+            "negative fraction, zero": -1,
+            "leading zeros after the point": -1,
+            "fewer leading zeros": 1,
+            "fewer leading zeros, negative": -1,
+            "zero, negative": 1,
+            "negative zero, negative": 1,
+            "15 digits": -1,
+            "15 digits, exponent": -1,
+            "magnitudes": 1,
+            "negative magnitudes": -1,
+            "beyond float64 exponent": 1,
+            "tiny": 1,
+            "more than 15 digits": 1,
+            "integers beyond int64": -1
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comparisonexpr/test-comparisonexpr-decimals.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex2",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/object non-string key",
+    "modules": [
+      "package generated\n\np contains x if {\n\txs = {k: 1 | data.a[_] = k}\n\txs[x]\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0789.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex3",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L013-unify",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/object nested",
+    "modules": [
+      "package generated\n\np := r if {\n\tr = {x: y | z = {i: q | i = data.b[q]}; x = z[y]}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"b\":{\"v1\":\"hello\",\"v2\":\"goodbye\"}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "v1": "hello",
+            "v2": "goodbye"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0790.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex4",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L013-unify",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/object closure",
+    "modules": [
+      "package generated\n\np contains x if {\n\ty = 1\n\tx = {\"foo\": y | y = 1}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "foo": 1
+            }
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0794.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex5",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L014-collections",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/object dereference embedded",
+    "modules": [
+      "package generated\n\narr := [4]\n\np contains x if {\n\tdata.generated.q.a = x\n}\n\nq[k] := v if {\n\tk = \"a\"\n\tv = {\"bar\": y | i = {\"foo\": z | z = data.generated.arr[_]}; i[_] = _; i = y}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": [
+            {
+              "bar": {
+                "foo": 4
+              }
+            }
+          ]
+        }
+      ],
+      "sort_bindings": true
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0795.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex6",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L009-partial-set",
+      "L010-partial-object",
+      "L013-unify",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/object conflict",
+    "modules": [
+      "package generated\n\np contains x if {\n\tdata.generated.q.a = x\n}\n\nq[k] := v if {\n\tk = \"a\"\n\tv = {\"bar\": y | i = {\"foo\": z | z = data.a[_]}; i[_] = _; i = y}\n}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"a\":[1,2,3,4]}",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error",
+        "contains": "object keys must be unique"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-0796.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex7",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/indexed object conflict",
+    "modules": [
+      "package test\n\nusers := [\n\t{\"name\": \"alice\", \"team\": \"red\", \"role\": \"admin\"},\n\t{\"name\": \"alice\", \"team\": \"red\", \"role\": \"viewer\"},\n]\n\nroles_by_team[team] := roles if {\n\tsome team in [\"red\"]\n\troles := {u.name: u.role | some u in users; u.team == team}\n}\n"
+    ],
+    "query": "data.test.roles_by_team = x",
+    "strict": false,
+    "expect": {
+      "error": {
+        "code": "eval_conflict_error"
+      }
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-indexed-object-conflict.yaml:3"
+  },
+  {
+    "id": "L028-object-compr.ex8",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L010-partial-object",
+      "L012-assign",
+      "L013-unify",
+      "L014-collections",
+      "L015-compare",
+      "L024-some-in",
+      "L028-object-compr"
+    ],
+    "note": "comprehensions/indexed object conflict in another group",
+    "modules": [
+      "package test\n\nusers := [\n\t{\"name\": \"alice\", \"team\": \"red\", \"role\": \"admin\"},\n\t{\"name\": \"alice\", \"team\": \"red\", \"role\": \"viewer\"},\n\t{\"name\": \"alice\", \"team\": \"blue\", \"role\": \"admin\"},\n]\n\nroles_by_team[team] := roles if {\n\tsome team in [\"blue\"]\n\troles := {u.name: u.role | some u in users; u.team == team}\n}\n"
+    ],
+    "query": "data.test.roles_by_team = x",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "blue": {
+              "alice": "admin"
+            }
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/comprehensions/test-comprehensions-indexed-object-conflict.yaml:19"
+  },
+  {
+    "id": "L028-object-compr.ex9",
+    "leaf": "L028-object-compr",
+    "needs": [
+      "L001-api",
+      "L002-lexer",
+      "L003-parser",
+      "L004-modules",
+      "L005-eval",
+      "L006-result",
+      "L007-complete",
+      "L008-default",
+      "L013-unify",
+      "L028-object-compr"
+    ],
+    "note": "defaultkeyword/object comprehension",
+    "modules": [
+      "package generated\n\np := 1 if {\n\tfalse\n}\n\ndefault p := {x: k | data.d[k][_] = x}\n"
+    ],
+    "query": "data.generated.p = x",
+    "data": "{\"d\":{\"e\":[\"bar\",\"baz\"]}}",
+    "strict": false,
+    "expect": {
+      "result": [
+        {
+          "x": {
+            "bar": "e",
+            "baz": "e"
+          }
+        }
+      ]
+    },
+    "source": "v1/test/cases/testdata/v1/defaultkeyword/test-defaultkeyword-0808.yaml:3"
+  }
+]
