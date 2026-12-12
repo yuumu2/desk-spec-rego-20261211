@@ -168,6 +168,13 @@ test('a variable bound to a ground value makes the cycle a plain one', () => {
   ]);
 });
 
+test('a reference with a computed segment is no false cycle', () => {
+  assert.deepEqual(
+    value('all[0] := [2]\nlevel := 1\np := y if { y := all[level - 1][_] }', 'data.test.p'),
+    2,
+  );
+});
+
 test('acyclic programs are untouched', () => {
   assert.deepEqual(value('p := q\nq := 1'), { p: 1, q: 1 });
   assert.deepEqual(value('a := b\na2 := b\nb := 1'), { a: 1, a2: 1, b: 1 });

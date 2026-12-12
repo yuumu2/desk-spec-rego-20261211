@@ -187,12 +187,12 @@ function classify(seg, prov) {
   return { may: null };
 }
 
-function segShown(cls, value) {
+function segShown(cls, seg) {
   if (cls.ground !== undefined) {
     return typeof cls.ground === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(cls.ground)
       ? `.${cls.ground}` : `[${textOf(cls.ground)}]`;
   }
-  return `[${cls.may.shown}]`;
+  return `[${cls.may?.shown ?? seg.text ?? '_'}]`;
 }
 
 // The edges one data reference in a rule may take: every rule set at or under the reference's
@@ -217,7 +217,7 @@ function refEdges(ref, sets, out, prov, owner) {
       }
     }
     if (!matches) continue;
-    const shown = `data${classes.slice(0, lastMay + 1).map((cls, i) => segShown(cls, target[i])).join('')}`;
+    const shown = `data${classes.slice(0, lastMay + 1).map((cls, i) => segShown(cls, ref.path[i])).join('')}`;
     const edge = { to: s.node, may, owner, refText: may ? shown : '', targetText: dotted(target), bindings };
     const existing = out.find((e) => e.to === s.node);
     if (existing === undefined) out.push(edge);
